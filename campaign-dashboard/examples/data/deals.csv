@@ -1,0 +1,12 @@
+opp_id,company_domain,play_id,stage,amount,created_at,close_date
+CD001,quenane.example,P04,closed_won,30000,2026-10-05,2026-11-04
+CD002,felnuraco.example,P04,closed_won,30000,2026-11-14,2026-12-10
+CD003,raskex-mfg.example,P04,proposal,22000,2026-09-22,2027-01-02
+CD004,zelliongroup.example,P25,discovery,30000,2026-11-22,2027-01-02
+CD005,kimbionco.example,P25,discovery,18000,2026-11-22,2027-01-02
+CD006,tavruraco.example,P25,demo,30000,2026-09-14,2027-01-02
+CD007,corvane.example,P25,closed_won,14000,2026-10-05,2026-10-23
+CD008,raskidaco.example,P25,closed_lost,18000,2026-11-11,2026-11-29
+CD009,gostida-mfg.example,P25,closed_lost,14000,2026-10-02,2026-10-16
+CD010,ostrura-mfg.example,P25,discovery,14000,2026-10-07,2027-01-02
+CD011,ostrura-mfg.example,P25,demo,22000,2026-11-10,2027-01-02

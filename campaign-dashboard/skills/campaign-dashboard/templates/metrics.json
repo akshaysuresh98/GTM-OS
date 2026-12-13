@@ -1,0 +1,14 @@
+{
+  "_note": "One meaning per metric, shown in the dashboard footer. Edit to match how your team counts.",
+  "sends": "Outbound touches from a play in the window, one per email or message, counted by final outcome.",
+  "delivered": "Sends minus bounces.",
+  "reply_rate": "Replies (positive, negative or unsubscribe) divided by delivered sends.",
+  "positive_rate": "Positive replies divided by delivered sends.",
+  "complaint_rate": "Spam complaints divided by delivered sends. Keep it under 0.1% and never let it reach 0.3%.",
+  "meetings": "Meetings booked that carry the play's play_id.",
+  "sourced_pipeline": "Amount of opportunities created in the window with the play's play_id.",
+  "won": "Amount of opportunities with the play's play_id that closed won in the window.",
+  "lift": "Share of treated accounts with a meeting or opportunity after assignment, compared with the same share for held-out accounts.",
+  "cost_per_meeting": "Tool and data spend logged in runs divided by meetings. People's time is not included.",
+  "data_freshness": "Share of tier A and B companies updated within 30 days (needs scored companies in a warehouse)."
+}
