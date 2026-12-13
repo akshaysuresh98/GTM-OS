@@ -50,7 +50,7 @@ BANNED = [(r"just (checking|following|bumping|circling)", "just checking in"), (
           (r"circling back", "circling back"), (r"touching base", "touching base"),
           (r"hope (this|you).{0,20}(well|finds)", "hope this finds you well"), (r"i saw you liked", "I saw you liked"),
           (r"noticed you (visited|viewed|looked)", "noticed you visited"), (r"saw your job post", "saw your job post"),
-          (r"quick question", "quick question"), (r"as per my last", "as per my last")]
+          (r"\bi (saw|noticed) (that )?you", "I saw / I noticed you"), (r"quick question", "quick question"), (r"as per my last", "as per my last")]
 SELF_OPENER = re.compile(r"^(hi|hey|hello|dear)?\s*[\w .,'-]{0,30}[,!]?\s*(i am|i'm|my name|we are|we're|our company|at \w+ we)\b", re.I)
 PLACEHOLDER = re.compile(r"\[ASK ME[^\]]*\]|\{\{[^}]+\}\}|\[(first ?name|company|name|todo|tbd|insert[^\]]*)\]", re.I)
 URL = re.compile(r"https?://|www\.", re.I)

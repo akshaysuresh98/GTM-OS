@@ -33,7 +33,7 @@ Ask in one short message, only what you can't find yourself:
    `python3 scripts/signal_queue.py screen candidates.csv --worked accounts.csv --exclusions exclusions.csv --contacted contacted.csv --max 5 --holdout 0.15 --out today.csv`
    It normalises domains, keeps one row per company, drops customers, open deals, competitors, partners, anyone contacted in the last 90 days, weak fits, tier 3 and signals with no link or past their window, caps the day at 5 and holds 15% back.
 2. **Research**: a brief under 400 words per account and one named contact; the holdout gets a brief and no outreach.
-3. **Write**: a first email under 90 words and a LinkedIn message under 300 characters. Opens on the signal, one problem in the buyer's words, proof only from `proof.md`, one question, no link.
+3. **Write**: a first email under 90 words and a LinkedIn message under 300 characters. Line 1 states the public event as a plain fact (never "I saw", never the job ad), then one problem in the buyer's words, proof only from `proof.md`, one question, no link.
 4. **Clean**: the clean-up checklist in `references/agents.md`, then `python3 scripts/draft_gate.py check draft.txt --type first-email --proof proof.md`. A blocking issue goes straight to a person.
 5. **Score**: the judge gives five scores (trigger 20, fit 20, voice 15, ask 15, proof 10); the gate measures length 10 and clean 10:
    `python3 scripts/draft_gate.py score draft.txt --type first-email --proof proof.md --judge '{"trigger":18,...}' --rewrites N`

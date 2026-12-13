@@ -23,7 +23,7 @@ Each role reads `house-rules.md` and the context files first, works only on rows
 
 ## 3. Writer
 **Reads:** all context files, Accounts at Researched in the work group, Drafts at Rewrite with the scorer's notes and the approver's notes.
-1. For each account, two Drafts rows: a first email (a 2 to 5 word lower-case subject about them; line 1 names the signal plainly; one or two lines on the problem it usually brings, in the buyer's words; one line of proof only if one fits; one question; no link; under 90 words; signed off as `voice.md` says) and a LinkedIn message (same signal, one question, no link, under 300 characters).
+1. For each account, two Drafts rows: a first email (a 2 to 5 word lower-case subject about them; line 1 states the public event as a plain fact, with no "I saw" or "I noticed" (for a hiring signal, lead with the problem the hire points to, never the job ad); one or two lines on the problem it usually brings, in the buyer's words; one line of proof only if one fits; one question; no link; under 90 words; signed off as `voice.md` says) and a LinkedIn message (same signal, one question, no link, under 300 characters).
 2. Set both to Writing with Rewrites 0, and the account to Drafted.
 3. For each Rewrite row, apply the notes, add 1 to Rewrites and set Writing.
 
