@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Morning run: screen candidates -> (optional agent: research, write, clean) -> gate every draft -> summary.
+# Nothing is sent. Drafts wait on the board for a person.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+S="$HERE/../skills/signal-engine/scripts"
+CONFIG="${CONFIG:-$HERE/config.env}"
+[ -f "$CONFIG" ] && set -a && . "$CONFIG" && set +a
+: "${CANDIDATES:?set CANDIDATES in config.env}"; : "${OUT_DIR:=runs}" "${MAX_ACCOUNTS:=5}" "${HOLDOUT:=0.15}"
+: "${COOLDOWN_DAYS:=90}" "${PLAY_ID:=P-signal-engine}" "${AGENT:=}" "${NOTIFY_SEND:=0}" "${PROOF:=}"
+TODAY="${TODAY:-$(date +%F)}"; RUN="$OUT_DIR/$TODAY"; mkdir -p "$RUN/drafts"
+OPT=()
+[ -n "${WORKED:-}" ] && [ -f "$WORKED" ] && OPT+=(--worked "$WORKED")
+[ -n "${EXCLUSIONS:-}" ] && [ -f "$EXCLUSIONS" ] && OPT+=(--exclusions "$EXCLUSIONS")
+[ -n "${CONTACTED:-}" ] && [ -f "$CONTACTED" ] && OPT+=(--contacted "$CONTACTED")
+python3 "$S/signal_queue.py" screen "$CANDIDATES" --today "$TODAY" "${OPT[@]}" --max "$MAX_ACCOUNTS" \
+  --holdout "$HOLDOUT" --cooldown "$COOLDOWN_DAYS" --play-id "$PLAY_ID" --out "$RUN/today.csv" 2> "$RUN/screen-log.txt"
+cat "$RUN/screen-log.txt"
+
+if [ -n "$AGENT" ]; then
+  # The agent researches the work-group rows and writes one draft per file into $RUN/drafts/.
+  # Give it read access to the web and the context files and write access to $RUN only.
+  sed "s|\${RUN_DIR}|$RUN|g" "$HERE/prompts/morning.md" | $AGENT > "$RUN/agent-log.txt" 2>&1 || echo "agent failed; see $RUN/agent-log.txt"
+fi
+P=(); [ -n "$PROOF" ] && [ -f "$PROOF" ] && P=(--proof "$PROOF")
+: > "$RUN/gate.txt"; blocked=0; checked=0
+for f in "$RUN"/drafts/*.txt; do
+  [ -e "$f" ] || continue
+  case "$f" in *linkedin*) t=linkedin;; *post*) t=post;; *follow*) t=follow-up;; *) t=first-email;; esac
+  checked=$((checked+1))
+  python3 "$S/draft_gate.py" check "$f" --type "$t" "${P[@]}" >> "$RUN/gate.txt" 2>&1 || blocked=$((blocked+1))
+done
+{ head -1 "$RUN/screen-log.txt"; echo "drafts checked: $checked, blocked for a person: $blocked"
+  echo "Review on the board, then approve or send back."; } > "$RUN/summary.txt"
+SEND=(); [ "$NOTIFY_SEND" = "1" ] && SEND=(--send)
+python3 "$HERE/notify.py" "$RUN/summary.txt" --title "Signal engine for $TODAY" "${SEND[@]}"

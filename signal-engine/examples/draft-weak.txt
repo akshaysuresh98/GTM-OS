@@ -1,0 +1,5 @@
+Subject: quick question
+
+Hi {{first_name}},
+
+I'm Sam from Tallowmere and I hope this finds you well. Our cutting-edge platform empowers procurement teams to unlock seamless visibility and save 70% on spend. Check it out at https://tallowmere.example/demo. Would you be open to a call? Or should I talk to someone else? Just checking in on this.
