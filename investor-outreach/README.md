@@ -79,7 +79,7 @@ Costs and fallbacks in detail: [docs/integrations.md](docs/integrations.md).
 ### Option A: let Claude Code set it up
 
 ```bash
-git clone https://github.com/akshayofficial877/GTM-OS.git
+git clone https://github.com/akshaysuresh98/GTM-OS.git
 cd GTM-OS
 mkdir -p .claude/skills && cp -r investor-outreach/skills/* .claude/skills/
 ```

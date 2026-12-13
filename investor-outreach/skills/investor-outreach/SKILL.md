@@ -4,7 +4,7 @@ description: Set up, run or troubleshoot a human-in-the-loop investor outreach p
 ---
 # Investor outreach (entry point)
 
-This skill drives the GTM-OS `investor-outreach` toolkit. Find the toolkit folder first: look for `investor-outreach/config/pipeline.example.toml` in the workspace. If it's not there, ask the user to clone `https://github.com/akshayofficial877/GTM-OS` and stop. Below, `TOOLKIT` means that folder.
+This skill drives the GTM-OS `investor-outreach` toolkit. Find the toolkit folder first: look for `investor-outreach/config/pipeline.example.toml` in the workspace. If it's not there, ask the user to clone `https://github.com/akshaysuresh98/GTM-OS` and stop. Below, `TOOLKIT` means that folder.
 
 ## Rules that apply at every stage
 
