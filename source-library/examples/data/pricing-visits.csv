@@ -1,0 +1,12 @@
+event_id,account,visitor_id,ts
+e1,acme.example,v1,2026-12-03T10:00:00Z
+e2,acme.example,v1,2026-12-04T09:00:00Z
+e2,acme.example,v1,2026-12-04T09:00:00Z
+e3,acme.example,v1,2026-12-04T09:05:00Z
+e4,acme.example,v2,2026-12-07T15:00:00Z
+e5,acme.example,v4,2026-12-08T15:00:00Z
+e7,brightco.example,v9,2026-12-07T11:00:00Z
+e8,brightco.example,v9,2026-12-07T11:30:00Z
+e9,notarget.example,v5,2026-12-01T08:00:00Z
+e10,notarget.example,v6,2026-12-01T09:00:00Z
+e11,notarget.example,v7,2026-12-01T10:00:00Z
