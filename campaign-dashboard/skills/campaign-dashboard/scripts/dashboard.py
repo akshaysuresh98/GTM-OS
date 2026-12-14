@@ -45,7 +45,6 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent.parent
 METRICS = next((p for p in (HERE.parent / "gtm-data-warehouse" / "templates" / "metrics.json", HERE / "templates" / "metrics.json")
                 if p.exists()), HERE / "templates" / "metrics.json")
-BACKLOG = HERE.parent / "gtm-playbooks" / "templates" / "play-backlog.csv"
 CSV_TABLES = {  # --csv-dir: file name -> (table, columns); a company may be given as company_id or company_domain
     "touches.csv": ("touches", ["play_id", "company_id", "channel", "direction", "outcome", "occurred_at"]),
     "deals.csv": ("opportunities", ["play_id", "company_id", "amount", "created_at", "closed_at", "is_won"]),
@@ -157,7 +156,9 @@ NAMES_FILE = None  # --play-names
 def play_names():
     import csv
     names = {}
-    for f in (BACKLOG, NAMES_FILE):
+    # Only the client's own names: the pack's play catalogue uses its own ids (P01...), which
+    # can collide with a client's ids and put the wrong name on their play.
+    for f in (NAMES_FILE,):
         if f and pathlib.Path(f).exists():
             with open(f, newline="", encoding="utf-8-sig") as fh:
                 for r in csv.DictReader(fh):

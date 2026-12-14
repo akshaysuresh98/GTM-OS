@@ -52,13 +52,21 @@ BANNED = [(r"just (checking|following|bumping|circling)", "just checking in"), (
           (r"noticed you (visited|viewed|looked)", "noticed you visited"), (r"saw your job post", "saw your job post"),
           (r"\bi (saw|noticed) (that )?you", "I saw / I noticed you"), (r"quick question", "quick question"), (r"as per my last", "as per my last")]
 SELF_OPENER = re.compile(r"^(hi|hey|hello|dear)?\s*[\w .,'-]{0,30}[,!]?\s*(i am|i'm|my name|we are|we're|our company|at \w+ we)\b", re.I)
-PLACEHOLDER = re.compile(r"\[ASK ME[^\]]*\]|\{\{[^}]+\}\}|\[(first ?name|company|name|todo|tbd|insert[^\]]*)\]", re.I)
+PLACEHOLDER = re.compile(r"\[ASK ME[^\]]*\]|\{\{[^}]+\}\}|\{[A-Za-z_][\w .-]{0,40}\}|<(first|last|company)[ _-]?name>|%[A-Z][A-Z_]{2,}%|\[(first ?name|company|name|todo|tbd|insert[^\]]*)\]", re.I)
 URL = re.compile(r"https?://|www\.", re.I)
 FIGURE = re.compile(r"(?<![\w.])(\$\s?\d[\d,.]*\s?[kmb]?|\d[\d,.]*\s?(%|x\b|percent|hours?|days?|weeks?|minutes?))", re.I)
 
 
 def norm_fig(s):
     return re.sub(r"[\s,]", "", s.lower()).replace("percent", "%")
+
+
+def in_question(body, pos):
+    """True when the character at pos sits in a sentence that ends with a question mark."""
+    start = max(body.rfind(c, 0, pos) for c in ".!?\n") + 1
+    ends = [i for i in (body.find(c, pos) for c in ".!?\n") if i != -1]
+    end = min(ends) if ends else len(body)
+    return end < len(body) and body[end] == "?"
 
 
 def body_lines(text):
@@ -109,8 +117,18 @@ def check(text, kind, proof_text=None, max_words=None, max_chars=None):
         allowed = {norm_fig(m.group(0)) for m in FIGURE.finditer(proof_text)}
         for m in FIGURE.finditer(body):
             f = norm_fig(m.group(0))
-            if f not in allowed and not re.fullmatch(r"\d{1,2}(minutes?|days?|weeks?|hours?)", f):
-                add("unsourced-figure", f"{m.group(0).strip()} is not in the proof file", blocking=True)
+            if f in allowed:
+                continue
+            # a short duration inside the ask ("15 minutes next week?") is not a claim;
+            # the same figure in a statement ("close in 3 days") is, and needs proof
+            if re.fullmatch(r"\d{1,2}(minutes?|days?|weeks?|hours?)", f) and in_question(body, m.start()):
+                continue
+            add("unsourced-figure", f"{m.group(0).strip()} is not in the proof file", blocking=True)
+    else:
+        figs = [m.group(0).strip() for m in FIGURE.finditer(body)
+                if not (re.fullmatch(r"\d{1,2}(minutes?|days?|weeks?|hours?)", norm_fig(m.group(0))) and in_question(body, m.start()))]
+        if figs:
+            add("figure-unchecked", f"{', '.join(figs[:3])}: no proof file given, so these figures were not checked; rerun with --proof")
     slop = slop_check.check(body)
     for x in slop["findings"]:
         if x["kind"] in ("stock phrase", "filler opener", "filler closer", "not-X-but-Y frame", "jargon", "em dash"):
