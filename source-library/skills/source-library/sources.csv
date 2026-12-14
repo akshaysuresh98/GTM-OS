@@ -1,0 +1,47 @@
+source,url,kind,best_use,stage,priority,licence,vendor_tie,last_checked,status,notes
+GTM Engineering Handbook (field guide),,framework,"The core method: play spec, lifecycle, build standard, 16 playbooks",1;2;3;4;5,core,"book, all rights reserved",GTM Engineer School,2026-12-14,ok,The frame for everything. New sources only slot into its stages. A book with no public link; get it from GTM Engineer School
+GTM Skills,https://www.gtmskills.com/skills,directory,Searchable GTM skill library by category,1;3,medium,varies by skill,,2026-12-14,ok,Run skill_scan.py rather than picking from memory
+Zime GTM Skills,https://zime.ai/gtm-skills,directory,"Seller skills: call prep, briefs, handover",3;4,low,varies,Zime,2026-12-14,ok,
+Martechs GTM Skills,https://martechs.io/gtm-skills,directory,"Free MIT agent skills: signals, list building, deliverability",2;3;4,medium,MIT,,2026-12-14,ok,
+GTM Exchange AI Skills,https://www.thegtmexchange.com/ai-skills,directory,About 90 free Claude skills incl. CRM audit and attribution,1;3;5,medium,varies,,2026-12-14,ok,Also listed in the pasted library as The GTM Exchange; kept once
+Clay Skills Marketplace,https://marketplace.clay.com/skills,directory,"Community Clay workflows for enrichment, scoring, signals",2;3,medium,varies,Clay,2026-12-14,ok,
+Learn GTM Engineering,https://github.com/eliasstravik/learn-gtm-engineering,course,"Courses, academies, communities, people to follow",learning,medium,CC0,,2026-12-14,ok,Was in the pasted library too; kept once
+GTMConnect Resources,https://gtmconnect.dev/resources,directory,"Templates: data dictionary, waterfall canvas, AI QA checklist",2;4;5,medium,not stated,,2026-12-14,ok,
+ColdIQ GTM Skills (GitHub),https://github.com/Cold-IQ/ColdIQ-s-GTM-Skills,repository,"Outbound, LinkedIn, list building and signal skills",2;3;4;5,medium,"none stated, link only",ColdIQ (agency),2026-12-14,ok,
+ColdIQ Skills,https://coldiq.com/skills,directory,Multi-author GTM skill directory,1;2;3;4;5,low,varies,ColdIQ (agency),2026-12-14,ok,
+ColdIQ MCP directory,https://coldiq.com/mcp,directory,MCP servers for sales and marketing tools,4,medium,varies,ColdIQ (agency),2026-12-14,ok,
+ColdIQ free tools,https://coldiq.com/free-tools,directory,"Free finders, verifier, spam checker, intent and tech-stack tools",2;4,medium,varies,ColdIQ (agency),2026-12-14,ok,
+Clay Workflows docs,https://university.clay.com/docs/workflows,official-docs,How Clay Workflows run,4,high,all rights reserved,Clay,2026-12-14,ok,
+Deepline GTM skills,https://github.com/getaero-io/gtm-eng-skills,repository,Enrichment and list plays from a coding agent,2;4,low,check repo,Deepline,2026-12-14,ok,
+n8n agent skills,https://github.com/n8n-io/skills,repository,Official n8n skills for building and fixing workflows,4,high,Apache-2.0,n8n,2026-12-14,ok,
+Make skills,https://skills.make.com,repository,Official Make skills for scenarios via MCP,4,high,MIT,Make,2026-12-14,ok,
+Zapier GTM Cheat Codes,https://github.com/zapier/gtm-cheat-codes,repository,Zapier GTM agent skills on Zapier MCP,3;4,medium,MIT,Zapier,2026-12-14,ok,
+Clay agent plugins,https://github.com/clay-run/agent-plugins,repository,Drive Clay tables and workflows from a coding agent,2;4,medium,"not stated, link only",Clay,2026-12-14,ok,
+Clay outbound plays,https://www.clay.com/blog-category/outbound-plays,playbooks,"Worked plays: trial to customer, ABM, closed-lost, inbound",2;3,medium,all rights reserved,Clay,2026-12-14,ok,Pasted library's Clay templates point here; kept once
+Signal-led SDR prospecting guide,https://arrow-mustard-d60.notion.site/How-Heads-of-Sales-are-using-Fable-5-2-to-fill-their-SDRs-calendars-416b9abcbe3f80099ed6dec1f56cb9e8,case-study,Running an SDR team on signals and agents,3;4,low,not stated,sales-tool vendor,2026-12-14,ok,Written to promote a product; check claims
+Clay: guide to GTM engineering,https://www.clay.com/guides/gtm-engineering,framework,What the role does and how teams are set up,1,medium,all rights reserved,Clay,2026-12-14,ok,
+Clay: how we built GTM engineering,https://www.clay.com/blog/how-we-built-gtm-engineering-function,case-study,How one team staffed and ran GTM engineering,1;4,low,all rights reserved,Clay,2026-12-14,ok,
+The Signal: 20 GTM operators at Sculpt,https://www.thesignal.club/p/lessons-from-interviewing-20-gtm-operators-at-sculpt,operator,What working operators do now,1;3,low,all rights reserved,,2026-12-14,ok,
+Maven: four months changed GTM engineering,https://maven.com/p/53c2a3/four-months-changed-gtm-engineering-the-stack-i-run-now,operator,One operator's current stack,4,low,all rights reserved,course seller,2026-12-14,ok,
+Growth Unhinged: build your AI GTM system,https://www.growthunhinged.com/p/how-to-build-your-ai-gtm-system,operator,AI GTM system design,4,medium,all rights reserved,,2026-12-14,ok,
+Databar: Claude Code for GTM engineers,https://databar.ai/blog/article/claude-code-for-gtm-engineers-the-practical-guide-to-building-campaigns-in-2026,operator,Building campaigns with a coding agent,4,low,all rights reserved,Databar,2026-12-14,ok,
+Ducktate: Learn GTM Engineering course,https://ducktate.com/learn/gtm-engineering/,course,"12 stages and 12 projects; webhooks, reverse ETL, attribution, partner growth",learning;2;3;4;5,high,"not stated, ideas only",publisher sells a dictation app,2026-12-14,ok,"Updated 2026-10-07; all 12 lesson pages read 2026-12-14. Gave 16 techniques across stages 2 to 5: webhooks, reverse ETL safety, signal windows, PQL, OAuth, credit ledger, attribution, cohorts, churn model, guarded AI numbers"
+Revenue Puzzles: Compound GTM,https://github.com/RevenuePuzzles/Compound-GTM,framework,Claim evidence grades and five reviewer lenses,2;3;5,high,MIT,Revenue Puzzles (consultancy),2026-12-14,ok,21 playbooks also at https://revenuepuzzles.com
+GTMhub: GTM brain guide,https://gtmhub.ai/library/gtm-brain/,playbooks,Building and testing a company brain before launch,2;4,medium,"not stated, ideas only",agency,2026-12-14,ok,"Reviewed 2026-10-22. Gave: replay test with edge cases, weekly upkeep"
+Clay University: signals,https://university.clay.com/docs/signals,official-docs,"Signal types, cadences and credit use",2;3,high,all rights reserved,Clay,2026-12-14,ok,Default cadence monthly; topic intent weekly at most; signals use credits
+Clay University: custom signals,https://university.clay.com/docs/custom-signals,official-docs,Detect changes by comparing each run with the last,2,high,all rights reserved,Clay,2026-12-14,ok,clay.com custom-signals link redirects here
+Awesome GTM (loootai),https://github.com/loootai/awesome-gtm,directory,About 100 open-source GTM tools,4,medium,MIT,loootai lists its own tools,2026-12-14,ok,All entries checked 2026-10-08 by the list owner
+Awesome GTM Engineering (eliasstravik),https://github.com/eliasstravik/awesome-gtm-engineering,directory,Short curated list,learning,low,CC0,,2026-12-14,ok,Name is ambiguous; this is the maintained one
+Awesome GTM Engineering (marketinguys),https://github.com/marketinguys/awesome-gtm-engineering,directory,Older curated list,learning,low,MIT,,2026-12-14,unverified,"Last push 2025-06-08, stale"
+Open-source GTM repos (eliasstravik),https://github.com/eliasstravik/open-source-gtm,directory,About 80 open-source GTM repos,4,medium,check repo,,2026-12-14,ok,Likely the repo list the pasted library credited to OneGTMLab
+GitHub topic: gtm-engineering,https://github.com/topics/gtm-engineering,repository,Finding new open-source GTM repos,4,medium,varies by repo,,2026-12-14,ok,332 repos on 2026-12-14; check each licence
+GitHub topic: go-to-market,https://github.com/topics/go-to-market,repository,Broader GTM repos,4,low,varies by repo,,2026-12-14,ok,578 repos on 2026-12-14
+Awesome Claude Code for GTM,https://github.com/matteotitta/awesome-claude-code-for-gtm,directory,Claude Code resources for GTM,4,medium,CC0,,2026-12-14,ok,
+Awesome GTM MCP servers,https://github.com/matteotitta/awesome-gtm-mcp-servers,directory,MCP servers for GTM tools,4,medium,CC0,,2026-12-14,ok,
+OneGTMLab tool and API directory,https://onegtmlab.dev,directory,64 tools and 53 official MCP servers,4,low,not stated,agency,2026-12-14,unverified,Pasted claim of 198 repos not found
+The GTM Index,https://thegtmindex.com,directory,"Editorial index of GTM resources, reviewed quarterly",learning,low,not stated,,2026-12-14,unverified,Pasted claim of 435+ resources not seen; GTM engineers page lists 20
+GTMLens playbooks,https://gtmlens.com,playbooks,"6 tool playbooks (HubSpot, HeyReach, Smartlead, RB2B, Default, Clay)",3;4,low,not stated,,2026-12-14,unverified,Drafted with AI per the site; check every claim
+GTM Lab newsletter,https://newsletter.gtmengineering.ai,operator,Weekly operator newsletter,learning,medium,all rights reserved,,2026-12-14,ok,"Over 11,000 subscribers; older Claymation archive at claygtmengineering.substack.com"
+Weflow revenue context layer cheat sheet,,framework,Context-layer maturity levels and blind spots,2,low,"LinkedIn post, ideas only",Weflow (vendor),2026-12-14,unverified,Read from a LinkedIn post screenshot; vendor claims left out
+How AI agents work (LinkedIn post),,framework,"Agent loop review: told, touched, tried, checked, logged",4,medium,"LinkedIn post, ideas only",,2026-12-14,unverified,Read from a LinkedIn post screenshot
+GTM revenue infra for 2027 (LinkedIn post),,framework,Ten-part build order; cross-checked against the stages,1;3;5,low,"LinkedIn post, ideas only",,2026-12-14,unverified,Read from a LinkedIn post screenshot; added the partner lane gap
