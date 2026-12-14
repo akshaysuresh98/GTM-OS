@@ -21,6 +21,8 @@ Python 3, standard library only, no network access.
 bash signal-engine/examples/run-example.sh
 ```
 
+The draft gate blocks unfilled fields in any common form (`{{first_name}}`, `{first_name}`, `<first_name>`, `%FIRSTNAME%`) and any figure, such as "3 days instead of 10", that isn't in your proof file. Without `--proof` it lists the figures it couldn't check.
+
 It screens 13 made-up accounts (showing every drop and why), checks a good and a weak draft, scores a draft three ways, compares the gate with a person's scores, and builds an AI answer share report.
 
 ## Use it for your team
