@@ -1,37 +1,103 @@
 ---
 name: job-search-crm
-description: Run a GTM Engineer job search as a focused account pipeline. Use for target company research, application tracking, recruiter and hiring-manager relationship mapping, follow-up planning, and safe configuration of the GTM-OS Job Search CRM.
+description: Run a GTM Engineer job search as an account-based pipeline, in the GTM-OS Job Search CRM app (Supabase) or in Google Sheets, Excel or Notion. Use to set up the CRM, define target companies and priority tiers, track applications and recruiter, hiring-manager and referral contacts, plan follow-ups, check for duplicates and missing facts, read the funnel by source, or change the CRM's schema safely.
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # Job Search CRM
 
-Treat a job search as a relationship-driven GTM motion. The record is the company and role, the buying group is the recruiter, hiring manager and referral network, and the next step is a dated task.
+A job search is a GTM motion: the accounts are target companies, the buying group is the
+recruiter, the hiring manager and anyone who can refer you, the plays are how you get in,
+and every next step is a dated task. This skill runs it in the five stages of the GTM
+Engineering field guide, in order. Later stages never skip an earlier one.
 
-## Workflow
+Files in this skill: `scripts/jobcrm.py` (sheet setup, checks, follow-up plan, funnel),
+`templates/sheet-crm/README.md` (Sheets, Excel and Notion setup),
+`references/stages-and-plays.md` (tiers, stage exit facts, plays, cadence, weekly review).
+The app, its database migrations and their tests are in the module's `app/` and `supabase/`
+folders; the skill works without them on the sheet path.
 
-1. Add a company and role as `Target Company`; capture the posting URL, work mode, salary range, sponsorship status and GTM stack evidence.
-2. Identify a relevant recruiter, hiring manager or referral. Record the public source and relationship context in the CRM; mark assumptions clearly.
-3. Move to `Referral Requested` or `Applied` only when that action has happened. The database creates one open follow-up task due in five days on either transition.
-4. Record interview stages promptly and keep `last_contacted_at` current so the Today view can surface applications that have gone quiet.
-5. Review overdue tasks before creating new outreach. Draft messages for the user to review; never contact a person automatically.
+## Start here: ask before building
 
-## Data rules
+Ask only what you don't already know, in one short message:
 
-- Use the exact stages and dropdown values in `app/src/config/crmSchema.ts`; update the migration check constraints when changing them.
-- Avoid duplicate company, contact and application records. Keep one application per distinct role.
-- Keep private contact details in the user's Supabase project, never in this public repository, sample fixtures or commit history.
-- Mark research as sourced, inferred or unknown. Do not invent salary, visa, stack or hiring-process details.
-- The browser may use only the Supabase anon key. Row-level security must remain enabled on every table, with owner checks on all reads and writes.
+1. **Goal:** which roles (for example founding or entry-level GTM Engineer), by when, and how
+   many live applications you want at once.
+2. **Constraints:** where you can work, work mode, visa sponsorship needed or not, pay floor.
+3. **Tooling:** the Supabase app, or a CRM in Google Sheets, Excel or Notion. With no CRM,
+   use a sheet; do not ask them to buy one.
+4. **Channels:** which ways in they will use (referrals, hiring-manager notes, recruiters,
+   job boards, events, content), and how many hours a week they have.
+
+## 1. Diagnose and define
+
+- Write the target profile: must-haves and fit signals, then the three priority tiers
+  (`references/stages-and-plays.md`, first section).
+- If a CRM already exists, run `jobcrm.py check` on an export first and fix what it lists
+  before adding anything new. Bad data compounds.
+- Agree the pipeline stages and what proves each one (stage exit facts). The stages are
+  fixed in the app's `app/src/config/crmSchema.ts`; the sheet path uses the same names.
+
+## 2. Model and build intelligence
+
+- Records: companies → contacts and applications → tasks, activity and stage history. One row
+  per real company, person and role; search before adding (match keys in the reference).
+- Research each target company from public sources: posting link, work mode, salary range,
+  sponsorship, GTM stack evidence, a hiring signal. Mark each fact sourced, inferred or
+  unknown. Never invent salary, visa, stack or process details.
+- Set `priority` from the tier rules, and a contact's `source_note` to where you found them.
+  Set `do_not_contact` when someone asks not to be contacted.
+
+## 3. Design plays
+
+- Pick at most three plays to run at once (Referral, Hiring Manager Outreach, Recruiter
+  Inbound, Cold Apply, Job Board, Network), each with its trigger, action and measure.
+- Set the application's `source` to the play, so the funnel can compare them later.
+- Follow the cadence: follow up five days after applying or asking for a referral, a
+  thank-you the day after each interview, one last nudge after seven quiet days, then close
+  as Rejected with reason No Response.
+- Draft messages for the person to review. Keep them short and specific to the role.
+
+## 4. Engineer, integrate and operate
+
+**App path (Supabase).** Run every file in `supabase/migrations/` in order, then the app (see
+the module README). The database does the operating work: it stamps `stage_entered_at` and
+`applied_at`, writes `application_stage_history`, creates the five-day follow-up when an
+application is created at or moved to Applied or Referral Requested (never twice while one is
+open), and moves `last_contacted_at` forward when an email, call or interview is logged. Three
+read-only views serve the weekly review: `job_search_funnel`, `job_search_quiet_applications`,
+`job_search_duplicates`.
+
+**Sheet path (Google Sheets, Excel, Notion).** Follow `templates/sheet-crm/README.md`:
+`jobcrm.py init`, import each CSV as a tab or database, add the dropdowns. You keep stage dates
+and history by hand; `jobcrm.py plan` lists the follow-up tasks the rules call for.
+
+**Schema changes (app path).** Schema first: a new migration under `supabase/migrations/`
+(never edit one that has already run), then `app/src/config/crmSchema.ts` and `app/src/types.ts`,
+then forms and views, then this skill and `jobcrm.py`'s allowed values. Keep stages, dropdowns
+and SQL check constraints identical. Keep automation in Postgres so the board, forms and direct
+SQL behave the same. Every table keeps row-level security scoped to `auth.uid()`, including
+checks that linked records belong to the same owner. The browser uses only the anon key.
+
+## 5. Measure, learn and optimise
+
+Weekly, 15 minutes (`references/stages-and-plays.md`, last sections): run the check, clear
+overdue tasks, read the interview rate by source, change one thing and write it down with the
+date. Below about 20 applications per source, read rates as a direction only.
 
 ## Approval gates
 
-Prepare drafts and task plans freely. Stop for explicit user approval before sending an email, LinkedIn message or other communication; importing or bulk-editing real contact records; or enabling an external automation. Never scrape or bypass a job board's access controls.
+Prepare drafts, task plans, research notes and migrations freely. Stop for the person's
+explicit yes before: sending an email, LinkedIn message or any other communication; importing,
+merging or bulk-editing real records; running a migration on their live Supabase project;
+or turning on any external automation, webhook or sender. Never scrape or get around a job
+board's or social network's access controls. Never put real names, contact details, keys or
+project URLs in this public repository, its fixtures or its commits.
 
-## Configuration changes
+## Tests
 
-Schema-first order: add a migration under `supabase/migrations/`, then update `app/src/config/crmSchema.ts`, the app form/list/board and this guide as needed. Keep the stage list, work-mode options and SQL check constraints aligned. Keep follow-up automation in Postgres so board, form and direct database updates behave the same way.
-
+- Sheet script: `cd scripts && python -m unittest test_jobcrm.py`
+- Migrations: `supabase/tests/run.sh` against a throwaway local Postgres (never a real project).
