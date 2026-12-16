@@ -1,0 +1,28 @@
+name: Job Search CRM build
+
+on:
+  pull_request:
+    paths:
+      - "job-search-crm/app/**"
+      - ".github/workflows/job-search-crm-build.yml"
+  push:
+    branches: [main]
+    paths:
+      - "job-search-crm/app/**"
+      - ".github/workflows/job-search-crm-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: job-search-crm/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+
