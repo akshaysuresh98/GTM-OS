@@ -238,7 +238,7 @@ function App() {
         </nav>
         <div className="sidebar-spacer" />
         <div className="privacy-note"><span className="privacy-dot" />Private to your account</div>
-        <button className="user-menu" onClick={() => void supabase.auth.signOut()}>
+        <button className="user-menu" onClick={() => void supabase?.auth.signOut()}>
           <span className="avatar">{session.user.email?.slice(0, 1).toUpperCase()}</span>
           <span className="user-copy"><strong>My workspace</strong><small>{session.user.email}</small></span>
           <LogOut size={15} />
