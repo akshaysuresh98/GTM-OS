@@ -18,11 +18,11 @@ Reusable GTM Engineering systems: the operating models, AI agent prompts, code a
 ## How every module is built
 
 - **A human approves** before anything reaches a real person.
-- **One shared table** sits between systems, so you can always see the state and change it.
+- **A visible source of truth** sits between steps within each module (a CSV, Sheet, CRM table or database), so state and hand-offs can be inspected.
 - **A manual fallback for every paid tool.**
-- **Automations up to the human step** in each module's `automations/` folder: scheduled runs, Slack summaries and agent prompts, with every send and CRM write left for a person to approve.
+- **Human approval gates** protect consequential actions. Some modules can run an already-approved sequence or a narrowly gated CRM update automatically; check each module's exact approval and stop rules before enabling it.
 - **No real contact data, IDs or credentials** in this repo; job-search records live in the user's private Supabase project.
-- **Skills for Claude Code** in each module's `skills/` folder, if you'd like an AI agent to do the setup.
+- **Agent Skills** in each module's `skills/` folder, designed for Claude Code and other compatible agents; each module documents its supported workflow.
 
 ## Disclaimer
 
