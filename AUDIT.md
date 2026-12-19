@@ -1,0 +1,33 @@
+# GTM-OS repository audit
+
+**Audit date:** 2026-12-20  
+**Scope:** Default branch, all 227 tracked file entries across the eight GTM modules, root documentation, representative Python utilities, automation entry points, the job-search CRM migrations and its SQL tests.
+
+## Findings addressed
+
+| Area | Finding | Change |
+|---|---|---|
+| Repository quality | CI built the React app but did not run the Python test suites or validate the source catalogue. | Added a repository quality workflow for Python compilation, available unit suites and source-library validation. |
+| Signal Engine | Holdout accounts beyond the same numeric cap as active work were silently discarded, shrinking the control group and biasing measurement. | Holdout rows are now retained; the cap applies only to active work, and work-cap drops remain logged. |
+| Signal Engine | A string beginning with http could pass as a source URL without being a valid absolute URL. | Added absolute HTTP(S) URL validation with a host requirement. |
+| Signal Engine | Invalid daily caps, cooldowns and holdout shares were not rejected explicitly. | Added fail-closed argument validation for these limits. |
+| Repository hygiene | Root ignore rules did not protect environment files or local database files consistently. | Expanded root ignore rules while allowing checked-in example env files. |
+| Architecture docs | Root README described one shared table across systems and implied every action required per-action human approval, which did not match all module-specific flows. | Clarified module-level sources of truth and approval/automation boundaries. |
+
+## Architecture reviewed
+
+- Investor outreach, company brain, deal desk, job-search CRM, LinkedIn outbound, Signal Engine, campaign dashboard and source library.
+- Agent Skill entry points and the documented hand-offs between research, drafting, review, approval and measurement.
+- Job-search CRM RLS policies, owner checks, stage-history triggers, follow-up idempotency and read-only views.
+- Automation shell entry points and whether they retain a human approval boundary before prospect-facing actions.
+
+## Remaining limitations / follow-up
+
+1. The job-search CRM README already documents that some v1.1 fields and the activity log are not yet exposed in the app UI. Database support does not mean the UI workflow is complete.
+2. The Supabase migration suite requires a disposable local PostgreSQL instance; it is not run by the new Python-only quality workflow.
+3. Third-party plan limits, prices, platform policies and linked source availability can change; revalidate them at the point of use.
+4. This audit reviewed repository content through GitHub's file interface. It did not execute the code in a local checkout. The new CI workflow is the executable verification gate; its run result must be checked after GitHub Actions completes.
+
+## Operating rule
+
+Do not enable live sends, CRM writes, scheduled jobs, external integrations or production database changes merely because a script or skill supports them. Follow the approval boundary documented by the relevant module.
