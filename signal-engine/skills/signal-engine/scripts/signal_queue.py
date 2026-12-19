@@ -30,6 +30,7 @@ import datetime as dt
 import hashlib
 import re
 import sys
+from urllib.parse import urlsplit
 
 WINDOWS = {"funding": 60, "new_leader": 90, "hiring": 30, "other": 30}
 TYPE_RANK = {"funding": 0, "new_leader": 0, "hiring": 1, "other": 2}
@@ -50,6 +51,15 @@ def domain_of(url):
     if len(parts) >= 3 and ".".join(parts[-2:]) in TWO_PART:
         return ".".join(parts[-3:])
     return ".".join(parts[-2:]) if len(parts) >= 2 else d
+
+
+def valid_http_url(value):
+    """Accept only absolute HTTP(S) source links with a host."""
+    try:
+        parsed = urlsplit((value or "").strip())
+        return parsed.scheme.lower() in {"http", "https"} and bool(parsed.netloc and parsed.hostname)
+    except ValueError:
+        return False
 
 
 def read_csv(path):
@@ -74,6 +84,12 @@ def in_holdout(domain, share):
 
 
 def screen(a):
+    if a.max < 1:
+        sys.exit("--max must be at least 1")
+    if a.cooldown < 0:
+        sys.exit("--cooldown must be zero or greater")
+    if not 0 <= a.holdout <= 1:
+        sys.exit("--holdout must be between 0 and 1")
     today = parse_date(a.today) if a.today else dt.date.today()
     if today is None:
         sys.exit("--today must be YYYY-MM-DD")
@@ -105,8 +121,8 @@ def screen(a):
         reason = None
         if not d:
             reason = "no website"
-        elif not link.startswith("http"):
-            reason = "no signal link (no link, no signal)"
+        elif not valid_http_url(link):
+            reason = "invalid signal link (use an absolute http:// or https:// URL)"
         elif when is None:
             reason = "no signal date"
         elif when > today:
@@ -144,10 +160,10 @@ def screen(a):
     for r in ranked:
         group = "holdout" if in_holdout(r["domain"], a.holdout) else "work"
         if group == "work" and work >= a.max:
-            drops.append((r.get("company") or r["domain"], f"over today's cap of {a.max} (try again tomorrow)"))
+            drops.append((r.get("company") or r["domain"], f"over today's work cap of {a.max} (try again tomorrow)"))
             continue
-        if group == "holdout" and held >= a.max:
-            continue
+        # Keep every deterministically assigned holdout row. The daily cap limits
+        # active work, not the control population used to measure the play.
         work += group == "work"
         held += group == "holdout"
         out.append(dict(r, group=group, play_id=a.play_id))
