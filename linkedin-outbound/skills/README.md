@@ -34,6 +34,12 @@ python3 linkedin-outbound/skills/linkedin-sdr-team/scripts/signal_score.py signa
 
 The scorer requires a source URL, ISO event date and high/medium evidence confidence. It applies freshness decay, keeps the strongest distinct signal per type and outputs an auditable score. See `references/buying-signals.md`.
 
+Run the regression tests with:
+
+```bash
+python3 -m unittest linkedin-outbound/skills/linkedin-sdr-team/scripts/test_signal_score.py -v
+```
+
 ## Operating boundary
 
 These skills can research, score, draft, lint, triage and analyse. A person reviews and sends all LinkedIn activity manually. No scraping, automated profile visits, connection requests or messages. CRM writes and live automations require separate explicit approval.
