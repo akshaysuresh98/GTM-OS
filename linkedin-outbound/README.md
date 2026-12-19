@@ -1,48 +1,84 @@
 # LinkedIn Outbound
 
-Account-first LinkedIn prospecting that a person sends by hand, from their own account, within LinkedIn's rules.
+Account-first LinkedIn prospecting and a complete, modular SDR operating team. All LinkedIn activity is reviewed and sent by a person from their own account.
 
-**profile check → accounts, then people → a sourced reason → capped daily list → draft → lint → a person sends → track → learn weekly**
+**onboard → calibrate voice → account/person fit → buying-signal research → score → draft → lint → human sends → reply handling → measure → improve**
 
-- **Fewer, better people.** Target accounts first, one to three people each, ranked by tier and how fresh their signal is.
-- **A reason with a source.** Every personal line points to where it came from (their post, a press release, a careers page). No source, no personal line.
-- **No pitch in the first touch.** Connection notes stay short, with no link and no offer. Follow-ups give something useful first.
-- **A daily list with caps.** 15 invites a day, 80 a week and 2 people per account a day by default, with a 90-day cooldown and the exclusion list applied.
-- **A linter for drafts.** Flags notes that are too long, pitch, include a link, use stock phrases, claim a conversation that never happened, or lack a source.
-- **No automation on LinkedIn.** Nothing here logs in, scrapes, visits profiles or sends. A person reviews and sends every message.
+- **Account-first targeting.** Select target accounts, then the relevant people within each account.
+- **31 buying-signal types.** Research growth, hiring, leadership, product, technology, commercial, public-priority and procurement events. Every signal needs a source and event date.
+- **Separate scoring dimensions.** Keep company fit, persona fit, signal strength and evidence confidence distinct.
+- **Sender voice calibration.** Build a voice profile from writing examples the sender provides or approves.
+- **Evidence-led personalisation.** Every specific personalisation claim points to a source. No source, no claim.
+- **A draft linter and handoff.** Catch unsupported claims, pitch-heavy connection notes, links, stock phrases and invented familiarity before review.
+- **Human-sent LinkedIn activity.** No scraping, automated profile visits, auto-connect or auto-send.
 
-> Please read the [Disclaimer](#disclaimer) before using this with real people.
+> Read the [Disclaimer](#disclaimer) before using this with real prospects.
 
-## Try it in two minutes
+## Quick start
 
-Python 3, standard library only, no network access.
+Python 3, standard library only for the queue and signal scoring utilities.
+
+Existing queue example:
 
 ```bash
 bash linkedin-outbound/examples/run-example.sh
 ```
 
-It builds today's list from 12 made-up prospects (showing who was skipped and why), lints four drafts (two fail on purpose) and prints weekly acceptance and reply stats.
+## Run the LinkedIn SDR Team
 
-## Use it for your team
+The team is made of an orchestrator and six specialist skills:
 
-1. Export prospects from Sales Navigator, your CRM or a licensed data provider into the columns in `skills/linkedin-outbound/templates/prospects.csv`.
-2. Build the list and draft:
+| Skill | Responsibility |
+|---|---|
+| `linkedin-sdr-onboard` | Offer, ICP, personas, proof, exclusions and approval rules |
+| `linkedin-voice-calibration` | Sender voice profile and feedback loop |
+| `linkedin-lead-filter` | Lead hygiene, ICP/persona fit and prioritisation |
+| `linkedin-draft-outreach` | Connection notes, follow-ups and lint |
+| `linkedin-sdr-reply-handler` | Reply classification, opt-outs and response drafts |
+| `linkedin-campaign-retro` | Funnel diagnosis and experiments |
+
+The orchestrator is `linkedin-sdr-team`. Its `references/buying-signals.md` contains 31 signal types, evidence rules, suggested weights and freshness decay. `references/workflow.md` documents the shared state model and operating loops.
+
+### Score signal evidence
+
+Prepare a CSV using `skills/linkedin-sdr-team/templates/signal-evidence.csv`, then run:
+
+```bash
+python3 linkedin-outbound/skills/linkedin-sdr-team/scripts/signal_score.py signal-evidence.csv --out scored-signals.csv
+```
+
+The script uses only the Python standard library. It requires a prospect ID, recognised signal type, source URL, ISO event date and high/medium evidence confidence. It scores the three strongest distinct signal types per prospect and applies freshness decay. It does not calculate ICP fit; keep that as a separate dimension.
+
+### Install skills for Claude Code
+
+From the GTM-OS root:
+
+```bash
+mkdir -p .claude/skills
+cp -r linkedin-outbound/skills/* .claude/skills/      # this project only
+# or
+cp -r linkedin-outbound/skills/* ~/.claude/skills/    # every project
+```
+
+Then ask: *"Run the LinkedIn SDR Team for this offer and ICP. Read the company brain first. Do not send anything."*
+
+## Existing manual prospecting workflow
+
+For the existing account-first queue, export prospects from Sales Navigator, your CRM or a licensed data provider into the columns in `skills/linkedin-outbound/templates/prospects.csv`.
 
 ```bash
 L=linkedin-outbound/skills/linkedin-outbound/scripts/li_queue.py
 python3 $L queue prospects.csv --tracker tracker.csv --out queue.csv
-python3 $L lint  drafts.csv           # exits 2 while any draft needs changes
-python3 $L stats tracker.csv          # weekly
+python3 $L lint drafts.csv
+python3 $L stats tracker.csv
 ```
 
-3. The sender reviews, edits and sends each message by hand, then logs it in `tracker.csv`.
-
-Or install the skill and ask your agent: *"Set up a LinkedIn outbound play for our tier 1 accounts."* See [skills/README.md](skills/README.md). Works best with the [company-brain](../company-brain/) module, which supplies your ICP, buyers' own words, approved claims and exclusions.
+A person reviews, edits and sends each message by hand, then logs the outcome in the tracker. See [skills/README.md](skills/README.md).
 
 ## Automations
 
-A daily run that builds the list, drafts and lints notes, and hands the sender one checklist, plus weekly stats and a reply sorter. Only the send stays manual. Runs from cron, GitHub Actions, n8n, Make, Zapier or a scheduled agent task, and posts only to your own Slack. See [automations/README.md](automations/README.md).
+The existing `automations/` folder runs work up to the human send step: list preparation, draft/lint, handoff, weekly stats and reply sorting. Any live workflow, integration or CRM write needs separate explicit approval. LinkedIn sending remains manual.
 
 ## Disclaimer
 
-Provided as is under GPL-3.0, with no warranty. All example people and companies are made up. LinkedIn's User Agreement prohibits bots, scraping and tools that automate activity on the site; this module is built for manual sending and does none of those things, but you are responsible for how you use LinkedIn and for its current limits, which vary by account. You are also responsible for data-protection law where your prospects live (for example GDPR in the EU and UK). AI output can be wrong, so keep the human review steps. Not legal advice. Not affiliated with or endorsed by LinkedIn or any other vendor.
+Provided as is under GPL-3.0, with no warranty. All example people and companies are made up. LinkedIn's User Agreement and account-specific limits can change; this module does not scrape, auto-visit profiles, auto-connect or auto-send, but you are responsible for complying with current platform rules and data-protection law where prospects live. AI output can be wrong, so keep the human review steps. Not legal advice and not affiliated with LinkedIn or any other vendor.
