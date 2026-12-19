@@ -17,7 +17,7 @@ Run a complete, modular LinkedIn SDR operation. This is the orchestrator; specia
 2. **Calibrate the sender's voice.** Use `linkedin-voice-calibration` with writing examples the sender supplies or approves. Save the resulting voice profile and get feedback on test drafts.
 3. **Import and clean leads.** Use `linkedin-lead-filter` and the existing `linkedin-outbound` schemas/tools. Normalise fields, deduplicate, suppress opt-outs and exclusions, and separate account fit from person fit.
 4. **Research buying signals.** Apply the 31-type taxonomy in `references/buying-signals.md`. Capture source URL, event date, confidence and evidence summary for each signal. Never convert a weak inference into a factual personalisation line.
-5. **Score and prioritise.** Score company fit, persona fit and buying signals separately. Use `scripts/signal_score.py` to calculate a freshness-adjusted signal score from the evidence CSV. Do not combine dimensions into a single score until campaign-specific weights are approved.
+5. **Score and prioritise.** When Signal Engine is the source, use `signal-engine/skills/signal-engine/scripts/export_linkedin.py` to hand off account-level evidence. Keep its holdout output separate and never outreach to those accounts. Verify each imported event, classify any unmapped type, and assign evidence confidence manually before using `scripts/signal_score.py`. Then score company fit, persona fit and buying signals separately. Do not combine dimensions into a single score until campaign-specific weights are approved.
 6. **Draft outreach.** Use `linkedin-draft-outreach` and the approved voice profile. Prepare a connection note and context-appropriate follow-ups, each tied to verified evidence and approved claims. Run the existing linter and record its results.
 7. **Human review and send.** Create a handoff queue. A person reviews, edits and sends each message manually from their own LinkedIn account. The agent does not log in, scrape, visit profiles or send.
 8. **Handle replies.** Use `linkedin-sdr-reply-handler` to classify supplied replies, draft responses and immediately mark opt-outs / disinterest as suppressed.
@@ -54,6 +54,7 @@ Run a complete, modular LinkedIn SDR operation. This is the orchestrator; specia
 - `templates/signal-evidence.csv` — signal evidence intake.
 - `templates/drafts.csv` — draft queue.
 - `scripts/signal_score.py` — standard-library Python signal scoring utility.
+- `references/signal-engine-integration.md` — account-level hand-off contract and runbook.
 
 ## Quick start
 
