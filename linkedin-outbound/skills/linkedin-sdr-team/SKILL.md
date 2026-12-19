@@ -1,49 +1,60 @@
 ---
 name: linkedin-sdr-team
-description: Orchestrate a human-supervised LinkedIn SDR workflow from business onboarding and voice calibration through lead scoring, personalised outreach drafts, reply handling and campaign retrospectives. Use when building or operating a complete LinkedIn outbound motion.
+description: Orchestrate a full LinkedIn SDR operating system: onboarding, voice calibration, lead intake, 31-type buying-signal research, lead scoring, personalised outreach, reply handling and campaign optimisation. Use when setting up or running a complete LinkedIn outbound motion.
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # LinkedIn SDR Team
 
-Run a complete, modular LinkedIn SDR operation. Coordinate six specialist skills: onboarding, voice calibration, lead filtering, outreach drafting, reply handling and campaign retrospectives.
+Run a complete, modular LinkedIn SDR operation. This is the orchestrator; specialist skills can also be used independently.
 
-## Operating sequence
+## End-to-end operating sequence
 
-1. **Onboard** — establish the offer, ICP, exclusions, target outcomes, evidence standards and approval rules. Do not process a prospect list until the operating brief is complete.
-2. **Calibrate voice** — learn the sender's natural writing patterns from examples they provide. Produce a voice profile and test drafts for approval.
-3. **Filter leads** — clean and qualify a user-provided or lawfully obtained lead list. Score only against documented ICP fit and observable, sourced buying signals.
-4. **Draft outreach** — prepare individual connection notes and follow-ups. Every personalised claim must have a source. Keep first touches relevant, concise and non-deceptive.
-5. **Handle replies** — classify replies, recommend next steps and draft responses. Stop on opt-out, disinterest or uncertainty.
-6. **Run a campaign retro** — analyse supplied campaign data, identify the weakest stage and recommend one controlled improvement.
-
-## Shared rules
-
-- Read the GTM-OS `company-brain` context when available: ICP, personas, buyer language, approved claims, proof, exclusions and operating rules.
-- Reuse the existing `linkedin-outbound` queue, linter, tracker and handoff tools where appropriate. Do not create a parallel system without a reason.
-- Keep a traceable record of source, observation date, fit rationale, score, draft status, approval and outcome.
-- Separate facts, hypotheses and unknowns. Never invent prospect activity, familiarity, intent, results or customer proof.
-- Use minimum necessary prospect data. Respect deletion requests and applicable privacy requirements.
-- A human reviews and sends every LinkedIn invite, message, InMail or comment. No scraping, automated profile visits, auto-connect, auto-send, account rotation or evasion of platform limits.
-- Never write to a CRM, trigger a live integration or enable a scheduled workflow without explicit approval for that action.
-- If the user asks for a task that crosses an approval gate, prepare the work and stop with a clear approval request.
-
-## Deliverables
-
-A completed run should leave: an approved operating brief, voice profile, scored lead list with evidence, reviewed draft queue, reply disposition log and campaign retro. Use the specialist skills independently when only one stage is needed.
+1. **Onboard the business.** Read the GTM-OS `company-brain` context first. Establish offer, ICP, personas, exclusions, approved proof, campaign goal, data-source policy and approval owners. Save the brief from `templates/sdr-brief.md`.
+2. **Calibrate the sender's voice.** Use `linkedin-voice-calibration` with writing examples the sender supplies or approves. Save the resulting voice profile and get feedback on test drafts.
+3. **Import and clean leads.** Use `linkedin-lead-filter` and the existing `linkedin-outbound` schemas/tools. Normalise fields, deduplicate, suppress opt-outs and exclusions, and separate account fit from person fit.
+4. **Research buying signals.** Apply the 31-type taxonomy in `references/buying-signals.md`. Capture source URL, event date, confidence and evidence summary for each signal. Never convert a weak inference into a factual personalisation line.
+5. **Score and prioritise.** Score company fit, persona fit and buying signals separately. Use `scripts/signal_score.py` to calculate a freshness-adjusted signal score from the evidence CSV. Do not combine dimensions into a single score until campaign-specific weights are approved.
+6. **Draft outreach.** Use `linkedin-draft-outreach` and the approved voice profile. Prepare a connection note and context-appropriate follow-ups, each tied to verified evidence and approved claims. Run the existing linter and record its results.
+7. **Human review and send.** Create a handoff queue. A person reviews, edits and sends each message manually from their own LinkedIn account. The agent does not log in, scrape, visit profiles or send.
+8. **Handle replies.** Use `linkedin-sdr-reply-handler` to classify supplied replies, draft responses and immediately mark opt-outs / disinterest as suppressed.
+9. **Measure and improve.** Use `linkedin-campaign-retro` to validate funnel definitions, analyse outcomes, identify the earliest bottleneck and propose one controlled experiment.
 
 ## Specialist skills
 
-- `linkedin-sdr-onboard`
-- `linkedin-voice-calibration`
-- `linkedin-lead-filter`
-- `linkedin-draft-outreach`
-- `linkedin-reply-handler`
-- `linkedin-campaign-retro`
+- `linkedin-sdr-onboard` — campaign and business onboarding.
+- `linkedin-voice-calibration` — sender voice profile and draft calibration.
+- `linkedin-lead-filter` — CSV hygiene, exclusions, ICP qualification and prioritisation.
+- `linkedin-draft-outreach` — sourced message drafting and pre-send lint.
+- `linkedin-sdr-reply-handler` — reply classification, opt-out handling and response drafts.
+- `linkedin-campaign-retro` — funnel diagnosis and campaign experiments.
+- `linkedin-outbound` — existing queue, linter, tracker and handoff workflow.
+
+## Shared operating rules
+
+- Read the GTM-OS `company-brain` files when available: ICP, personas, buyer language, approved claims, proof, exclusions and operating rules.
+- Use the 31-signal taxonomy as a research checklist, not as a claim that a prospect intends to buy.
+- Every signal needs a source and event date. Keep facts, hypotheses and unknowns separate.
+- Keep company fit, persona fit, signal strength and evidence confidence visible as separate dimensions.
+- Use minimum necessary prospect data and lawful, authorised data sources. No sensitive-trait targeting.
+- Respect opt-outs, exclusions, cooldowns and platform limits.
+- No scraping, automated profile visits, auto-connect, auto-send, account rotation or platform-limit evasion.
+- A human reviews and sends every LinkedIn invite, message, InMail or comment.
+- CRM writes, live integrations and scheduled automations require separate explicit approval.
+- Approval to research or draft is not approval to send. Approval for one batch is not blanket approval for later batches.
+
+## Files
+
+- `references/buying-signals.md` — 31 signal types, weights, freshness decay and evidence confidence.
+- `references/workflow.md` — operating architecture, state model, agent responsibilities and daily/weekly loops.
+- `templates/sdr-brief.md` — campaign onboarding brief.
+- `templates/signal-evidence.csv` — signal evidence intake.
+- `templates/drafts.csv` — draft queue.
+- `scripts/signal_score.py` — standard-library Python signal scoring utility.
 
 ## Quick start
 
-Ask: "Onboard this LinkedIn SDR play for [offer] and [ICP]. Use the company brain if present. Do not send anything."
+"Run the LinkedIn SDR Team for [offer] and [ICP]. Start by reading the company brain, create the operating brief, and stop before any outreach is sent."
