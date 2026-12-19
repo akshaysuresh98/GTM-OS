@@ -62,6 +62,16 @@ cp -r linkedin-outbound/skills/* ~/.claude/skills/    # every project
 
 Then ask: *"Run the LinkedIn SDR Team for this offer and ICP. Read the company brain first. Do not send anything."*
 
+## Signal Engine integration
+
+Signal Engine can supply sourced account-level buying signals to this SDR team. The adapter keeps holdout accounts separate, maps only known signal types and leaves evidence confidence blank for analyst review. It does not invent contacts or bypass person-level qualification.
+
+```bash
+python signal-engine/skills/signal-engine/scripts/export_linkedin.py runs/YYYY-MM-DD/today.csv --evidence-out campaigns/my-campaign/signal-evidence.csv --holdout-out campaigns/my-campaign/holdout.csv
+```
+
+Follow [the integration runbook](skills/linkedin-sdr-team/references/signal-engine-integration.md) before scoring or outreach.
+
 ## Existing manual prospecting workflow
 
 For the existing account-first queue, export prospects from Sales Navigator, your CRM or a licensed data provider into the columns in `skills/linkedin-outbound/templates/prospects.csv`.
