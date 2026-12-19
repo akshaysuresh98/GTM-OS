@@ -1,4 +1,12 @@
 __pycache__/
-*.pyc
+*.py[cod]
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local.*
+*.sqlite
+*.sqlite3
+*.db
 */examples/out/
 runs/
