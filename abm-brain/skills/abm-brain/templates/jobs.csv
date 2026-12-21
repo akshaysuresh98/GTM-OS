@@ -1,0 +1,4 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Intent read,0 8 * * 1,read,intent reader,Your Name,team,report,,,
+Briefs and pages,weekdays,writes,brief and page drafts,Your Name,team,review,Your Name,,Intent read
+Brain upkeep,0 15 * * 5,writes,upkeep proposals,Your Name,team,review,Your Name,,

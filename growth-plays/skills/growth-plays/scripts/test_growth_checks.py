@@ -106,6 +106,34 @@ class OwnHistory(unittest.TestCase):
         self.assertIn("replies ok but few positive", r.stdout)
 
 
+class SeoChecks(unittest.TestCase):
+    def test_decay_and_robots(self):
+        r = run("seo_checks.py", "decay", "--pages", str(D / "seo-pages.csv"))
+        self.assertEqual(r.returncode, 1)
+        self.assertRegex(r.stdout, r"spend-cube: .*lost rank")
+        self.assertRegex(r.stdout, r"winter-buying: .*seasonal: likely")
+        r = run("seo_checks.py", "robots", "--robots", str(D / "robots.txt"))
+        self.assertRegex(r.stdout, r"PerplexityBot .*BLOCKED")
+
+    def test_cannibal_clusters_titles(self):
+        self.assertIn('QUERY "spend cube": 2 pages', run("seo_checks.py", "cannibal", "--pairs", str(D / "seo-pairs.csv")).stdout)
+        self.assertIn('CLUSTER "spend analysis": 2 keyword', run("seo_checks.py", "clusters", "--serps", str(D / "seo-serps.csv")).stdout)
+        self.assertIn("same title on 2 pages", run("seo_checks.py", "titles", "--crawl", str(D / "seo-crawl.csv")).stdout)
+
+
+class EcomNumbers(unittest.TestCase):
+    def test_margin_tiers_concentration(self):
+        r = run("ecom_numbers.py", "margin", "--periods", str(D / "ecom-periods.csv"))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("QUESTION 2026-11", r.stdout)
+        self.assertIn("PROPOSE UP to tier 3", run("ecom_numbers.py", "tiers", "--days", str(D / "ecom-days.csv"), "--tiers", str(D / "ecom-tiers.csv"), "--current", "2").stdout)
+        self.assertIn("80% of launches", run("ecom_numbers.py", "concentration", "--launches", str(D / "ecom-launches.csv")).stdout)
+
+    def test_rpv_and_affiliates(self):
+        self.assertIn("needs 400 more visitors", run("ecom_numbers.py", "rpv", "--test", str(D / "ecom-test.csv")).stdout)
+        self.assertIn("HOLD   @offtopic", run("ecom_numbers.py", "affiliates", "--creators", str(D / "ecom-affiliates.csv")).stdout)
+
+
 class CreatorPrice(unittest.TestCase):
     def test_fair_prices(self):
         r = run("creator_price.py", "--paid-cpm", "12", "--creators", str(D / "creators.csv"))

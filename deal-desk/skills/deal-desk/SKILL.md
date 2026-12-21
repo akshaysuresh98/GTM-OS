@@ -50,3 +50,4 @@ Drafting emails, briefs, pricing options and reports is always fine. A price or 
 - `references/calls-and-demos.md`: discovery prep, stakeholder map, objection map, demo follow-up.
 - `references/pricing.md`: value metric, tier builder, discount guardrails, price tests.
 - `references/pipeline-health.md`: deal risk signals, forecast categories and sanity checks, the Monday brief, and where warehouse reporting takes over.
+- `scripts/account_engagement.py`: `heat` (weighted, fading engagement per account), `forwards` (visitors who were never sent the page), `signals` (meetings per signal acted on). Read-only; alerts go to the owner, never the buyer.

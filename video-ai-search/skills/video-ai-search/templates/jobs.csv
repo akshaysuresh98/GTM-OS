@@ -1,0 +1,3 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Citation check,0 8 * * 1,network,citation checker,Your Name,team,review,Your Name,,
+Video plans,0 10 1 * *,writes,video planner,Your Name,team,review,Your Name,,

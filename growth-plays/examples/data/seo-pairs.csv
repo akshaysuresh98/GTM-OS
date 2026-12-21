@@ -1,0 +1,6 @@
+query,page,clicks,impressions,position
+spend cube,/blog/spend-cube,80,4000,8.4
+spend cube,/guides/spend-cube-template,30,1500,6.0
+tail spend,/blog/tail-spend,200,4000,4.0
+supplier risk,/guides/supplier-risk,90,7000,2.2
+supplier risk,/blog/supplier-risk-score,10,40,22.0

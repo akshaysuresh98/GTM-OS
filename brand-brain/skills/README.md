@@ -1,0 +1,17 @@
+# Skills
+
+| Skill | Use it for |
+|---|---|
+| `brand-brain` | The material a creative agent works from ahead of any brief: the product catalog, claims you may and may not make, palette and type, the current collection, a shot list and visual references, tone with lines you'd never write, and ads that already worked. A moodboard agent proposes directions and a visual agent produces assets in every channel size after a person picks one |
+
+## Install (Claude Code)
+
+From the repo root:
+
+```bash
+mkdir -p .claude/skills && cp -r brand-brain/skills/* .claude/skills/      # this project only
+# or
+cp -r brand-brain/skills/* ~/.claude/skills/                                 # every project
+```
+
+Other agents that read `SKILL.md` folders can load the same folder. The checks it runs live in [growth-plays](../../growth-plays/), [agent-teams](../../agent-teams/), [signal-engine](../../signal-engine/) and [deal-desk](../../deal-desk/), so install those too.

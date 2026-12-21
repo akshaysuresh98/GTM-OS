@@ -1,0 +1,4 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Signals,0 7 * * 1-5,read,signals,Your Name,team,report,,,
+Drafts,weekdays,writes,writer drafts,Your Name,team,review,Your Name,,Signals
+Pipeline review,0 14 * * 5,read,pipeline review,Your Name,team,report,,,

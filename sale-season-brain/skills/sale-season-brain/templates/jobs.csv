@@ -1,0 +1,3 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Guard check,0 9 * * *,gate,guardrails,Your Name,team,review,Your Name,,
+Daily plan,0 10 * * *,writes,media buyer proposals,Your Name,team,review,Your Name,,Guard check

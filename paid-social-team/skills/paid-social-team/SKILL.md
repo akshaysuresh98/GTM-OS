@@ -53,7 +53,7 @@ Eight agents, one job each, from what competitors pay to scale to scaling your o
 
 ### Media buyer
 - Full days only; reads click rate, cost per click, landing views, the step in between, then the business result; a cheap metric never decides alone.
-- Under its spend gate an ad is unread. When one ad set takes most of a shared budget within days, at target it proposes a scale and below target an iteration.
+- An ad that has not reached its spend gate is not judged yet. When one ad set takes most of a shared budget within days, at target it proposes a scale and below target an iteration.
 - Stops an ad early when a first signal is plainly bad; grows winners gradually by copying them into a separate growth campaign and lifting spend by a fifth to a third at a time; switches ads off rather than removing them.
 
 ### Reporter

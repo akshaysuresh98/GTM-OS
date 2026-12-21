@@ -1,0 +1,3 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Weekly analysis,0 9 * * 1,read,analyst,Your Name,team,report,,,
+Drafts,weekdays,writes,writer drafts,Your Name,team,review,Your Name,,

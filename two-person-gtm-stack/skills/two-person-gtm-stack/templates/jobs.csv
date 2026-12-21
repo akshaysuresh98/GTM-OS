@@ -1,0 +1,4 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Signals,0 7 * * 1-5,read,signal check,Your Name,team,report,,,
+Sequence drafts,weekdays,writes,sequence drafts,Your Name,team,review,Your Name,,Signals
+Friday log,0 16 * * 5,read,sequence results,Your Name,team,report,,,

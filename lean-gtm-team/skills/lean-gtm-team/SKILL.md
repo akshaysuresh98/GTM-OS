@@ -12,7 +12,7 @@ metadata:
 A small B2B team rarely has people for every go-to-market job, so seven agents cover them and a coordinating agent keeps them on a timetable. Their output arrives as cards on a single board split into waiting and approved; nothing leaves the board or touches the CRM until it is approved.
 
 ## Start by asking
-1. What do you sell, to whom, at what price, and against which competitors?
+1. What is the product, who buys it, what does it cost, and who are the main competitors?
 2. Which CRM (or Google Sheets, Excel or Notion standing in for one), call notes tool and calendar do you use?
 3. Who approves cards on the board, and how fast can they review each day?
 4. Which agent do you need first? Start with that one and the chief of staff, then add the rest one at a time.

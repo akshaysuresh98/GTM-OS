@@ -35,6 +35,15 @@ python3 $D discount deals.csv --max-pct 15
 python3 $D brief    deals.csv --out monday-brief.md
 ```
 
+For account-based work, read how target accounts engage with the pages you send (alerts go to the account owner, never the buyer):
+
+```bash
+E=deal-desk/skills/deal-desk/scripts/account_engagement.py
+python3 $E heat     --events events.csv                       # weighted, fading engagement per account
+python3 $E forwards --sent sent.csv --visits visits.csv       # visitors who were never sent the page
+python3 $E signals  --acted acted.csv                         # which signals led to meetings
+```
+
 Everything is read-only: the script never writes to your CRM. Or install the skill and ask your agent: *"Prep my discovery call with Ulmoro Foods"* or *"Which deals in this export are at risk?"* See [skills/README.md](skills/README.md).
 
 Works best with the [company-brain](../company-brain/) module, which gives the deal desk your ICP, proof and approved claims.

@@ -1,0 +1,4 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Signals,0 7 * * 1,read,signal watcher,Your Name,team,report,,,
+Briefs and pages,weekdays,writes,brief and page drafts,Your Name,team,review,Your Name,,Signals
+Engagement,0 8 * * 1-5,read,engagement watcher,Your Name,team,report,,,

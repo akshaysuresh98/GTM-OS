@@ -27,15 +27,19 @@ jobs:
         run: python -m unittest discover -s linkedin-outbound/skills/linkedin-sdr-team/scripts -p "test_*.py" -v
       - name: LinkedIn lead table tests
         run: python -m unittest discover -s linkedin-outbound/skills/linkedin-outbound/scripts -p "test_*.py" -v
+      - name: Deal desk engagement tests
+        run: python -m unittest discover -s deal-desk/skills/deal-desk/scripts -p "test_*.py" -v
+      - name: Company brain scaffold tests
+        run: python -m unittest discover -s company-brain/skills/company-brain/scripts -p "test_*.py" -v
       - name: Signal Engine queue tests
         run: python -m unittest discover -s signal-engine/skills/signal-engine/scripts -p "test_*.py" -v
       - name: Agent team schedule tests
         run: python -m unittest discover -s agent-teams/skills/agent-teams/scripts -p "test_*.py" -v
       - name: Growth play check tests
         run: python -m unittest discover -s growth-plays/skills/growth-plays/scripts -p "test_*.py" -v
-      - name: Agent team job lists
+      - name: Module examples
         run: |
-          for f in *-team/examples/run-example.sh; do
+          for f in */examples/run-example.sh; do
             echo "== $f"; bash "$f"
           done
       - name: Growth plays example run

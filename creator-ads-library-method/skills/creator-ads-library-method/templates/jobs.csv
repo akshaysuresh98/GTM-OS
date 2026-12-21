@@ -1,0 +1,2 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Library read,0 9 1 * *,read,library reader,Your Name,team,report,,,

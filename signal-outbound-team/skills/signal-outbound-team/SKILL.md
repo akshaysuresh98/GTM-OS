@@ -39,7 +39,7 @@ Seven agents split the prospecting day between them, and they share one rule: wi
 | Activity on a competitor's post | they are shopping the category | within days | the person who engaged |
 | A comment left on a post about your problem area | the issue is live for them | only a few days | whoever left it |
 
-- Every signal has a link and a date. Two signals on one account travel together. Weak signals stay with the finder.
+- Every signal carries its source link and the date it happened. Two signals on one account travel together. Weak signals stay with the finder.
 
 ### Competitor watcher
 - Records who reacts to competitors' posts and to niche creators' posts on your problem: the post link, the date, and their comment quoted exactly (a comment weighs more than a like). Watches only the competitors that actually show up in your deals. It never comments and never contacts anyone.

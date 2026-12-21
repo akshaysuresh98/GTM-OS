@@ -1,0 +1,4 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Morning verdicts,0 8 * * 1-5,read,media agent,Your Name,team,report,,,
+Next tests,0 10 * * 1,writes,creative agent,Your Name,team,review,Your Name,,Morning verdicts
+Brain upkeep,0 15 * * 5,writes,upkeep proposals,Your Name,team,review,Your Name,,

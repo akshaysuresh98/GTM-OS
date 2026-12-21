@@ -1,0 +1,41 @@
+# Creator program method
+
+Brands that scale with creators run it like a sales floor: many small creators, fast outreach, a fair price set from paid reach, and freedom in how the video is made. This module sets out the method and the numbers behind it.
+
+> Please read the [Disclaimer](#disclaimer) before using this with real data or real people.
+
+## The team
+
+| Role | Runs | Hands to |
+|---|---|---|
+| Scout | weekly | outreach |
+| Outreach | daily | a person to approve |
+| Brief writer | per creator | the creator, after approval |
+| Program reader | monthly | the team |
+
+Each role's rules, what it never does and where a person decides are in [skills/creator-program-method/SKILL.md](skills/creator-program-method/SKILL.md).
+
+## Try it
+
+```bash
+bash creator-program-method/examples/run-example.sh
+```
+
+It checks the team's starting job list (`skills/creator-program-method/templates/jobs.csv`): a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review.
+
+## Use it
+
+1. Fill `skills/creator-program-method/templates/context.md`, or point the team at a [company-brain](../company-brain/) folder.
+2. Edit the job list with your owners, approvers and times, and run the lint again.
+3. Set up one role at a time in the agent app you use, test it on about ten records by hand, then schedule it.
+4. Run the checks from the GTM-OS root:
+
+```bash
+python3 growth-plays/skills/growth-plays/scripts/creator_price.py --paid-cpm 12 --creators creators.csv
+python3 growth-plays/skills/growth-plays/scripts/ecom_numbers.py affiliates --creators affiliates.csv
+python3 growth-plays/skills/growth-plays/scripts/content_numbers.py outliers --items items.csv
+```
+
+## Disclaimer
+
+Provided as is under GPL-3.0, with no warranty. The team drafts and proposes; a person approves every send, post, publish, CRM change and budget change. Follow each platform's rules and the email, data-protection and advertising-disclosure law where you operate. AI output can be wrong, so keep the human review steps. Not legal advice. Not affiliated with or endorsed by any tool vendor.

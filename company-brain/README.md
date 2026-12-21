@@ -27,6 +27,8 @@ It builds a brain for a made-up company, adds a sourced proof point and a buyer 
 ```bash
 S=company-brain/skills/company-brain/scripts
 python3 $S/scaffold.py ./my-brain --company "Your company" --owner "RevOps lead" --approver "Head of Sales"
+python3 $S/brain_scaffold.py make --kind abm --out ./abm-brain   # a brain for one kind of work: abm, sales, gtm, paid-ads, sale-season, brand, product-visuals, team-os
+python3 $S/brain_scaffold.py check --kind abm --dir ./abm-brain
 # fill context/*.md with sourced facts, then:
 python3 $S/brain.py index ./my-brain                     # one-line index per file
 python3 $S/brain.py check ./my-brain                     # empty files, stale review dates, oversized files

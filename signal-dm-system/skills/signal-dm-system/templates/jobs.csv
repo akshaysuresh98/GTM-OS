@@ -1,0 +1,4 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Signals,0 8 * * 1-5,read,signal finder,Your Name,team,report,,,
+DM drafts,weekdays,writes,writer drafts,Your Name,team,review,Your Name,,Signals
+Lead table check,0 9 * * 1-5,read,lead tracker check,Your Name,team,report,,,

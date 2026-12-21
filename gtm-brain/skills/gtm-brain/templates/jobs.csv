@@ -1,0 +1,2 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Brain upkeep,0 15 * * 5,writes,upkeep proposals,Your Name,team,review,Your Name,,

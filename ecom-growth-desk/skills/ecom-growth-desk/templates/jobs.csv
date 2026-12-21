@@ -1,0 +1,3 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Morning read,0 8 * * *,read,ad account and numbers,Your Name,team,report,,,
+Weekly plan,0 10 * * 1,writes,creative and test proposals,Your Name,team,review,Your Name,,Morning read

@@ -1,0 +1,6 @@
+page,clicks_now,clicks_before,impressions_now,impressions_before,position_now,position_before,clicks_last_year,position,impressions,clicks
+/blog/spend-cube,120,300,9000,9200,8.4,3.1,280,8.4,9000,120
+/blog/tail-spend,200,260,4000,6200,4.0,4.1,250,4.0,4000,200
+/guides/supplier-risk,90,180,7000,7100,2.2,2.0,170,2.2,7000,90
+/pricing,400,420,5000,5100,1.5,1.4,,1.5,5000,400
+/blog/winter-buying,60,150,3000,3100,5.0,5.1,55,5.0,3000,60

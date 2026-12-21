@@ -1,0 +1,4 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Scan,0 8 * * 1,read,scanner,Your Name,team,report,,,
+Post drafts,0 10 * * 2,writes,writer drafts,Your Name,team,review,Your Name,,Scan
+Commenter replies,*/60 9-18 * * 1-5,writes,commenter drafts,Your Name,team,review,Your Name,,

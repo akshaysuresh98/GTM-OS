@@ -1,0 +1,4 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Monthly audit,0 8 1 * *,read,auditor,Your Name,team,report,,,
+AI answers check,0 8 * * 1,network,AI search desk,Your Name,team,review,Your Name,,
+Content drafts,weekdays,writes,content drafts,Your Name,team,review,Your Name,,

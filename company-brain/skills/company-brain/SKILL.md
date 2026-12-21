@@ -94,3 +94,4 @@ Editing drafts in the brain is fine. Changing `approved-claims.md`, `exclusions.
 - `templates/`: context-file (frontmatter standard), ingest-note, brain-review, and `workspace/` (the starter brain that `scaffold.py` copies).
 - `scripts/scaffold.py`: create a new brain folder from `templates/workspace/`.
 - `scripts/brain.py`: `index` (write INDEX.md), `check` (health report), `pack` (rules plus task context under a token budget), `rule` (a correction into a rule), `review` (sourced, partial or empty per file, guesses, rules, readers). Run with `--help`.
+- `scripts/brain_scaffold.py`: lay out (`make`) or check (`check`) a brain for one kind of work: abm, sales, gtm, paid-ads, sale-season, brand, product-visuals, team-os. Each module named after one of these (for example [abm-brain](../../../abm-brain/)) ships the filled-in layout and the agents that read it.

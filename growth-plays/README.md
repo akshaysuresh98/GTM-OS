@@ -3,7 +3,7 @@
 Seven ready growth plays, each on one page with its trigger, who it reaches and who it never reaches, its steps, where a person decides, what to measure and when to stop, plus three checks that propose and hold but never act.
 
 - **Lead magnet loop with commenter tiers:** a weekly LinkedIn giveaway where every commenter is put in a tier by a written fit rule, and the booking link only goes to people who fit.
-- **Account pages with the account's own numbers:** one page per top account, with sourced estimates, sent by the owner, with forwards traced back to the signal that started it.
+- **Account pages with the account's own numbers:** one page per top account, with sourced estimates, sent by the owner, with each forward linked to the signal that first brought the account in.
 - **Two-person loop:** content warms the target accounts; an account that engages twice is handed to outbound with its context.
 - **Video answers for AI search:** one video per buyer question, answered in the first minute, with a weekly check of who AI assistants name.
 - **Paid social creative testing:** briefs from customer words, one promise per ad, and a daily verdict per ad.
@@ -25,6 +25,8 @@ The checks:
 | `ad_launch_check.py` | Exit 1 when a launch plan has a missing bet, mixed formats, wrong sizes, add-ons on, no tracking, bad names, a past start time or floors that crowd the budget |
 | `content_numbers.py` | Short video: outliers against each account's usual, scale/keep/cut calls by thirds, buyer-quote angles that need two sources, and a posting plan check |
 | `own_history.py` | Rates this campaign or week against your own past results in thirds; exit 1 when replies, positive replies or calls are bad |
+| `seo_checks.py` | Search and AI-search numbers: pages losing clicks and why, top-ten pages under your own click rate, your pages competing for one query, keyword groups, title problems, which AI crawlers robots.txt lets in |
+| `ecom_numbers.py` | Clean revenue, margin after ads, spend tiers held for seven days, concentration, a free-shipping threshold, revenue per visitor for one-change tests, and the bar for shop affiliates |
 
 > Please read the [Disclaimer](#disclaimer) before using this with real data.
 

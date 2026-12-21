@@ -1,0 +1,4 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Find buyers,0 7 * * 1-5,read,finder,Your Name,team,report,,,
+Research and drafts,weekdays,writes,researcher drafts,Your Name,team,review,Your Name,,Find buyers
+Brain upkeep,0 15 * * 5,writes,upkeep proposals,Your Name,team,review,Your Name,,

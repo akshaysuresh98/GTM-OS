@@ -1,0 +1,2 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Funnel map,0 9 1 * *,read,mapper,Your Name,team,report,,,
