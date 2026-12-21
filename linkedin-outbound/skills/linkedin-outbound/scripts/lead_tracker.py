@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Check the one lead table a team of outreach agents shares, and list who is due a follow-up.
+
+Several agents working one list go wrong in the same few ways: two agents write to the same
+person, a follow-up goes out after the person already answered, the same angle is used twice,
+someone who asked us to stop is written to again, or a weak fit slips through to a draft. This
+reads the shared table as a CSV, one row per lead, and lists every such problem. It sends
+nothing, changes nothing and calls no tool.
+
+  lead_tracker.py check --tracker leads.csv [--never never.csv] [--today YYYY-MM-DD]
+                        [--wait 3] [--second-wait 5] [--min-score 70] [--max-follow-ups 2]
+      leads.csv columns: name, company, profile, signal, signal_link, signal_date, score,
+      status, last_message_date, follow_ups, angles_used (separated by ;), fit (optional:
+      yes, no or missing).
+      status is one of: found, researched, waiting for approval, sent, replied, booked,
+      parked, do not contact. Each status has one owner, so one lead has one owner at a time:
+      found (researcher), researched (opener), waiting for approval (a person), sent
+      (follow-ups), replied (replier), booked (a person), parked and do not contact (nobody).
+      never.csv: one column, profile or company; anyone on it may only be "do not contact".
+
+Problems: an unknown status; the same profile twice; someone on the never list in any other
+status; a lead past "found" with no signal link or date; a lead at "researched" or later whose
+score is under --min-score; more follow-ups than --max-follow-ups; an angle used twice with
+one person; a booked lead whose fit isn't "yes".
+Due list: "sent" leads whose last message is --wait days old (first follow-up), then
+--second-wait days after that (second), and after the last follow-up, park. A lead that
+replied is never due: a reply stops every follow-up.
+
+Exit codes: 0 no problems (the due list may still have rows), 1 problems found, 2 bad input.
+Standard library only.
+"""
+import argparse, csv, datetime as dt, sys
+
+STATUSES = {"found": "researcher", "researched": "opener", "waiting for approval": "a person",
+            "sent": "follow-ups", "replied": "replier", "booked": "a person",
+            "parked": "nobody", "do not contact": "nobody"}
+PAST_FOUND = {"researched", "waiting for approval", "sent", "replied", "booked"}
+SCORED = {"researched", "waiting for approval", "sent"}
+
+
+def day(v, who):
+    try:
+        return dt.date.fromisoformat((v or "").strip()[:10])
+    except ValueError:
+        raise ValueError(f"{who}: '{v}' is not a date (YYYY-MM-DD)")
+
+
+def check(a):
+    with open(a.tracker, newline="", encoding="utf-8") as f:
+        rows = [{(k or "").strip().lower(): (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f)]
+    need = {"name", "profile", "status", "signal_link", "signal_date", "score", "last_message_date", "follow_ups", "angles_used"}
+    if not rows or need - set(rows[0]):
+        raise ValueError("leads.csv needs columns: " + ", ".join(sorted(need)))
+    never = set()
+    if a.never:
+        with open(a.never, newline="", encoding="utf-8") as f:
+            never = {line[0].strip().lower() for line in csv.reader(f) if line and line[0].strip()}
+    today = day(a.today, "--today") if a.today else dt.date.today()
+    probs, due, seen = [], [], {}
+    for i, r in enumerate(rows, start=2):
+        who = f"row {i} {r['name'] or r['profile']}"
+        st = r["status"].lower()
+        if st not in STATUSES:
+            probs.append(f"{who}: status '{r['status']}' is not one of {', '.join(STATUSES)}")
+            continue
+        p = r["profile"].lower()
+        if p in seen:
+            probs.append(f"{who}: same profile as row {seen[p]}; one lead, one row, one owner")
+        seen[p] = i
+        barred = bool(never & {p, r.get("company", "").lower()})
+        if barred and st != "do not contact":
+            probs.append(f"{who}: on the never-contact list but status is '{st}'")
+        if st in PAST_FOUND and not (r["signal_link"] and r["signal_date"]):
+            probs.append(f"{who}: no signal link or date; it shouldn't have left 'found'")
+        if st in SCORED:
+            try:
+                if float(r["score"] or 0) < a.min_score:
+                    probs.append(f"{who}: score {r['score'] or 0} is under {a.min_score:g}; park it with the reason")
+            except ValueError:
+                raise ValueError(f"{who}: score '{r['score']}' is not a number")
+        try:
+            n = int(r["follow_ups"] or 0)
+        except ValueError:
+            raise ValueError(f"{who}: follow_ups '{r['follow_ups']}' is not a whole number")
+        if n > a.max_follow_ups:
+            probs.append(f"{who}: {n} follow-ups, more than {a.max_follow_ups}")
+        angles = [x.strip().lower() for x in r["angles_used"].split(";") if x.strip()]
+        for x in sorted({x for x in angles if angles.count(x) > 1}):
+            probs.append(f"{who}: angle '{x}' used twice")
+        if st == "booked" and "fit" in r and r["fit"].lower() != "yes":
+            probs.append(f"{who}: booked but fit is '{r['fit'] or 'blank'}'; book only people who are interested and fit")
+        if st == "sent" and r["last_message_date"] and not barred:
+            quiet = (today - day(r["last_message_date"], who)).days
+            gap = a.wait if n == 0 else a.second_wait
+            if quiet >= gap:
+                step = "park: no more follow-ups" if n >= a.max_follow_ups else f"follow-up {n + 1} due"
+                due.append(f"{r['name'] or r['profile']:24} quiet {quiet} days · {step}")
+    if due:
+        print("Due (drafts for a person to approve; nothing is sent from here):")
+        for d in due:
+            print("  " + d)
+    for p in probs:
+        print("  PROBLEM " + p)
+    print(f"{len(rows)} lead(s); {len(due)} due; {len(probs)} problem(s).")
+    return 1 if probs else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("check")
+    c.add_argument("--tracker", required=True)
+    c.add_argument("--never")
+    c.add_argument("--today")
+    c.add_argument("--wait", type=int, default=3)
+    c.add_argument("--second-wait", type=int, default=5)
+    c.add_argument("--min-score", type=float, default=70)
+    c.add_argument("--max-follow-ups", type=int, default=2)
+    a = ap.parse_args()
+    try:
+        return check(a)
+    except (OSError, ValueError) as e:
+        print(f"bad input: {e}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

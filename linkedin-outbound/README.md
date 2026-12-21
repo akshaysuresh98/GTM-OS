@@ -85,6 +85,12 @@ python3 $L stats tracker.csv
 
 A person reviews, edits and sends each message by hand, then logs the outcome in the tracker. See [skills/README.md](skills/README.md).
 
+When several agents share one lead table (as in [linkedin-sales-team](../linkedin-sales-team/)), check it each morning. It flags a lead with two owners, anyone on the never-contact list who isn't marked "do not contact", a weak score that got past research, more than two follow-ups, an angle used twice and a booking without a fit, and lists who is due a follow-up or should be parked. A reply stops follow-ups. Exit 1 when there are problems:
+
+```bash
+python3 linkedin-outbound/skills/linkedin-outbound/scripts/lead_tracker.py check --tracker leads.csv --never never.csv
+```
+
 ## Automations
 
 The existing `automations/` folder runs work up to the human send step: list preparation, draft/lint, handoff, weekly stats and reply sorting. Any live workflow, integration or CRM write needs separate explicit approval. LinkedIn sending remains manual.

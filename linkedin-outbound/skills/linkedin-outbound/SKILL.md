@@ -26,6 +26,7 @@ Ask, in one short message, only what you can't find yourself:
 5. **Draft.** For each person, a connection note and two follow-ups using `references/messages.md`. Use buyers' own words from the brain; use only approved claims and sourced proof.
 6. **Lint.** `python3 scripts/li_queue.py lint outputs/drafts.csv`. Fix every failure (length, pitch in a note, a link in a note, stock phrases, invented familiarity, no source).
 7. **Hand over for sending.** `python3 scripts/li_queue.py handoff outputs/queue.csv outputs/drafts.csv --out outputs/handoff.md` gives the sender one checklist. They review, edit and send each one by hand, then log it with `li_queue.py log tracker.csv <id> invite`.
+   When several agents share one lead table, `python3 scripts/lead_tracker.py check --tracker leads.csv --never never.csv` checks one owner per lead, the never-contact list, scores, follow-up limits and reused angles, and lists who is due.
 8. **Learn weekly.** `python3 scripts/li_queue.py stats tracker.csv`. Below 25% acceptance, fix targeting or the note before sending more. Move positive replies to the CRM only after the person approves the write. Turn corrections into rules in the brain.
 
 ## Rules that keep the account safe

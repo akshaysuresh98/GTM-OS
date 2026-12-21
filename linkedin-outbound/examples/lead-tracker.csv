@@ -1,0 +1,10 @@
+name,company,profile,signal,signal_link,signal_date,score,status,last_message_date,follow_ups,angles_used,fit
+Priya Nair,Brightforge,li/priya-nair,hiring two SDRs,https://example.com/jobs/1,2026-12-10,82,sent,2026-12-17,0,hiring question,
+Tom Hale,Quarrystone,li/tom-hale,raised a seed round,https://example.com/news/2,2026-12-01,76,sent,2026-12-14,1,raise question;team view,
+Ana Silva,Larchwood,li/ana-silva,commented on our post,https://example.com/post/3,2026-12-05,88,sent,2026-12-10,2,their comment;next step,
+Joe Park,Meadowline,li/joe-park,hiring a RevOps lead,https://example.com/jobs/4,2026-12-12,71,replied,2026-12-15,1,hiring question,
+Lena Ortiz,Kestrel Labs,li/lena-ortiz,,,,64,researched,,0,,
+Sam Ito,Brightforge,li/sam-ito,commented on a post,https://example.com/post/5,2026-12-11,79,sent,2026-12-19,1,process question;process question,
+Rita Bose,Northvale,li/rita-bose,raised,https://example.com/news/6,2026-12-02,90,booked,2026-12-16,0,raise question,missing
+Kai Moss,Old Customer Co,li/kai-moss,hiring,https://example.com/jobs/7,2026-12-09,80,sent,2026-12-18,0,hiring question,
+Priya Nair,Brightforge,li/priya-nair,hiring two SDRs,https://example.com/jobs/1,2026-12-10,82,researched,,0,,

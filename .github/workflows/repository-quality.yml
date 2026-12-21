@@ -25,6 +25,8 @@ jobs:
         run: python -m unittest discover -s job-search-crm/skills/job-search-crm/scripts -p "test_*.py" -v
       - name: LinkedIn signal scoring tests
         run: python -m unittest discover -s linkedin-outbound/skills/linkedin-sdr-team/scripts -p "test_*.py" -v
+      - name: LinkedIn lead table tests
+        run: python -m unittest discover -s linkedin-outbound/skills/linkedin-outbound/scripts -p "test_*.py" -v
       - name: Signal Engine queue tests
         run: python -m unittest discover -s signal-engine/skills/signal-engine/scripts -p "test_*.py" -v
       - name: Agent team schedule tests

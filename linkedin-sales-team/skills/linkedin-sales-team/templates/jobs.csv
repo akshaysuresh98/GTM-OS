@@ -1,0 +1,7 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Find leads,0 7 * * 1-5,read,prospector,Your Name,sales,report,,,
+Research and score,weekdays,read,researcher,Your Name,sales,report,,,Find leads
+First messages,weekdays,writes,opener drafts,Your Name,sales,review,Your Name,,Research and score
+Follow-ups,0 9 * * 1-5,writes,follow-up drafts,Your Name,sales,review,Your Name,,
+Replies,*/30 9-18 * * 1-5,writes,replier drafts,Your Name,sales,review,Your Name,,
+Lead table check,0 8 * * 1-5,read,lead tracker check,Your Name,sales,report,,,
