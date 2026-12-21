@@ -1,0 +1,7 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Daily numbers,weekdays,read,reporting desk daily report,Your Name,marketing,report,,,
+Ad verdicts,weekdays,writes,paid ads desk verdict per ad,Your Name,marketing,review,Your Name,,Daily numbers
+Monday memo,weekly:Mon,read,the three numbers that cost the most,Your Name,leadership,report,,,
+Monday review and desk briefs,weekly:Mon,read,marketing lead review and briefs,Your Name,marketing,report,,,Monday memo
+Thursday budget check,weekly:Thu,read,spend pacing and guard,Your Name,leadership,report,,,
+Context update,weekly:Fri,writes,positioning desk proposed changes,Your Name,marketing,review,Your Name,,

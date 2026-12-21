@@ -20,7 +20,8 @@ run log and reads it. It schedules nothing and runs nothing.
   schedule_check.py report --log runs.jsonl [--jobs jobs.csv] [--today YYYY-MM-DD]
       runs per job: how many, failed, blocked, last run; scheduled jobs that MISSED their window;
       HAND-OFF where a job ran on a day its upstream job failed or was blocked; OVER BUDGET where
-      one run cost more than the job's budget_cap.
+      one run cost more than the job's budget_cap; STOP where a job's last two runs both failed,
+      so a person looks before it runs again.
 
 Exit codes: 0 ok, 1 a problem in the list (lint) or a missed, failing, over-budget or broken
 hand-off job (report), 2 bad input. Standard library only.
@@ -165,6 +166,11 @@ def cmd_report(a):
         blocked = sum(1 for e in es if e.get("blocked"))
         bad += 1 if failed or blocked else 0
         print(f"{job[:32]:32} {len(es):>5} {failed:>7} {blocked:>8}  {max(e['ts'] for e in es)}")
+    for job, es in sorted(runs.items()):
+        last2 = sorted(es, key=lambda e: e["ts"])[-2:]
+        if len(last2) == 2 and all(e.get("exit") not in (0, None) and not e.get("blocked") for e in last2):
+            bad += 1
+            print(f"  STOP {job}: failed twice in a row; a person looks before it runs again")
     if a.jobs:
         jobs = read_jobs(a.jobs)
         byname = {j["name"]: j for j in jobs}
@@ -185,7 +191,7 @@ def cmd_report(a):
                 for d in sorted(bad_days & {day(e) for e in runs.get(n, [])}):
                     bad += 1
                     print(f"  HAND-OFF {n} ran on {d} after '{up['name']}' failed or was blocked that day")
-    print("All runs ok." if not bad else f"{bad} item(s) need a look: failed, blocked, missed, over budget or broken hand-off.")
+    print("All runs ok." if not bad else f"{bad} item(s) need a look: failed, blocked, missed, stopped, over budget or broken hand-off.")
     return 1 if bad else 0
 
 

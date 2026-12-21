@@ -1,0 +1,7 @@
+item,format,hook,creator,age_days,views,result,round
+p1,before-after,1,Mia,7,42000,9,1
+p2,before-after,2,Mia,7,8000,0,2
+p3,before-after,1,Raj,7,30000,1,1
+p4,before-after,2,Raj,7,9000,1,1
+p5,green screen,3,Mia,7,60000,0,1
+p6,green screen,3,Raj,7,12000,4,2

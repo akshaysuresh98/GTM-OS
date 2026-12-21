@@ -5,7 +5,7 @@ A daily, draft-only GTM team of eight agent roles. It finds accounts with a fres
 **find → screen → research → write → clean → score → a person approves → mailbox drafts → follow-ups**, plus weekly posts and an AI answer check.
 
 - **Signals with sources.** Funding in the last 60 days, a new leader in the last 90, a live job ad in your category. Every signal has a date and a link that was opened.
-- **A screen before any work.** One row per company, no customers, open deals, competitors, partners or anyone contacted in the last 90 days, 5 accounts a day, and 15% held back so you can prove the play works.
+- **A screen before any work.** One row per company, no customers, open deals, competitors, partners or anyone reached in the past 90 days, 5 accounts a day, and 15% held back so you can prove the play works.
 - **A scored gate for every draft.** 100 points: trigger 20, fit 20, voice 15, ask 15 and proof 10 judged; length 10 and clean 10 measured. 80 to pass, at most 2 rewrites, then a person looks.
 - **Being named by AI assistants.** Each week, your 10 buyer questions in 3 fresh chats per assistant. A question is flagged when a competitor is named in at least 2 runs and in more runs than you. Each flag becomes an answer page or post, a profile update on a site the answers cite, or a correction.
 - **Follow-ups that respect people.** At most 2, 3 working days apart, under 60 words. An opt-out stops every channel the same day.
@@ -37,6 +37,7 @@ S=signal-engine/skills/signal-engine/scripts
 python3 $S/signal_queue.py screen candidates.csv --worked accounts.csv --exclusions exclusions.csv --contacted contacted.csv --out today.csv
 python3 $S/draft_gate.py check draft.txt --type first-email --proof proof.md          # exits 2 on a blocking issue
 python3 $S/draft_gate.py score draft.txt --type first-email --proof proof.md --judge '{"trigger":18,"fit":16,"voice":12,"ask":14,"proof":9}'
+python3 $S/slop_check.py draft.txt                                                    # stock phrases, filler and machine-writing tells (unnamed experts, trailing "-ing" clauses, curly quotes)
 python3 $S/answer_share.py template questions.txt --runs 3 --engines chatgpt,perplexity --out runs.csv
 python3 $S/answer_share.py report runs.csv --us "Your Co" --competitors "A,B" --previous last-week.csv
 ```

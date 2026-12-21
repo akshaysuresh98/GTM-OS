@@ -1,0 +1,5 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Signals and lookalikes,weekdays,network,signal finder and lookalike finder,Your Name,sales,report,Your Name,,
+List check,weekdays,writes,CRM keeper checks the day's list,Your Name,revops,review,Your Name,,Signals and lookalikes
+Outreach drafts,weekdays,writes,email and LinkedIn writers,Your Name,sales,review,Your Name,,List check
+Paid enrichment,weekdays,paid,contact finder waterfall,Your Name,revops,review,Your Name,20,List check

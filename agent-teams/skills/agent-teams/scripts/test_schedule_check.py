@@ -68,6 +68,17 @@ class LogAndReport(unittest.TestCase):
             self.assertIn("OVER BUDGET Paid enrichment", r.stdout)
             self.assertNotIn("MISSED", r.stdout)
 
+    def test_stop_after_two_failures(self):
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / "runs.jsonl"
+            for code, ts in [("0", "2026-03-01T07:00:00+00:00"), ("1", "2026-03-02T07:00:00+00:00"), ("1", "2026-03-03T07:00:00+00:00")]:
+                run("log", "--log", str(log), "--job", "Reply desk check", "--exit", code, "--ts", ts)
+            r = run("report", "--log", str(log))
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("STOP Reply desk check: failed twice in a row", r.stdout)
+            run("log", "--log", str(log), "--job", "Reply desk check", "--exit", "0", "--ts", "2026-03-04T07:00:00+00:00")
+            self.assertNotIn("STOP", run("report", "--log", str(log)).stdout)
+
     def test_missed_job(self):
         with tempfile.TemporaryDirectory() as d:
             log = Path(d) / "runs.jsonl"

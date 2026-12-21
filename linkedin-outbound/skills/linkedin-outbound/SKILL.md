@@ -20,7 +20,7 @@ Ask, in one short message, only what you can't find yourself:
 
 ## Steps
 1. **Profiles first.** Check each sender's headline, about section and featured items against `references/playbook.md` (profile check). A stranger reads the profile before accepting.
-2. **Accounts, then people.** Start from target accounts (tier 1 to 3), then pick one to three people per account by role. Remove anyone on the exclusion list, current customers, open opportunities owned by someone else, and anyone contacted in the last 90 days.
+2. **Accounts, then people.** Start from target accounts (tier 1 to 3), then pick one to three people per account by role. Remove anyone on the exclusion list, current customers, open opportunities owned by someone else, and anyone reached in the past 90 days.
 3. **A reason with a source.** For each person, record one signal (role change, hiring for a related team, a post they wrote, a company announcement, an event) with where it came from and the date. No source, no personal line.
 4. **Build today's list.** `python3 scripts/li_queue.py queue prospects.csv --tracker tracker.csv --out outputs/queue.csv`. It ranks by tier and signal freshness, caps the day and the week, limits people per account, and skips anyone pending, excluded or recently contacted.
 5. **Draft.** For each person, a connection note and two follow-ups using `references/messages.md`. Use buyers' own words from the brain; use only approved claims and sourced proof.

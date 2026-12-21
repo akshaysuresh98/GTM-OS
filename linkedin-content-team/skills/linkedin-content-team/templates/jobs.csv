@@ -1,0 +1,4 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Weekly ideas,weekly:Mon,network,idea finder,Your Name,marketing,report,Your Name,,
+Comment replies,weekdays,writes,inbox agent drafts,Your Name,marketing,review,Your Name,,
+Friday questions,weekly:Fri,read,questions people asked this week,Your Name,marketing,report,,,

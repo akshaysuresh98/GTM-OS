@@ -11,7 +11,7 @@ A stranger decides in a few seconds, on the profile, whether to accept. For each
 ## 2. Accounts first, then people
 1. Start from target accounts by tier (from the ICP). Tier 1 gets the most care and the best signals.
 2. Per account, pick one to three people by role: the person with the problem, the person who owns the budget, and someone who uses the result. Don't message five people at one company the same week.
-3. Remove: anyone on the exclusion list, customers, partners, open opportunities owned by another rep, competitors' staff, and anyone contacted in the last 90 days on any channel.
+3. Remove: anyone on the exclusion list, customers, partners, open opportunities owned by another rep, competitors' staff, and anyone reached in the past 90 days on any channel.
 4. Check the CRM before adding someone, so the same person isn't reached by two reps.
 
 ## 3. Signal plays (a reason to reach out now)

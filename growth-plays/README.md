@@ -18,6 +18,13 @@ The checks:
 | `ad_decision.py stages` | Counts ads by the buyer's awareness at the first line, flags empty or thin stages and stages sharing one landing page |
 | `ad_decision.py guard` | Exit 1 when a sale push breaks its return, acquisition cost or stock limit; the push waits for the owner |
 | `creator_price.py` | Fair price per creator video against paid reach; exit 1 when an offer is over 1.5 times fair |
+| `ad_decision.py funnel` | Names the first step where each ad's funnel breaks against the median: creative, page load, page or checkout |
+| `ad_decision.py memo` | The three most expensive leaks in the period, largest first |
+| `ad_decision.py fading` | Exit 1 when an angle's cost keeps rising or its click rate falls as frequency climbs |
+| `ad_decision.py pages` | Exit 1 when a landing page's type or length doesn't fit how aware its visitors are |
+| `ad_launch_check.py` | Exit 1 when a launch plan has a missing bet, mixed formats, wrong sizes, add-ons on, no tracking, bad names, a past start time or floors that crowd the budget |
+| `content_numbers.py` | Short video: outliers against each account's usual, scale/keep/cut calls by thirds, buyer-quote angles that need two sources, and a posting plan check |
+| `own_history.py` | Rates this campaign or week against your own past results in thirds; exit 1 when replies, positive replies or calls are bad |
 
 > Please read the [Disclaimer](#disclaimer) before using this with real data.
 

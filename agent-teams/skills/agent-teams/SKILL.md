@@ -34,7 +34,7 @@ A team of agents is only as safe as its worst scheduled job. A job that nobody o
    ```bash
    python3 scripts/schedule_check.py report --log runs.jsonl --jobs jobs.csv
    ```
-   It shows runs, failures and blocks per job, and flags MISSED, OVER BUDGET and HAND-OFF problems. Exit 1 means something needs a look.
+   It shows runs, failures and blocks per job, and flags MISSED, OVER BUDGET, HAND-OFF and STOP (two failures in a row) problems. Exit 1 means something needs a look.
 
 ## Never
 - Never let a scheduled job send, publish, change the CRM, change an automation or spend past its cap without a named person's yes.

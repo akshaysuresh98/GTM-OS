@@ -1,4 +1,4 @@
-"""Tests for ad_decision.py and creator_price.py. Run: python -m unittest discover -s growth-plays/skills/growth-plays/scripts -p "test_*.py" """
+"""Tests for ad_decision.py, ad_launch_check.py, content_numbers.py, own_history.py and creator_price.py. Run: python -m unittest discover -s growth-plays/skills/growth-plays/scripts -p "test_*.py" """
 import subprocess, sys, unittest
 from pathlib import Path
 
@@ -41,6 +41,69 @@ class Guard(unittest.TestCase):
     def test_pass(self):
         r = run("ad_decision.py", "guard", "--mer", "3.4", "--mer-floor", "3.0", "--cac", "48", "--cac-target", "55")
         self.assertEqual(r.returncode, 0, r.stdout)
+
+
+class FunnelMemoFadingPages(unittest.TestCase):
+    def test_funnel_names_the_broken_step(self):
+        r = run("ad_decision.py", "funnel", "--ads", str(D / "ads-funnel.csv"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertRegex(r.stdout, r"F2 .*BREAKS AT actions per landing view")
+        self.assertRegex(r.stdout, r"F3 .*BREAKS AT click rate")
+        self.assertRegex(r.stdout, r"F4 .*BREAKS AT landing views per click")
+        self.assertRegex(r.stdout, r"F5 .*BREAKS AT results per action")
+
+    def test_memo(self):
+        r = run("ad_decision.py", "memo", "--results", str(D / "ads-results.csv"), "--target-cpa", "40",
+                "--spend-gate", "80", "--plan", "600", "--spend-to-date", "730")
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("spend on ads the rules say to kill: 260 across 2", r.stdout)
+        self.assertIn("spend over plan: 730 against 600, 130 over", r.stdout)
+
+    def test_fading_and_pages(self):
+        r = run("ad_decision.py", "fading", "--weekly", str(D / "ads-weekly.csv"))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("FADING six hours saved", r.stdout)
+        r = run("ad_decision.py", "pages", "--pages", str(D / "lp-pages.csv"))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("/lp/proof: an offer page for product-aware", r.stdout)
+
+
+class LaunchCheck(unittest.TestCase):
+    ARGS = ("--campaign-budget", "150", "--naming", r"TEST-Q1_AS\d+_[a-z]+_[vs]\d+", "--now", "2026-12-21T12:00:00+05:30")
+
+    def test_bad_plan(self):
+        r = run("ad_launch_check.py", "--plan", str(D / "launch-plan.csv"), *self.ARGS)
+        self.assertEqual(r.returncode, 1)
+        for s in ("no hypothesis", "enhancements must be off", "videos and statics together", "floors add up to 130"):
+            self.assertIn(s, r.stdout)
+
+    def test_clean_plan(self):
+        r = run("ad_launch_check.py", "--plan", str(D / "launch-plan-ok.csv"), *self.ARGS)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("ready for the recap", r.stdout)
+
+
+class ContentNumbers(unittest.TestCase):
+    def test_outliers_calls_angles(self):
+        r = run("content_numbers.py", "outliers", "--items", str(D / "video-items.csv"), "--today", "2026-12-21")
+        self.assertIn("before-after: 3 account(s)", r.stdout)
+        r = run("content_numbers.py", "calls", "--items", str(D / "video-calls.csv"))
+        self.assertRegex(r.stdout, r"CUT: bottom third after 2 rounds.*p2 ")
+        r = run("content_numbers.py", "angles", "--quotes", str(D / "angle-quotes.csv"))
+        self.assertIn("monday reporting: 2 independent", r.stdout)
+
+    def test_matrix(self):
+        r = run("content_numbers.py", "matrix", "--plan", str(D / "ugc-plan.csv"), "--accounts", str(D / "ugc-accounts.csv"))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("before its 7-day warm-up", r.stdout)
+
+
+class OwnHistory(unittest.TestCase):
+    def test_rate(self):
+        r = run("own_history.py", "rate", "--history", str(D / "campaigns-history.csv"), "--current", str(D / "campaigns-now.csv"))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("positive_rate 0.008 bad", r.stdout)
+        self.assertIn("replies ok but few positive", r.stdout)
 
 
 class CreatorPrice(unittest.TestCase):

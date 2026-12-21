@@ -1,0 +1,5 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Signals,weekdays,network,signal finder,Your Name,sales,report,Your Name,,
+Daily list,weekdays,writes,list builder scored list,Your Name,sales,review,Your Name,,Signals
+Enrichment,weekdays,paid,enricher waterfall,Your Name,revops,review,Your Name,15,Daily list
+Monday report,weekly:Mon,read,reporter against own history,Your Name,sales,report,,,

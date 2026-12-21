@@ -1,0 +1,5 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Signals,weekdays,network,signal finder,Your Name,sales,report,Your Name,,
+CRM check,weekdays,writes,CRM checker on new accounts,Your Name,revops,review,Your Name,,Signals
+First touches,weekdays,writes,research and first-touch drafts,Your Name,sales,review,Your Name,,CRM check
+Weekly analysis,weekly:Fri,read,analyst on own history,Your Name,sales,report,,,

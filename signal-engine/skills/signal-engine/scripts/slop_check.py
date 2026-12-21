@@ -6,6 +6,7 @@
   echo "text" | python3 slop_check.py -
 
 Flags: stock AI phrases, filler openers and closers, "not X, but Y" frames,
+vague authorities ("studies show"), fake depth (", highlighting..."), curly quotes,
 em dashes, jargon, long sentences, long paragraphs, exclamation marks and hedges.
 Gives a score out of 100 (higher is cleaner) per file. Exit code 1 when any file
 scores under --min (default 70). Standard library only. It helps people write
@@ -24,10 +25,16 @@ PHRASES = ["delve", "tapestry", "testament to", "in today's fast-paced", "ever-e
            "landscape", "realm", "embark", "journey", "paradigm", "holistic", "transformative", "pivotal",
            "crucial", "vital", "foster", "bustling", "meticulous", "comprehensive", "furthermore", "moreover",
            "additionally", "it's worth noting", "it is worth noting", "it's important to note", "dive into",
-           "deep dive", "at the end of the day", "move the needle", "low-hanging fruit", "circle back"]
+           "deep dive", "at the end of the day", "move the needle", "low-hanging fruit", "circle back",
+           "serves as", "stands as", "boasts", "showcase", "showcasing", "underscore", "underscores", "garner",
+           "intricate", "evolving landscape", "sets the stage", "groundbreaking", "renowned", "must-have",
+           "due to the fact that", "could potentially", "might possibly", "future looks bright",
+           "exciting times ahead"]
+AUTHORITY = re.compile(r"\b(experts (say|agree)|studies (show|suggest)|research (shows|suggests)|many (believe|say))\b", re.I)
+ING = re.compile(r",\s+(highlighting|ensuring|showcasing|underscoring|contributing to|reflecting|emphasizing|emphasising|fostering)\b", re.I)
 OPENERS = [r"^i hope (this|you)", r"^hope (this|you)", r"^just (wanted|checking|following|circling)",
            r"^i wanted to reach out", r"^i'm reaching out", r"^great question", r"^certainly", r"^absolutely",
-           r"^as an ai", r"^in conclusion", r"^in summary", r"^to sum up"]
+           r"^as an ai", r"^in conclusion", r"^in summary", r"^to sum up", r"^that['\u2019]?s (the|why|how|what) "]
 CLOSERS = [r"let me know if you have any questions", r"don't hesitate to", r"feel free to reach out",
            r"at your earliest convenience", r"looking forward to hearing", r"happy to help"]
 FRAME = re.compile(r"\b(it'?s|this is|that'?s|isn'?t|is)\s+not\s+(just\s+|only\s+|about\s+)?[^.;!?]{1,40}[,;]\s*(it'?s|but|this is)\b", re.I)
@@ -60,6 +67,13 @@ def check(text):
             add("filler closer", r.replace("\\", ""), 3)
     for m in FRAME.finditer(text):
         add("not-X-but-Y frame", m.group(0)[:70], 4)
+    for m in AUTHORITY.finditer(text):
+        add("vague authority", m.group(0) + "; name the source or cut it", 3)
+    for m in ING.finditer(text):
+        add("fake depth", m.group(0).strip(", ") + "...; drop the trailing clause or give it its own sentence", 2)
+    curly = sum(text.count(c) for c in "\u201c\u201d\u2018\u2019")
+    if curly:
+        add("curly quotes", f"{curly} found; use straight quotes", 1)
     dashes = text.count("—") + text.count(" -- ")
     if dashes:
         add("em dash", f"{dashes} found; use a full stop or comma", 2 * dashes)

@@ -1,0 +1,4 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Signals,weekdays,network,signal finder and competitor watcher,Your Name,sales,report,Your Name,,
+Qualify and research,weekdays,writes,qualifier and researcher,Your Name,sales,review,Your Name,,Signals
+First messages,weekdays,writes,first message drafts,Your Name,sales,review,Your Name,,Qualify and research

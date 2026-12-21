@@ -1,0 +1,4 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Format scan,weekly:Mon,network,format finder outliers,Your Name,marketing,report,Your Name,,
+Test calendar,weekly:Mon,writes,launch planner calendar,Your Name,marketing,review,Your Name,,
+Weekly numbers,weekly:Fri,read,numbers agent cut keep scale,Your Name,marketing,report,,,

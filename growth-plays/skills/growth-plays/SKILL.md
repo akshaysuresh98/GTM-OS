@@ -30,6 +30,23 @@ python3 $S/ad_decision.py stages --ads ads.csv
 python3 $S/ad_decision.py guard --mer 2.6 --mer-floor 3.0 --cac 61 --cac-target 55 --stock 180 --stock-min 250
 # fair price for a creator video against the same reach as ads; exit 1 if an offer is over 1.5x fair
 python3 $S/creator_price.py --paid-cpm 12 --creators creators.csv
+# where each ad's funnel breaks against the median: creative, page load, page or checkout
+python3 $S/ad_decision.py funnel --ads funnel.csv
+# the three most expensive leaks this period, largest first
+python3 $S/ad_decision.py memo --results results.csv --target-cpa 40 --spend-gate 80 --plan 9000 --spend-to-date 9800
+# angles wearing out (cost rising, or click rate falling as frequency climbs); exit 1 if any
+python3 $S/ad_decision.py fading --weekly weekly.csv
+# page type and length per awareness stage; exit 1 on a mismatch
+python3 $S/ad_decision.py pages --pages pages.csv
+# a launch plan checked row by row before anyone publishes; exit 1 on problems
+python3 $S/ad_launch_check.py --plan launch.csv --campaign-budget 300 --naming 'Q1_[A-Za-z0-9_]+'
+# short video: posts far above their account's usual, scale/keep/cut calls, buyer-quote angles, posting plan
+python3 $S/content_numbers.py outliers --items items.csv
+python3 $S/content_numbers.py calls --items calls.csv
+python3 $S/content_numbers.py angles --quotes quotes.csv
+python3 $S/content_numbers.py matrix --plan plan.csv --accounts accounts.csv
+# this campaign or week against your own past results, in thirds; exit 1 if a deciding number is bad
+python3 $S/own_history.py rate --history history.csv --current now.csv
 ```
 Each script's `--help` lists its columns and exit codes. Python 3, standard library only.
 
@@ -41,4 +58,4 @@ Each script's `--help` lists its columns and exit codes. Python 3, standard libr
 
 ## Files
 - `references/plays.md`: the seven plays.
-- `scripts/ad_decision.py`, `scripts/creator_price.py`: the checks.
+- `scripts/ad_decision.py`, `scripts/ad_launch_check.py`, `scripts/content_numbers.py`, `scripts/own_history.py`, `scripts/creator_price.py`: the checks.

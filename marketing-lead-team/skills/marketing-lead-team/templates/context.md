@@ -1,0 +1,12 @@
+# Context (every desk reads this first)
+- What we sell, in one line:
+- Who it's for (ICP) and who we turn down:
+- The business result and its target cost:
+- Monthly spend plan and blended return floor:
+- The offer and the guarantee:
+- Proof we may use (each with its source), or "none yet":
+- Competitors: when we meet them · why we win · why we lose · what to say · never say:
+- Voice: words we use, words we never use:
+- Offer calendar (send, date, segment, offer, link):
+- Stock threshold for pushing a product:
+- Where the team approves work:

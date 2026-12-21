@@ -1,0 +1,7 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Day plan,weekdays,read,chief of staff starts the day,Your Name,team,report,,,
+Prospecting,weekdays,writes,prospector accounts and first emails,Your Name,sales,review,Your Name,,Day plan
+Posts,weekly:Mon,writes,content marketer post from calls,Your Name,marketing,review,Your Name,,
+Nightly CRM check,daily,writes,RevOps duplicates and missing fields,Your Name,revops,review,Your Name,,
+Pipeline report,weekly:Mon,read,RevOps pipeline and forecast,Your Name,leadership,report,,,
+Competitor update,weekly:Mon,network,competitor analyst changes and battlecards,Your Name,sales,report,Your Name,,

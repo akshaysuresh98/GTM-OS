@@ -1,0 +1,5 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Daily report,weekdays,read,reporter daily numbers,Your Name,marketing,report,,,
+Morning verdicts,weekdays,writes,media buyer verdict per ad,Your Name,marketing,review,Your Name,,Daily report
+Competitor ads,weekly:Mon,network,ad researcher,Your Name,marketing,report,Your Name,,
+Friday learnings,weekly:Fri,writes,learnings digest and next brief,Your Name,marketing,review,Your Name,,

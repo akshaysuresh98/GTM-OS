@@ -17,7 +17,7 @@ Every role reads this file first. If `context/rules.md` exists (from the company
 - If something is missing, write `[ASK ME: what is missing]` and carry on.
 
 ## Lists
-- Never work a customer, an open deal owned by someone else, a partner, a competitor, anyone contacted in the last 90 days, or anyone on the suppression list.
+- Never work a customer, an open deal owned by someone else, a partner, a competitor, anyone reached in the past 90 days, or anyone on the suppression list.
 - An opt-out on any channel goes on the suppression list the same day and stops every play.
 - Put the play_id on every row you create.
 

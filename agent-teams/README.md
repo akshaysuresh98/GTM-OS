@@ -7,7 +7,7 @@ A team of AI agents that one company shares, working on a schedule with the same
 - **Nine team shapes.** Chief of staff, outbound signal, LinkedIn content, inbox and replies, account-based, sales assistant and pipeline, paid social, creators, and a two-person team. Each is a chain of roles with its trigger, hand-off and approval point.
 - **A job list that can't skip a gate.** `schedule_check.py lint` refuses a job with no named owner, a job that writes, sends or spends with no approver or with output that skips review, a paid job with no cap, and hand-offs that point nowhere, loop, or run more often than the job that feeds them.
 - **A run log without contents.** Each run adds one line: time, job, exit code, blocked or not, cost. Never the job's output or anyone's data.
-- **A morning report.** Runs, failures and blocks per job, plus MISSED (a scheduled job that didn't run in its window), OVER BUDGET (a run that cost more than its cap) and HAND-OFF (a job that ran on a day the job feeding it failed).
+- **A morning report.** Runs, failures and blocks per job, plus MISSED (a scheduled job that didn't run in its window), OVER BUDGET (a run that cost more than its cap), HAND-OFF (a job that ran on a day the job feeding it failed) and STOP (a job whose last two runs both failed, so a person looks before it runs again).
 
 > Please read the [Disclaimer](#disclaimer) before using this with real data.
 

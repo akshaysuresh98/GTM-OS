@@ -1,0 +1,4 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Reply watch,*/15 9-18 * * 1-5,read,reply watcher,Your Name,sales,report,,,
+Reply drafts,weekdays,writes,sorter researcher and answers,Your Name,sales,review,Your Name,,
+Quiet threads,weekdays,writes,follow-up drafts,Your Name,sales,review,Your Name,,

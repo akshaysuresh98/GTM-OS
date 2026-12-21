@@ -31,5 +31,12 @@ jobs:
         run: python -m unittest discover -s agent-teams/skills/agent-teams/scripts -p "test_*.py" -v
       - name: Growth play check tests
         run: python -m unittest discover -s growth-plays/skills/growth-plays/scripts -p "test_*.py" -v
+      - name: Agent team job lists
+        run: |
+          for f in *-team/examples/run-example.sh; do
+            echo "== $f"; bash "$f"
+          done
+      - name: Growth plays example run
+        run: bash growth-plays/examples/run-example.sh
       - name: Validate source library
         run: python source-library/skills/source-library/scripts/source_check.py validate
