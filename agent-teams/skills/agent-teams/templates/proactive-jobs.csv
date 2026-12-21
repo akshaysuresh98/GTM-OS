@@ -1,0 +1,7 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Morning brief,weekdays,read,brief from the brain's feed and the run report,Your Name,team,report,,,
+Reply desk check,weekdays,writes,sort new replies and draft answers,Your Name,sales team,review,Your Name,,
+Weekly competitor watch,weekly:Mon,network,read competitors' pages and log what changed,Your Name,marketing,report,Your Name,,
+Brain refresh after the watch,weekly:Mon,writes,propose brain updates from the watch,Your Name,sales team,review,Your Name,,Weekly competitor watch
+Paid enrichment of new accounts,weekly:Tue,paid,enrich new tier 1 accounts,Your Name,revops,review,Your Name,25,
+Weekly scale-or-kill read,weekly:Fri,read,campaign numbers against kill criteria,Your Name,leadership,report,,,

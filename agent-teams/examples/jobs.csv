@@ -1,0 +1,6 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Morning brief,weekdays,read,brief from feed and run report,Priya Shah,team,report,,,
+Reply desk check,weekdays,writes,sort replies and draft answers,Priya Shah,sales team,review,Sam Okafor,,
+Competitor watch,weekly:Mon,network,read competitor pages,Priya Shah,marketing,report,Sam Okafor,,
+Brain refresh,weekly:Mon,writes,propose brain updates from the watch,Priya Shah,sales team,review,Sam Okafor,,Competitor watch
+Paid enrichment,weekly:Tue,paid,enrich new tier 1 accounts,Priya Shah,revops,review,Sam Okafor,25,

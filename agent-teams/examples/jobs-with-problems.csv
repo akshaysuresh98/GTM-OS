@@ -1,0 +1,6 @@
+name,cadence,kind,command,owner,shared_with,output,approver,budget_cap,after
+Morning brief,weekdays,read,brief from feed and run report,Priya Shah,team,report,,,
+Auto CRM update,daily,writes,update deal stages from call notes,agent,sales team,report,,,
+Paid enrichment,weekly:Tue,paid,enrich new accounts,Priya Shah,revops,review,Priya Shah,,
+Brain refresh,daily,writes,propose brain updates,Priya Shah,sales,review,Priya Shah,,Competitor watch
+Competitor watch,weekly:Mon,network,read competitor pages,Priya Shah,marketing,report,Priya Shah,,

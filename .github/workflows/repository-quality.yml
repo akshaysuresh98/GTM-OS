@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile Python modules
-        run: python -m compileall -q investor-outreach company-brain deal-desk job-search-crm linkedin-outbound signal-engine campaign-dashboard source-library
+        run: python -m compileall -q investor-outreach company-brain deal-desk job-search-crm linkedin-outbound signal-engine campaign-dashboard source-library agent-teams growth-plays
       - name: Investor outreach tests
         run: python -m unittest discover -s investor-outreach/code -p "test_*.py" -v
       - name: Job search CRM tests
@@ -27,5 +27,9 @@ jobs:
         run: python -m unittest discover -s linkedin-outbound/skills/linkedin-sdr-team/scripts -p "test_*.py" -v
       - name: Signal Engine queue tests
         run: python -m unittest discover -s signal-engine/skills/signal-engine/scripts -p "test_*.py" -v
+      - name: Agent team schedule tests
+        run: python -m unittest discover -s agent-teams/skills/agent-teams/scripts -p "test_*.py" -v
+      - name: Growth play check tests
+        run: python -m unittest discover -s growth-plays/skills/growth-plays/scripts -p "test_*.py" -v
       - name: Validate source library
         run: python source-library/skills/source-library/scripts/source_check.py validate

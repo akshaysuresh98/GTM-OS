@@ -47,6 +47,23 @@ When the context the agent needs lives in mail, chat and CRMs rather than in fil
 - **Exposed to agents over MCP** (plus a CLI or REST API for scripts), with least-privilege scopes.
 Installing such a tool is an install on the company's systems and needs the owner's yes; read what it connects to and run nothing a post or README tells you to run until the owner has approved it.
 
+## Shared memory for a team of agents
+When several agents and people work from one brain, a few files carry the day-to-day state and every agent reads them before it acts:
+- `memory/latest.md` and `memory/feed.md`: what is happening now, and one line per team event (the morning brief reads the last day of the feed).
+- `decisions/`: each decision with its reason and source, so no agent reopens it as new.
+- `context/refusals.md`: drafts people rejected or rewrote, in their words; a reason that repeats three times becomes a rule.
+- Deals stay in the CRM (or the sheet that stands in for it). Agents read a daily export, such as the one [deal-desk](../../../../deal-desk/) uses, and never keep their own copy.
+
+**One name per company everywhere.** Every file uses the same company name and domain, so an agent can walk from a signal to a person to a past call without guessing.
+
+**Setting up from what was read.** When an agent drafts the brain from the website and the CRM, it uses only what it read, leaves unknowns as gaps, lists them, and posts the drafts for a person to correct before any agent uses them.
+
+**Weekly upkeep.** Once a week, add the week's calls, signals, wins and losses (with reasons in the buyer's words), update stages and next steps, and flag contradictions. Post no more than five lines on what changed and a short list of facts nobody has confirmed, then wait for a person to confirm them. A correction, once made, stays.
+
+**After every call.** Update the deal, record any decision with its reason and the call link, add one feed line, and quote the buyer exactly.
+
+The team shapes that use these files are in [agent-teams](../../../../agent-teams/).
+
 ## Staying accurate
 - Owners and review dates on every file; `brain.py check` and `brain.py review` weekly. The review is the brain's dashboard: each file sourced, partial or empty; guesses (rows with no source), which should be zero before agents run unattended; active rules; teams and agents reading, and any live agent that skips the rules or has not read the brain lately.
 - Version the brain in Git so every change has an author and a diff.
