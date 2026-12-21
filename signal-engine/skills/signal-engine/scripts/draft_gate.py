@@ -63,7 +63,6 @@ def norm_fig(s):
 
 def in_question(body, pos):
     """True when the character at pos sits in a sentence that ends with a question mark."""
-    start = max(body.rfind(c, 0, pos) for c in ".!?\n") + 1
     ends = [i for i in (body.find(c, pos) for c in ".!?\n") if i != -1]
     end = min(ends) if ends else len(body)
     return end < len(body) and body[end] == "?"

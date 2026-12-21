@@ -1,6 +1,6 @@
 ---
 name: creator-ads-library-method
-description: How to read a large library of live creator-led ads and run the same system for your own product: count the ads and where they run from (brand page or creators' own pages), group them by niche, find the recurring video recipe and the comment keywords that trigger a DM, sort every ad by the buyer's awareness stage, and list the few angles that repeat. Use when a software or app team wants to copy the structure of a proven creator ad machine, not its words.
+description: "How to read a large library of live creator-led ads and run the same system for your own product: count the ads and where they run from (brand page or creators' own pages), group them by niche, find the recurring video recipe and the comment keywords that trigger a DM, sort every ad by the buyer's awareness stage, and list the few angles that repeat. Use when a software or app team wants to copy the structure of a proven creator ad machine, not its words."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

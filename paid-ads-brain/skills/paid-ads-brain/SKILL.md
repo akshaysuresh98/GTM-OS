@@ -1,6 +1,6 @@
 ---
 name: paid-ads-brain
-description: A memory of every ad the team has tested: tags (angle, format, audience, awareness stage), the bet behind each ad written before it spends, results and verdicts with the deciding number, lessons per batch, and buyers' words from reviews, calls, ad comments and forums. A media agent proposes verdicts each morning and a creative agent answers what to test next. Use when a paid team keeps re-testing ideas that already lost.
+description: "A memory of every ad the team has tested: tags (angle, format, audience, awareness stage), the bet behind each ad written before it spends, results and verdicts with the deciding number, lessons per batch, and buyers' words from reviews, calls, ad comments and forums. A media agent proposes verdicts each morning and a creative agent answers what to test next. Use when a paid team keeps re-testing ideas that already lost."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

@@ -1,6 +1,6 @@
 ---
 name: outbound-writing-desk
-description: The writing side of outbound in one desk: ICP, personas and offer definitions, trigger and pain finding, campaign angles, first messages and follow-ups, three-email sequences written for individual contributors, managers and heads of function, cold call scripts, the closing ask chosen by situation, reply handling, LinkedIn messages, a weekly outbound analysis and an idea stress test before anything is built. Use when a team wants every outbound message drafted the same disciplined way.
+description: "The writing side of outbound in one desk: ICP, personas and offer definitions, trigger and pain finding, campaign angles, first messages and follow-ups, three-email sequences written for individual contributors, managers and heads of function, cold call scripts, the closing ask chosen by situation, reply handling, LinkedIn messages, a weekly outbound analysis and an idea stress test before anything is built. Use when a team wants every outbound message drafted the same disciplined way."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

@@ -1,6 +1,6 @@
 ---
 name: linkedin-inbox-team
-description: Seven agents that run a LinkedIn inbox so nobody waits a day: a reply watcher, a sorter that gives each reply one label, a researcher who rereads the thread and profile, an objection handler, a qualifier by tier, a booker that sends one link only to people who fit, and quiet-thread follow-ups, with every reply waiting for a person's yes. Use when LinkedIn replies pile up or when outbound and content bring more conversations than a person can answer.
+description: "Seven agents that run a LinkedIn inbox so nobody waits a day: a reply watcher, a sorter that gives each reply one label, a researcher who rereads the thread and profile, an objection handler, a qualifier by tier, a booker that sends one link only to people who fit, and quiet-thread follow-ups, with every reply waiting for a person's yes. Use when LinkedIn replies pile up or when outbound and content bring more conversations than a person can answer."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

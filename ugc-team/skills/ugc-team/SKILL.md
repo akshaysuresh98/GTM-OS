@@ -1,6 +1,6 @@
 ---
 name: ugc-team
-description: Seven agents for a user-generated video program: find formats that already work through outliers from small accounts, break winners down shot by shot, mine hooks from real words, write one-format briefs, shortlist small creators, plan clean tests with warm-ups, and call cut, keep or scale on your own history. Use when a brand runs or starts a UGC or creator video program on TikTok, Reels or Shorts.
+description: "Seven agents for a user-generated video program: find formats that already work through outliers from small accounts, break winners down shot by shot, mine hooks from real words, write one-format briefs, shortlist small creators, plan clean tests with warm-ups, and call cut, keep or scale on your own history. Use when a brand runs or starts a UGC or creator video program on TikTok, Reels or Shorts."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

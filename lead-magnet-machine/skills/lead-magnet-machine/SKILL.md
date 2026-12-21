@@ -1,6 +1,6 @@
 ---
 name: lead-magnet-machine
-description: An inbound LinkedIn system in six steps: learn the business once (who buys, how you're positioned, who you compete with, why deals were won or lost), watch what buyers already engage with, turn standout posts into reusable building blocks (an insight or a timely topic, each with its evidence), write the post and the giveaway from one building block, brief a visual that shows the giveaway's depth with the trigger word on it, then tier every commenter and send the resource, replies, meeting prep and follow-ups. Use when a team wants a steady flow of inbound leads from LinkedIn giveaways.
+description: "An inbound LinkedIn system in six steps: learn the business once (who buys, how you're positioned, who you compete with, why deals were won or lost), watch what buyers already engage with, turn standout posts into reusable building blocks (an insight or a timely topic, each with its evidence), write the post and the giveaway from one building block, brief a visual that shows the giveaway's depth with the trigger word on it, then tier every commenter and send the resource, replies, meeting prep and follow-ups. Use when a team wants a steady flow of inbound leads from LinkedIn giveaways."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

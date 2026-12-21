@@ -1,6 +1,6 @@
 ---
 name: linkedin-lead-gen-team
-description: A dozen single-purpose agents that turn LinkedIn activity into booked calls, built on one principle: no lead hears from us until there's a genuine reason for them to answer. The jobs run from ICP and signals through a scored list, checked contact data, research, invite notes, first messages, nudges, reply triage, tiered call booking and giveaway posts, to a weekly report compared with your own past results. Use when building a LinkedIn-first lead generation system.
+description: "A dozen single-purpose agents that turn LinkedIn activity into booked calls, built on one principle: no lead hears from us until there's a genuine reason for them to answer. The jobs run from ICP and signals through a scored list, checked contact data, research, invite notes, first messages, nudges, reply triage, tiered call booking and giveaway posts, to a weekly report compared with your own past results. Use when building a LinkedIn-first lead generation system."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

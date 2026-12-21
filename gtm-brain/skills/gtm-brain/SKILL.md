@@ -1,6 +1,6 @@
 ---
 name: gtm-brain
-description: One memory for the whole go-to-market, where every file uses one company name and domain, so a single account's signals, people and earlier calls connect: companies with owner and stage, call notes, signals, people (champions, buyers, blockers), value proposition, competitors, company and personal preferences, lessons and which skills get used. An outreach agent and an ops agent read it. Use when several teams and agents need the same context.
+description: "One memory for the whole go-to-market, where every file uses one company name and domain, so a single account's signals, people and earlier calls connect: companies with owner and stage, call notes, signals, people (champions, buyers, blockers), value proposition, competitors, company and personal preferences, lessons and which skills get used. An outreach agent and an ops agent read it. Use when several teams and agents need the same context."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

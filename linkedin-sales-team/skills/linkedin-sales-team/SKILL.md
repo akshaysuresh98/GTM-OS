@@ -1,6 +1,6 @@
 ---
 name: linkedin-sales-team
-description: Five agents that work one shared lead table on LinkedIn: one picks people with a fresh reason to talk, one researches and scores them, one drafts a first question about how they work, one writes up to two follow-ups with a new angle each time, and one answers replies, checks fit and offers a call. Each lead has one status and one owning agent at a time; a person approves every message. Use when a founder or small sales team wants LinkedIn conversations that start from a signal and end in booked calls.
+description: "Five agents that work one shared lead table on LinkedIn: one picks people with a fresh reason to talk, one researches and scores them, one drafts a first question about how they work, one writes up to two follow-ups with a new angle each time, and one answers replies, checks fit and offers a call. Each lead has one status and one owning agent at a time; a person approves every message. Use when a founder or small sales team wants LinkedIn conversations that start from a signal and end in booked calls."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

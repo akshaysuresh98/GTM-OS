@@ -1,6 +1,6 @@
 ---
 name: awareness-funnel-map
-description: Map every live ad in an account (yours or a reference brand's) to the buyer's awareness stage, from unaware to most aware, with each stage's share of ads, the job its opening does, and the page it lands on; then compare your own account against it to find empty or thin stages. Use when an ad account talks only to people who already know the product.
+description: "Map every live ad in an account (yours or a reference brand's) to the buyer's awareness stage, from unaware to most aware, with each stage's share of ads, the job its opening does, and the page it lands on; then compare your own account against it to find empty or thin stages. Use when an ad account talks only to people who already know the product."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

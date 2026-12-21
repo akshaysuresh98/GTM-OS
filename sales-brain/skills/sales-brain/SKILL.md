@@ -1,6 +1,6 @@
 ---
 name: sales-brain
-description: A shared memory for finding and winning buyers: who you sell to and turn down, the people in a deal, accounts and their stage, call notes in buyers' words, objections with what answers them, the open pipeline, your writing voice and competitors from real deals. A finder agent and a research agent read it and draft outreach for a person to approve. Use when a sales team wants agents that already know the business before they write.
+description: "A shared memory for finding and winning buyers: who you sell to and turn down, the people in a deal, accounts and their stage, call notes in buyers' words, objections with what answers them, the open pipeline, your writing voice and competitors from real deals. A finder agent and a research agent read it and draft outreach for a person to approve. Use when a sales team wants agents that already know the business before they write."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

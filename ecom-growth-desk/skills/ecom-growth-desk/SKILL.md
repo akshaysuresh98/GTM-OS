@@ -1,6 +1,6 @@
 ---
 name: ecom-growth-desk
-description: An ecom growth desk in seven steps: customer research into storylines and use moments, creative from a written core concept, creators and short-video formats, a four-campaign ad account with test and growth rules, the page after the click with one-change tests on revenue per visitor, email flows and retention, and the numbers that overrule each other (margin after ads, blended return on clean revenue, new-customer return, spend tiers, concentration). Use when a store wants its ads, pages, email and numbers run as one system.
+description: "An ecom growth desk in seven steps: customer research into storylines and use moments, creative from a written core concept, creators and short-video formats, a four-campaign ad account with test and growth rules, the page after the click with one-change tests on revenue per visitor, email flows and retention, and the numbers that overrule each other (margin after ads, blended return on clean revenue, new-customer return, spend tiers, concentration). Use when a store wants its ads, pages, email and numbers run as one system."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

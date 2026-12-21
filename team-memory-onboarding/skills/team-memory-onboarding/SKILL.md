@@ -1,6 +1,6 @@
 ---
 name: team-memory-onboarding
-description: Set up a shared team memory in four messages: share the website so it learns the business, check and correct the five things it learned (offer, ICP, competitors, positioning, voice), ask for buyers, then get the outreach for approval; once the lists look right, a morning routine posts the day's buyers on its own. Use when a team adds a shared AI teammate and wants it to know the business before it writes anything.
+description: "Set up a shared team memory in four messages: share the website so it learns the business, check and correct the five things it learned (offer, ICP, competitors, positioning, voice), ask for buyers, then get the outreach for approval; once the lists look right, a morning routine posts the day's buyers on its own. Use when a team adds a shared AI teammate and wants it to know the business before it writes anything."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

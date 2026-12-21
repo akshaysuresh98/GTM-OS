@@ -1,6 +1,6 @@
 ---
 name: sale-season-ad-team
-description: Six agents that prepare a big sale period's paid ads from what someone already paid to scale last season: find the ads that ran longest, read the page behind each, keep the angle and drop the ad, rebuild it for your products and offer, launch it cleanly, and read results with a three-day rule before scaling. Use when planning Black Friday, a launch week or any seasonal paid push.
+description: "Six agents that prepare a big sale period's paid ads from what someone already paid to scale last season: find the ads that ran longest, read the page behind each, keep the angle and drop the ad, rebuild it for your products and offer, launch it cleanly, and read results with a three-day rule before scaling. Use when planning Black Friday, a launch week or any seasonal paid push."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

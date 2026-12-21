@@ -1,6 +1,6 @@
 ---
 name: brand-brain
-description: The material a creative agent works from ahead of any brief: the product catalog, claims you may and may not make, palette and type, the current collection, a shot list and visual references, tone with lines you'd never write, and ads that already worked. A moodboard agent proposes directions and a visual agent produces assets in every channel size after a person picks one. Use when creative work keeps drifting off brand.
+description: "The material a creative agent works from ahead of any brief: the product catalog, claims you may and may not make, palette and type, the current collection, a shot list and visual references, tone with lines you'd never write, and ads that already worked. A moodboard agent proposes directions and a visual agent produces assets in every channel size after a person picks one. Use when creative work keeps drifting off brand."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

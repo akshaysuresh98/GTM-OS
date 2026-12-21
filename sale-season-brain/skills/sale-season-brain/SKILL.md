@@ -1,6 +1,6 @@
 ---
 name: sale-season-brain
-description: One playbook for a big sale season that ads, email, site, offer and support all work from: the sale kept in its own campaign while evergreen ads keep their share, day-one ads, a rule for giving winners their own ad sets, budget pacing, the deepest discounts kept for email, the same offer and stock wording everywhere, how prospecting ads switch after the sale, and guardrails checked before each push. Use when a store prepares its biggest sale of the year.
+description: "One playbook for a big sale season that ads, email, site, offer and support all work from: the sale kept in its own campaign while evergreen ads keep their share, day-one ads, a rule for giving winners their own ad sets, budget pacing, the deepest discounts kept for email, the same offer and stock wording everywhere, how prospecting ads switch after the sale, and guardrails checked before each push. Use when a store prepares its biggest sale of the year."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

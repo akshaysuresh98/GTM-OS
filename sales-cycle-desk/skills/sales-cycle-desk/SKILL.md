@@ -1,6 +1,6 @@
 ---
 name: sales-cycle-desk
-description: The sales cycle from target list to signed deal in eight steps: ICP and lookalikes, signals (funding, hiring, job changes, site visitors, earnings calls), account research and qualification, contacts and the buying group, first touch and follow-ups, call prep and call insights, objections and missed questions, and the close (business case, value calculator, proposal, pipeline review). Use when reps want every step drafted from the same account facts.
+description: "The sales cycle from target list to signed deal in eight steps: ICP and lookalikes, signals (funding, hiring, job changes, site visitors, earnings calls), account research and qualification, contacts and the buying group, first touch and follow-ups, call prep and call insights, objections and missed questions, and the close (business case, value calculator, proposal, pipeline review). Use when reps want every step drafted from the same account facts."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

@@ -1,6 +1,6 @@
 ---
 name: linkedin-content-team
-description: Six agents for weekly LinkedIn posting: an idea finder that starts from posts far above their author's usual, an opening-line writer (ten written, three kept), a post writer that rotates formats in the author's voice, a giveaway builder, a visual designer and an inbox agent that answers every comment but sends the booking link only to people who fit. Use when a founder or team wants a steady LinkedIn content system with lead magnets.
+description: "Six agents for weekly LinkedIn posting: an idea finder that starts from posts far above their author's usual, an opening-line writer (ten written, three kept), a post writer that rotates formats in the author's voice, a giveaway builder, a visual designer and an inbox agent that answers every comment but sends the booking link only to people who fit. Use when a founder or team wants a steady LinkedIn content system with lead magnets."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

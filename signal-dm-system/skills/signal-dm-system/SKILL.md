@@ -1,6 +1,6 @@
 ---
 name: signal-dm-system
-description: LinkedIn messages only to people who just gave a reason: signals (post commenters, people engaging with a competitor, job changers), an eight-question yes/no scorecard with points (a high score earns a DM), a first-message template per signal, follow-ups on day three, seven and fourteen, and replies for interested, not now and not a fit. Use when a team wants LinkedIn outreach that never touches a cold list.
+description: "LinkedIn messages only to people who just gave a reason: signals (post commenters, people engaging with a competitor, job changers), an eight-question yes/no scorecard with points (a high score earns a DM), a first-message template per signal, follow-ups on day three, seven and fourteen, and replies for interested, not now and not a fit. Use when a team wants LinkedIn outreach that never touches a cold list."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

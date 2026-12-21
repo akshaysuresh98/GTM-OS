@@ -1,6 +1,6 @@
 ---
 name: abm-account-desk
-description: Account-based work in seven steps run by agents and one person: find the ICP from won deals and write tier rules, build and qualify one merged account list, pick the accounts with a live reason this week, write the account brief (buying group, earnings calls, leaders' posts), send one reviewed page with a value calculator in two touches, watch opens and forwards and score account heat, and turn each call into a follow-up, a business case and a proposal. Use when a team wants ABM on hundreds of accounts, not only the top few.
+description: "Account-based work in seven steps run by agents and one person: find the ICP from won deals and write tier rules, build and qualify one merged account list, pick the accounts with a live reason this week, write the account brief (buying group, earnings calls, leaders' posts), send one reviewed page with a value calculator in two touches, watch opens and forwards and score account heat, and turn each call into a follow-up, a business case and a proposal. Use when a team wants ABM on hundreds of accounts, not only the top few."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

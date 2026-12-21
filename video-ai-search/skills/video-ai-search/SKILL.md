@@ -1,6 +1,6 @@
 ---
 name: video-ai-search
-description: Get cited by AI assistants through video in seven steps: list the questions buyers ask assistants (prompts to win, not keywords), make one full-length video per question, give the answer and the product name aloud in the first minute, correct the captions by hand, name chapters after the questions and restate the answer in the description, appear on other channels however small, and ask the same questions every week to see who gets cited. Use when a team wants AI answers to cite its videos.
+description: "Get cited by AI assistants through video in seven steps: list the questions buyers ask assistants (prompts to win, not keywords), make one full-length video per question, give the answer and the product name aloud in the first minute, correct the captions by hand, name chapters after the questions and restate the answer in the description, appear on other channels however small, and ask the same questions every week to see who gets cited. Use when a team wants AI answers to cite its videos."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

@@ -1,6 +1,6 @@
 ---
 name: abm-brain
-description: A shared memory for account-based work across the whole target list: won and lost deals with reasons, each account's buying group and signals, every page sent and who viewed or passed it on, open questions from calls, positioning with sourced numbers, and a record of which signals led to meetings. Three agents read it to pick this week's accounts, write briefs and draft pages for a person to review. Use when a team wants account-based marketing beyond its top few accounts.
+description: "A shared memory for account-based work across the whole target list: won and lost deals with reasons, each account's buying group and signals, every page sent and who viewed or passed it on, open questions from calls, positioning with sourced numbers, and a record of which signals led to meetings. Three agents read it to pick this week's accounts, write briefs and draft pages for a person to review. Use when a team wants account-based marketing beyond its top few accounts."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

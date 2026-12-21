@@ -1,6 +1,6 @@
 ---
 name: icp-to-call-team
-description: A GTM lead agent and nine agents that take one ICP from definition to booked calls: ICP, signals, CRM check, research with a fit score, buying-group mapping, first touch, follow-ups, reply handling and a weekly analyst, with every message waiting for a person's yes. Use when setting up an end-to-end outbound team of agents around one shared GTM brain.
+description: "A GTM lead agent and nine agents that take one ICP from definition to booked calls: ICP, signals, CRM check, research with a fit score, buying-group mapping, first touch, follow-ups, reply handling and a weekly analyst, with every message waiting for a person's yes. Use when setting up an end-to-end outbound team of agents around one shared GTM brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

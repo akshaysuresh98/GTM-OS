@@ -1,6 +1,6 @@
 ---
 name: product-visuals-brain
-description: The reference an image model gets before any prompt for a product worn or used: the brand and product details, a short list of poses, camera positions and lighting set-ups that suit the brand, long-running category ads broken down shot by shot, a prompt template and the checks every image passes before use. A prompt writer and an image checker read it. Use when AI product images look generic or don't match the real product.
+description: "The reference an image model gets before any prompt for a product worn or used: the brand and product details, a short list of poses, camera positions and lighting set-ups that suit the brand, long-running category ads broken down shot by shot, a prompt template and the checks every image passes before use. A prompt writer and an image checker read it. Use when AI product images look generic or don't match the real product."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

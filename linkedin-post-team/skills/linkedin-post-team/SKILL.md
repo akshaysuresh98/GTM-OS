@@ -1,6 +1,6 @@
 ---
 name: linkedin-post-team
-description: Seven agents that write LinkedIn posts the way a newsroom would: a researcher that finds posts far above their author's usual, a breakdown agent that labels every line of a winner, an opening writer with named frameworks, a ghostwriter in the author's voice, an editor with an AI-tells checklist, a designer and an analyst that ranks posts by booked calls, with a swipe file, opening bank and post tracker. Use when someone wants posts that book calls rather than collect impressions.
+description: "Seven agents that write LinkedIn posts the way a newsroom would: a researcher that finds posts far above their author's usual, a breakdown agent that labels every line of a winner, an opening writer with named frameworks, a ghostwriter in the author's voice, an editor with an AI-tells checklist, a designer and an analyst that ranks posts by booked calls, with a swipe file, opening bank and post tracker. Use when someone wants posts that book calls rather than collect impressions."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

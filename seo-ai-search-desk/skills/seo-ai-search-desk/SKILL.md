@@ -1,6 +1,6 @@
 ---
 name: seo-ai-search-desk
-description: Search and AI-search work in five steps: audit (technical issues ranked by clicks at stake, AI crawler access), keywords (clusters by shared results, gaps competitors prove), content (briefs, decay refreshes, titles and descriptions, internal links, structured data, pages from a pattern), AI search (question lists, answer-first sections, video answers, citation and mention gaps) and the monthly read over two equal windows. Use when a team wants the work an agency bills for each month, run on its own data.
+description: "Search and AI-search work in five steps: audit (technical issues ranked by clicks at stake, AI crawler access), keywords (clusters by shared results, gaps competitors prove), content (briefs, decay refreshes, titles and descriptions, internal links, structured data, pages from a pattern), AI search (question lists, answer-first sections, video answers, citation and mention gaps) and the monthly read over two equal windows. Use when a team wants the work an agency bills for each month, run on its own data."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

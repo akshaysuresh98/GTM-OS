@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Regression tests for Signal Engine account screening."""
 import csv
-import hashlib
 import importlib.util
 import subprocess
 import sys

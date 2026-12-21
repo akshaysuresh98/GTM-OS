@@ -1,6 +1,6 @@
 ---
 name: lean-gtm-team
-description: Seven working agents plus a coordinating chief of staff for a small B2B team (prospecting, founder content, call follow-up, proposals, pipeline nudges, competitor notes, CRM upkeep). Each piece of work becomes a card on a single review board, and only cards a person marks approved reach a buyer or the CRM. Use when a small B2B team wants a full GTM team of agents on a schedule, a nightly CRM check, a Monday pipeline report or same-day proposals.
+description: "Seven working agents plus a coordinating chief of staff for a small B2B team (prospecting, founder content, call follow-up, proposals, pipeline nudges, competitor notes, CRM upkeep). Each piece of work becomes a card on a single review board, and only cards a person marks approved reach a buyer or the CRM. Use when a small B2B team wants a full GTM team of agents on a schedule, a nightly CRM check, a Monday pipeline report or same-day proposals."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

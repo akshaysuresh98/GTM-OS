@@ -1,6 +1,6 @@
 ---
 name: two-person-gtm-stack
-description: How a two-person outbound team does the work of ten: a GTM engineer who runs signals, enrichment, scoring and sequences, and a content engineer who runs the content calendar, with each feeding the other (content warms accounts; repeat engagers go back to outbound as warm signals). Six routines: daily signal checks, account enrichment (champion, budget owner, checked emails), fit-times-intent scoring, a five-step sequence logged every Friday, a monthly content calendar and the warm hand-off. Use when a very small team runs outbound and content together.
+description: "How a two-person outbound team does the work of ten: a GTM engineer who runs signals, enrichment, scoring and sequences, and a content engineer who runs the content calendar, with each feeding the other (content warms accounts; repeat engagers go back to outbound as warm signals). Six routines: daily signal checks, account enrichment (champion, budget owner, checked emails), fit-times-intent scoring, a five-step sequence logged every Friday, a monthly content calendar and the warm hand-off. Use when a very small team runs outbound and content together."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

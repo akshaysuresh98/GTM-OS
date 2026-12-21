@@ -1,6 +1,6 @@
 ---
 name: marketing-lead-team
-description: One lead agent steers seven working desks (ads, creative, content, email, pages, positioning, reporting). It writes a start-of-week review, checks money mid-week, briefs each desk and records every decision; a person approves spend, brand and anything that goes out. Use when setting up an agent-run marketing function, a weekly marketing review, desk briefs or a budget check.
+description: "One lead agent steers seven working desks (ads, creative, content, email, pages, positioning, reporting). It writes a start-of-week review, checks money mid-week, briefs each desk and records every decision; a person approves spend, brand and anything that goes out. Use when setting up an agent-run marketing function, a weekly marketing review, desk briefs or a budget check."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

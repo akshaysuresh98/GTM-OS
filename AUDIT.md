@@ -31,3 +31,13 @@
 ## Operating rule
 
 Do not enable live sends, CRM writes, scheduled jobs, external integrations or production database changes merely because a script or skill supports them. Follow the approval boundary documented by the relevant module.
+
+## Full audit, 2026-12-21
+
+**Scope:** every module, skill header, Python test suite, module example, the source library and both CI workflows, run in a local checkout.
+
+| Area | Finding | Change |
+|---|---|---|
+| Skill headers | 36 `SKILL.md` headers (35 generated modules and `linkedin-sdr-team`) and one template header had an unquoted colon in the description, so a YAML parser rejected them. Claude Code still loads such a skill but with no description, so it would not trigger; claude.ai uploads refuse it. | Descriptions are quoted. A new CI step, `.github/scripts/frontmatter_check.py`, fails on any header a skill loader would reject. |
+| Signal Engine | An unused variable in `draft_gate.py` and an unused import in its tests. | Removed; tests still pass. |
+| Everything else | All ten Python test suites, all module examples, compile, and source-library validation pass. No outside source names, private-only skills or private workflows are present. | None needed. |

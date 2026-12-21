@@ -1,6 +1,6 @@
 ---
 name: signal-outbound-team
-description: Seven agents for outbound that only writes when there is a buying signal: a signal finder, a competitor watcher that lists people engaging with competitors' posts, a qualifier with an 8-question fit score and tiers, a researcher who needs one true detail per lead, a first message that asks one question about their process, a follow-up 24 hours later and a reply handler. Use when setting up signal-led LinkedIn or email outbound where no signal means no message.
+description: "Seven agents for outbound that only writes when there is a buying signal: a signal finder, a competitor watcher that lists people engaging with competitors' posts, a qualifier with an 8-question fit score and tiers, a researcher who needs one true detail per lead, a first message that asks one question about their process, a follow-up 24 hours later and a reply handler. Use when setting up signal-led LinkedIn or email outbound where no signal means no message."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

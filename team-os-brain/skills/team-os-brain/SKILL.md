@@ -1,6 +1,6 @@
 ---
 name: team-os-brain
-description: One assistant per teammate (outbound, sales, revenue operations, account handover) plus a coordinator, all reading one context file, one deal table, one decision log and one team feed, with routines for funding and hiring signals, first messages, proposals from call notes, discount approvals, the weekly pipeline review, quiet-deal follow-ups, handover catch-ups and security questionnaires. Use when a small team wants every teammate's assistant to know what the others know.
+description: "One assistant per teammate (outbound, sales, revenue operations, account handover) plus a coordinator, all reading one context file, one deal table, one decision log and one team feed, with routines for funding and hiring signals, first messages, proposals from call notes, discount approvals, the weekly pipeline review, quiet-deal follow-ups, handover catch-ups and security questionnaires. Use when a small team wants every teammate's assistant to know what the others know."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

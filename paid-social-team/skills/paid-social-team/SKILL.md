@@ -1,6 +1,6 @@
 ---
 name: paid-social-team
-description: Eight agents that run the paid social loop from competitor research to scaling winners: ad researcher, angle finder, brief writer, creative maker, launcher, media buyer, reporter and learnings keeper, deciding on cost per business result and asking before every launch, pause or budget change. Use when a team spends on paid social and wants briefs from customer words, clean launches, daily verdicts and a learning log.
+description: "Eight agents that run the paid social loop from competitor research to scaling winners: ad researcher, angle finder, brief writer, creative maker, launcher, media buyer, reporter and learnings keeper, deciding on cost per business result and asking before every launch, pause or budget change. Use when a team spends on paid social and wants briefs from customer words, clean launches, daily verdicts and a learning log."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

@@ -1,6 +1,6 @@
 ---
 name: full-funnel-sales-team
-description: Twelve agents from first signal to booked call in four steps (find the accounts, find the people, write the outreach, run the pipeline): ICP, signals, lookalikes of best customers, buying group, verified contacts, research, email and LinkedIn writers, reply handling, follow-ups, meeting prep and a CRM keeper, all reading one sales brain and waiting for a person's yes. Use when a sales team wants a complete agent setup across email and LinkedIn with meeting prep and CRM hygiene.
+description: "Twelve agents from first signal to booked call in four steps (find the accounts, find the people, write the outreach, run the pipeline): ICP, signals, lookalikes of best customers, buying group, verified contacts, research, email and LinkedIn writers, reply handling, follow-ups, meeting prep and a CRM keeper, all reading one sales brain and waiting for a person's yes. Use when a sales team wants a complete agent setup across email and LinkedIn with meeting prep and CRM hygiene."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

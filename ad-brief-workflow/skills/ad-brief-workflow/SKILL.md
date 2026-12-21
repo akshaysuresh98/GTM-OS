@@ -1,6 +1,6 @@
 ---
 name: ad-brief-workflow
-description: Paid social creative briefs in seven steps: pull the category's live ads launched in the last three months, keep the ones that run longest and are duplicated most, break each into opening, format, angle and offer, check each pattern against your own test log, write the brief (bet, audience, concept, openings in customers' words), break apart briefs where a single ad carries two promises, and score the draft before an editor sees it. Use when a creative team wants briefs grounded in what the category keeps paying for.
+description: "Paid social creative briefs in seven steps: pull the category's live ads launched in the last three months, keep the ones that run longest and are duplicated most, break each into opening, format, angle and offer, check each pattern against your own test log, write the brief (bet, audience, concept, openings in customers' words), break apart briefs where a single ad carries two promises, and score the draft before an editor sees it. Use when a creative team wants briefs grounded in what the category keeps paying for."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"
