@@ -1,0 +1,14 @@
+company_name,domain,score,tier,score_reason,industry,employee_count,revenue,country,description,scoring_model,Locations
+Pellworth Foods,pellworth-foods.example,94,T1,Sites 35; Size 25; Industry 20; Something changed 14,Food & Beverage,1240,$310M,United States,Frozen meals maker. Acquired two bakeries in Ohio this year.,tallowmere-sites-v2,22
+Grennick Metals,grennick-metals.example,90,T1,Sites 35; Size 25; Industry 18; Something changed 12,Metals,860,$190M,United States,Castings for farm machinery. Opened a new plant in Iowa.,tallowmere-sites-v2,14
+Thaxmoor Dairy,thaxmoor-dairy.example,88,T1,Sites 35; Size 25; Industry 20; Something changed 8,Food & Beverage,410,$95M,Ireland,Cheese and butter. New CFO since September.,tallowmere-sites-v2,11
+Ostrava Plastics Group,ostrava-plastics.example,65,T2,Sites 22; Size 25; Industry 18; Something changed 0,Plastics Manufacturing,540,$120M,United Kingdom,Injection moulding for food packaging.,tallowmere-sites-v2,9
+Birchlow Logistics,birchlow-logistics.example,63,T2,Sites 35; Size 18; Industry 10; Something changed 0,Logistics,2300,$480M,United States,Cold storage and trucking.,tallowmere-sites-v2,38
+Calderwick Beverages,calderwick-drinks.example,56,T2,Sites 18; Size 6; Industry 20; Something changed 12,Food & Beverage,7200,$2.1B,United States,Soft drinks. Opened a bottling site in Texas.,tallowmere-sites-v2,74
+Harrowgate Kitchens,harrowgate-kitchens.example,52,T2,Sites 22; Size 12; Industry 18; Something changed 0,Furniture Manufacturing,260,$48M,United Kingdom,Fitted kitchens.,tallowmere-sites-v2,6
+Quenby Components,quenby-components.example,38,T3,Sites 8; Size 12; Industry 18; Something changed 0,Manufacturing,150,$28M,United States,Fasteners for furniture makers.,tallowmere-sites-v2,3
+Lindqvale Software,lindqvale.example,35,T3,Sites 8; Size 25; Industry 2; Something changed 0,Computer Software,320,$60M,United States,Payroll software for restaurants.,tallowmere-sites-v2,2
+Dunmarrow Mills,dunmarrow-mills.example,18,Check,Sites 6 (no data); Size 5 (no data); Industry 4 (no data); Something changed 3 (no data),,,,United States,,tallowmere-sites-v2,
+Vasterholm Papier,vasterholm.example,78,DQ,a country Tallowmere doesn't write to,Manufacturing,1900,$400M,Germany,Cardboard boxes.,tallowmere-sites-v2,16
+Marrowby Staffing,marrowby-staffing.example,62,DQ,an industry Tallowmere doesn't sell to,Staffing,700,$150M,United States,Temporary staff for warehouses.,tallowmere-sites-v2,18
+Fennhollow Trust,fennhollow.example,24,DQ,an industry Tallowmere doesn't sell to,Non-Profit,90,,United Kingdom,Food bank network.,tallowmere-sites-v2,6

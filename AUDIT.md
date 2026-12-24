@@ -71,3 +71,18 @@ Five skills needed nothing: deal-desk, campaign-dashboard, source-library, linke
 - `linkedin-sdr-team` waits for the ten questions of `linkedin-sdr-onboard`, and the six investor steps wait for those of `investor-outreach`. `source-library` asks nothing: it only looks things up.
 - The two daily scripts that can call an agent skip its drafting while a question is open.
 - `.github/scripts/ask_first_check.py` runs in CI and fails when a skill, old or new, loses any of this.
+
+## Agency GTM OS added, 2026-12-24
+
+**Scope:** Frontal's public GTM OS (MIT, commit 26e80ad), 40 files, read in full before anything was run. Its launcher and onboarding script were not run.
+
+| Area | Finding in the original | Change here |
+|---|---|---|
+| Database | Every table had a policy open to everyone, the one with client API keys too, and two tables had no row security. On a local PostgreSQL the public role could read a stored key. | Row security on, no policies, no rights for the public roles, and no table for keys. The same test now reads nothing. |
+| Keys | Onboarding collects keys and stores them in the database, and a command prints them. | Keys stay in `.env` on one computer and are never printed. `workspace.py check` looks for keys before a commit. |
+| Git | Two commands commit and push client work to main. | Client folders, exports, records and `.env` are ignored; commit only after a yes, no push unless asked. |
+| Writes | Loading, logging and tracking write at once. | A preview and a code that fits only that change. |
+| Third parties | Contact lists sent to a private server; a copy of a vendor's reference; other companies' emails in full; a scraper that Meta's terms don't allow and that isn't included. | Left out, or replaced by short pages in our own words. |
+| Correctness | Campaign tracking used an Instantly address and Lemlist fields that their documentation doesn't have; a LinkedIn URL with a slash before `?` counted as a new person; client totals stopped at 1,000 rows. | Rebuilt from the vendors' documentation of December 2026, with a test for each. |
+
+**Tested:** 37 tests, the example run, the skill installed alone, and the schema on PostgreSQL 16. **Not tested:** a real Supabase project, live answers from Instantly, Lemlist or Smartlead, and a full client run by an agent.

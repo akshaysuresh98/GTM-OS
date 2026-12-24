@@ -1,0 +1,19 @@
+{
+  "name": "starting-model-v1",
+  "max": 100,
+  "groups": [
+    {"name": "Size", "field": "employee_count", "type": "range", "unknown": 5,
+     "bands": [[200, 1000, 25], [1000, 5000, 20], [50, 200, 12], [5000, null, 8], [null, 50, 0]]},
+    {"name": "Industry", "field": "industry", "type": "match", "unknown": 4, "else": 0,
+     "points": {"your core industry|another word for it": 20, "a neighbouring industry": 12}},
+    {"name": "What makes them need it", "field": "the column that shows it", "type": "range", "unknown": 5,
+     "bands": [[10, null, 30], [5, 10, 20], [2, 5, 10], [null, 2, 0]]},
+    {"name": "Something changed", "field": "description", "type": "contains", "max": 25, "unknown": 3,
+     "points": {"acquired|acquisition": 15, "new plant|new office|expansion": 10, "hiring": 5}}
+  ],
+  "disqualify": [
+    {"field": "industry", "contains": ["non-profit", "government"], "reason": "an industry we agreed to leave out"},
+    {"field": "country", "not_in": ["United States", "United Kingdom"], "reason": "a country we don't write to"}
+  ],
+  "tiers": {"T1": 70, "T2": 50, "T3": 35}
+}

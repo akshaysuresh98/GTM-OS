@@ -1,0 +1,19 @@
+{
+  "name": "tallowmere-sites-v2",
+  "max": 100,
+  "groups": [
+    {"name": "Sites", "field": "Locations", "type": "range", "unknown": 6,
+     "bands": [[10, 60, 35], [5, 10, 22], [60, null, 18], [2, 5, 8], [null, 2, 0]]},
+    {"name": "Size", "field": "employee_count", "type": "range", "unknown": 5,
+     "bands": [[300, 2000, 25], [2000, 6000, 18], [100, 300, 12], [6000, null, 6], [null, 100, 0]]},
+    {"name": "Industry", "field": "industry", "type": "match", "unknown": 4, "else": 2,
+     "points": {"food|beverage": 20, "manufacturing|plastics|metals": 18, "logistics": 10}},
+    {"name": "Something changed", "field": "description", "type": "contains", "max": 20, "unknown": 3,
+     "points": {"acquired|acquisition": 14, "new plant|opened": 12, "new cfo|new procurement": 8}}
+  ],
+  "disqualify": [
+    {"field": "industry", "contains": ["non-profit", "government", "staffing"], "reason": "an industry Tallowmere doesn't sell to"},
+    {"field": "country", "not_in": ["United States", "United Kingdom", "Ireland"], "reason": "a country Tallowmere doesn't write to"}
+  ],
+  "tiers": {"T1": 70, "T2": 50, "T3": 35}
+}

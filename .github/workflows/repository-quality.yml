@@ -28,7 +28,7 @@ jobs:
       - name: Every skill works when installed on its own
         run: python .github/scripts/standalone_check.py
       - name: Compile Python modules
-        run: python -m compileall -q investor-outreach company-brain deal-desk job-search-crm linkedin-outbound signal-engine campaign-dashboard source-library agent-teams growth-plays
+        run: python -m compileall -q investor-outreach company-brain deal-desk job-search-crm linkedin-outbound signal-engine campaign-dashboard source-library agent-teams growth-plays agency-gtm-os
       - name: Investor outreach tests
         run: python -m unittest discover -s investor-outreach/code -p "test_*.py" -v
       - name: Job search CRM tests
@@ -47,6 +47,8 @@ jobs:
         run: python -m unittest discover -s agent-teams/skills/agent-teams/scripts -p "test_*.py" -v
       - name: Growth play check tests
         run: python -m unittest discover -s growth-plays/skills/growth-plays/scripts -p "test_*.py" -v
+      - name: Agency GTM OS tests
+        run: python -m unittest discover -s agency-gtm-os/skills/agency-gtm-os/scripts -p "test_*.py" -v
       - name: Module examples
         run: |
           for f in */examples/run-example.sh; do

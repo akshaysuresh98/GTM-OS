@@ -1,0 +1,10 @@
+full_name,title,company_name,company_domain,linkedin_url,email,email_status,source,first_name,last_name,location,AI - Signal
+Maren Oduya,Chief Financial Officer,Pellworth Foods,pellworth-foods.example,https://www.linkedin.com/in/maren-oduya-demo,maren.oduya@pellworth-foods.example,Verified,contacts-apollo + contacts-clay,Maren,Oduya,Columbus,Acquired two bakeries in Ohio
+Tobias Renwick,Director of Procurement,Pellworth Foods,pellworth-foods.example,https://www.linkedin.com/in/tobias-renwick-demo,t.renwick@pellworth-foods.example,valid,contacts-apollo + contacts-clay,Tobias,Renwick,Columbus,Acquired two bakeries in Ohio
+Ines Calloway,Procurement Manager,Pellworth Foods,pellworth-foods.example,https://www.linkedin.com/in/ines-calloway-demo,ines.calloway@pellworth-foods.example,Verified,contacts-apollo,Ines,Calloway,Toledo,
+Piotr Haldane,VP Finance,Grennick Metals,grennick-metals.example,https://www.linkedin.com/in/piotr-haldane-demo,piotr@grennick-metals.example,Verified,contacts-apollo,Piotr,Haldane,Des Moines,
+Sunniva Achterberg,Head of Procurement,Ostrava Plastics Group,ostrava-plastics.example,https://www.linkedin.com/in/sunniva-achterberg-demo,s.achterberg@ostrava-plastics.example,Guessed,contacts-apollo,Sunniva,Achterberg,Leeds,
+Callum Dreyfus,Finance Director,Thaxmoor Dairy,thaxmoor-dairy.example,https://www.linkedin.com/in/callum-dreyfus-demo,callum.dreyfus@thaxmoor-dairy.example,Verified,contacts-apollo,Callum,Dreyfus,Cork,
+Rosalind Mbeki-Lunde,Chief Executive Officer,Lindqvale Software,lindqvale.example,https://www.linkedin.com/in/rosalind-ml-demo,rosalind@lindqvale.example,Verified,contacts-apollo,Rosalind,Mbeki-Lunde,Austin,
+Yusra Finch,Group Procurement Lead,Birchlow Logistics,birchlow-logistics.example,https://www.linkedin.com/in/yusra-finch-demo,yusra.finch@birchlow-logistics.example,catch-all,contacts-clay,Yusra,Finch,,
+Emeka Strand,Head of Contracts,Grennick Metals,grennick-metals.example,https://www.linkedin.com/in/emeka-strand-demo,emeka.strand@grennick-metals.example,valid,contacts-clay,Emeka,Strand,,Opened a new plant in Iowa

@@ -1,0 +1,12 @@
+# Client work, records and keys stay on this computer, or in a private repository you chose on purpose.
+clients/*
+!clients/_template/
+gtm-data/
+gtm-answers/
+.env
+.env.*
+!.env.example
+*.csv
+*.xlsx
+*.sqlite3
+.DS_Store

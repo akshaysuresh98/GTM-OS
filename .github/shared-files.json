@@ -26,6 +26,7 @@
     "abm-account-desk": ["account_engagement.py", "ask_first.py", "deal_risk.py", "draft_gate.py", "schedule_check.py", "slop_check.py"],
     "abm-brain": ["account_engagement.py", "ask_first.py", "brain_scaffold.py", "schedule_check.py"],
     "ad-brief-workflow": ["ad_decision.py", "ad_launch_check.py", "ask_first.py", "schedule_check.py"],
+    "agency-gtm-os": ["ask_first.py", "draft_gate.py", "slop_check.py"],
     "awareness-funnel-map": ["ad_decision.py", "ask_first.py", "schedule_check.py"],
     "brand-brain": ["ask_first.py", "brain_scaffold.py", "schedule_check.py"],
     "campaign-dashboard": ["ask_first.py"],
