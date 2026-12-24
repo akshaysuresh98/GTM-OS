@@ -3,7 +3,7 @@ name: sales-brain
 description: "Use when a sales team wants agents to know the business before they find buyers or write: a shared folder for the ICP, offer and approved proof, people in a deal, accounts, call notes in buyers' words, objections with answers, pipeline, voice and competitors, plus a finder and a researcher that read it. To teach it from a website in four messages use team-memory-onboarding; for account pages use abm-brain; for several teams use gtm-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ A model in an empty chat knows nothing about your business, so every draft start
 **Use another skill when:** you're starting from nothing and want it taught from the website first (team-memory-onboarding). Which memory to pick: one team that sells, sales-brain; account pages for named accounts, abm-brain; several teams who need one record of every company, gtm-brain; an assistant for each teammate, team-os-brain; the company's facts, owners and rules for any agent, company-brain.
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Who do you sell to, and who do you turn away?
 2. Where are call notes and won/lost reasons kept today?
 3. Which signals mean a buyer may be ready this week?
 4. Who approves outreach, and where?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

@@ -3,13 +3,26 @@ name: linkedin-lead-filter
 description: "Use when a list of LinkedIn prospects (a Sales Navigator, CRM or data-provider export) needs cleaning, deduplicating, screening against customers and opt-outs, scoring for company fit, role fit and dated buying signals, and ranking for review. It prepares the queue; to write the messages use linkedin-draft-outreach, and to run the whole motion use linkedin-sdr-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 
 # LinkedIn Lead Filter
 
 Turn an authorised prospect export into a transparent, prioritised review queue. Read the SDR brief and company brain before scoring.
+
+## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
+1. Which list should be cleaned (paste it or name the file), for which campaign, and where did it come from?
+2. Who must be held back (customers, open deals, competitors, opt-outs, people contacted lately), where is that list, and how long is the cooldown?
+3. What makes a company and a person a fit: your own score card, or the starter one in this skill?
+4. Who approves the scoring and the ranked list?
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## Workflow
 

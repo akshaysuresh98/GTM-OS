@@ -6,6 +6,8 @@ description: Configure and test the research and signal agents that profile each
 
 `TOOLKIT` below is the `investor-outreach` folder of GTM-OS in the workspace. If it isn't there, start with the `investor-outreach` skill, which says how to get it. The approval and spending rules there apply here too.
 
+**Its opening questions come first.** From the workspace, run `python3 TOOLKIT/skills/investor-outreach/scripts/ask_first.py`. Exit code 4 means some are still open: ask the person exactly those, end your turn and wait. Never answer them yourself.
+
 1. In `TOOLKIT`, run `python tools/render.py`. Use `TOOLKIT/build/prompts/research.md` and `signals.md`. They have your ICP filled in.
 2. Create two agent nodes with web search **on**. Wire each `{{field}}` from the trigger or an earlier node by name, never as a whole-blob input.
 3. Set the output schema to the fields listed at the top of each prompt. Make `fit` a select field: Strong / Possible / Poor.

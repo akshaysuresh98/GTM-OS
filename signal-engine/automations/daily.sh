@@ -7,7 +7,7 @@ S="$HERE/../skills/signal-engine/scripts"
 CONFIG="${CONFIG:-$HERE/config.env}"
 [ -f "$CONFIG" ] && set -a && . "$CONFIG" && set +a
 : "${CANDIDATES:?set CANDIDATES in config.env}"; : "${OUT_DIR:=runs}" "${MAX_ACCOUNTS:=5}" "${HOLDOUT:=0.15}"
-: "${COOLDOWN_DAYS:=90}" "${PLAY_ID:=P-signal-engine}" "${AGENT:=}" "${NOTIFY_SEND:=0}" "${PROOF:=}"
+: "${COOLDOWN_DAYS:=90}" "${PLAY_ID:=P-signal-engine}" "${AGENT:=}" "${NOTIFY_SEND:=0}" "${PROOF:=}" "${ANSWERS:=gtm-answers/signal-engine.json}"
 TODAY="${TODAY:-$(date +%F)}"; RUN="$OUT_DIR/$TODAY"; mkdir -p "$RUN/drafts"
 OPT=()
 [ -n "${WORKED:-}" ] && [ -f "$WORKED" ] && OPT+=(--worked "$WORKED")
@@ -17,6 +17,11 @@ python3 "$S/signal_queue.py" screen "$CANDIDATES" --today "$TODAY" "${OPT[@]}" -
   --holdout "$HOLDOUT" --cooldown "$COOLDOWN_DAYS" --play-id "$PLAY_ID" --out "$RUN/today.csv" 2> "$RUN/screen-log.txt"
 cat "$RUN/screen-log.txt"
 
+OPEN=""
+if [ -n "$AGENT" ] && ! python3 "$S/ask_first.py" --scheduled --answers "$ANSWERS" > "$RUN/questions.txt" 2>&1; then
+  # Nobody is here to answer: the agent doesn't run on a guess. The queue above is still ready.
+  OPEN="Opening questions still open, so no drafts today. See $RUN/questions.txt"; AGENT=""; echo "$OPEN"
+fi
 if [ -n "$AGENT" ]; then
   # The agent researches the work-group rows and writes one draft per file into $RUN/drafts/.
   # Give it read access to the web and the context files and write access to $RUN only.
@@ -30,7 +35,7 @@ for f in "$RUN"/drafts/*.txt; do
   checked=$((checked+1))
   python3 "$S/draft_gate.py" check "$f" --type "$t" "${P[@]}" >> "$RUN/gate.txt" 2>&1 || blocked=$((blocked+1))
 done
-{ head -1 "$RUN/screen-log.txt"; echo "drafts checked: $checked, blocked for a person: $blocked"
+{ head -1 "$RUN/screen-log.txt"; [ -n "$OPEN" ] && echo "$OPEN"; echo "drafts checked: $checked, blocked for a person: $blocked"
   echo "Review on the board, then approve or send back."; } > "$RUN/summary.txt"
 SEND=(); [ "$NOTIFY_SEND" = "1" ] && SEND=(--send)
 python3 "$HERE/notify.py" "$RUN/summary.txt" --title "Signal engine for $TODAY" "${SEND[@]}"

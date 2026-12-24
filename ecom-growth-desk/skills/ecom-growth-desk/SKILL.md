@@ -3,7 +3,7 @@ name: ecom-growth-desk
 description: "Use when an online store wants its ads, landing pages, creators, email and numbers run as one weekly system, or asks to turn customer research into ad concepts, structure an ad account into campaigns, set test and scale rules, test the page after the click, plan email flows, or decide from margin after ads instead of the platform's return. For a sale period use sale-season-ad-team; for ads alone use paid-social-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,9 +14,17 @@ Ecom teams usually lose money in the gaps: a winning angle never remade in other
 **Use another skill when:** you're planning a sale period (sale-season-ad-team and sale-season-brain), you only run ads (paid-social-team), or you sell to businesses (marketing-lead-team).
 
 ## Start by asking
+**Ask first, then stop.** Send all 3 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Target margin after ads, return floor and spend tiers?
 2. Where do reviews, comments, tickets and survey answers live?
 3. Which store, email and ad tools, and who approves launches, budgets and sends?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

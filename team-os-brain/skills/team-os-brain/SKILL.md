@@ -3,7 +3,7 @@ name: team-os-brain
 description: "Use when a small revenue team wants an AI assistant for each teammate (outbound, sales, RevOps, account handover) that share one memory: one context file, deal table, decision log and feed, with written routines for signals, first messages, proposals from call notes, discount approvals, pipeline review, quiet deals, handovers and security questionnaires. For one memory without assistants per person use gtm-brain or sales-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,9 +14,17 @@ Each person gets their own assistant, and every assistant reads and writes the s
 **Use another skill when:** the team wants a review board and nightly CRM checks (lean-gtm-team). Which memory to pick: one team that sells, sales-brain; account pages for named accounts, abm-brain; several teams who need one record of every company, gtm-brain; an assistant for each teammate, team-os-brain; the company's facts, owners and rules for any agent, company-brain.
 
 ## Start by asking
+**Ask first, then stop.** Send all 3 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. The ICP, tone, prices and the discount limit?
 2. Who approves discounts, proposals and questionnaire answers?
 3. Which tools each assistant may read and write (CRM, chat, docs, tickets)?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

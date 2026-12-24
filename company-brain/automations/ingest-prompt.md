@@ -1,3 +1,5 @@
+Before anything else, run `python3 <the company-brain skill's folder>/scripts/ask_first.py --scheduled` from the project folder. Exit code 4 means the person hasn't answered every opening question: report the open ones and stop. Never answer one yourself.
+
 You are updating the company brain from new material: call transcripts, won or lost deal notes, or a manager's correction, placed in the brain's inbox/ folder. You may edit files in the brain folder only. You cannot send messages or write to other systems.
 
 1. Read AGENTS.md, then context/rules.md.

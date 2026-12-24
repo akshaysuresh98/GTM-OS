@@ -3,7 +3,7 @@ name: linkedin-inbox-team
 description: "Use when LinkedIn replies pile up or wait too long: sorting each reply into one label, rereading the thread and profile, answering objections and questions, qualifying by tier, offering one booking link only to people who fit, and reviving quiet threads. For replies one at a time inside the LinkedIn SDR set use linkedin-sdr-reply-handler; to fill the inbox in the first place use linkedin-lead-gen-team or signal-dm-system."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ Seven agents make sure every reply gets an answer, and that only people who fit 
 **Use another skill when:** you have a handful of replies to answer now (linkedin-sdr-reply-handler) or nothing coming in yet (linkedin-lead-gen-team, signal-dm-system).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Who fits for a call: tiers 1, 2 and 3 for your ICP?
 2. What may an answer say: confirmed prices, features, dates, customers?
 3. Which DM tool and CRM (or sheet) do you use, and what is the booking link?
 4. Who approves replies, and how often during the day?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

@@ -3,7 +3,7 @@ name: two-person-gtm-stack
 description: "Use when one or two people run outbound and content together and want a shared operating rhythm: daily signal checks, enrichment, fit-times-intent scoring, a five-step sequence, a Friday results log, a content calendar aimed at the same accounts, and handing warm engagers back to outbound. For bigger agent teams use lean-gtm-team or full-funnel-sales-team; for the signal and drafting engine alone use signal-engine."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ Two roles, one loop: the GTM engineer finds and works accounts; the content engi
 **Use another skill when:** you want agents for proposals, pipeline and CRM too (lean-gtm-team), a twelve-role sales set-up (full-funnel-sales-team), or only signals and drafts (signal-engine).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Who plays each role?
 2. Which signals and enrichment sources?
 3. Which topics does the content calendar own?
 4. Who approves sends and posts?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

@@ -3,7 +3,7 @@ name: signal-engine
 description: "A daily, draft-only GTM team of eight agent roles that finds accounts with fresh buying signals, researches them, writes and scores a first email and LinkedIn message, turns sales calls into LinkedIn posts, checks which companies AI assistants name for your buyers' questions, and drafts every follow-up. A person approves and sends everything. Use when the user wants signal-based outbound, a LinkedIn lead play, to be named or cited by ChatGPT and other AI assistants, an AI SDR or agent team for outbound, or a daily prospecting routine. For LinkedIn DMs sent by one person use signal-dm-system; for a named team of outbound agents use signal-outbound-team or icp-to-call-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
@@ -11,15 +11,23 @@ metadata:
 
 Eight agent roles share one board and hand work to each other: find, research, write, clean, score, post ideas, AI answer checks and follow-ups. They draft; a person decides and sends. Credits are in the module's README.
 
+## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
+1. **Goals:** where should leads come from (LinkedIn, email outbound, AI answers, content), and what counts as a win (replies, meetings, pipeline)?
+2. **Tools:** which agent app runs the schedule, where does the board live (Notion, Airtable, a sheet or a CRM view), which mailbox holds drafts, and which of these are connected and tested, not just named?
+3. **People:** who approves and sends, in which time zone, and how many minutes a day do they have (about 20 covers 5 accounts)?
+4. **Company:** what are the ICP, the offer, the proof and the voice?
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
+
+If the `company-brain` module is set up, show what its `context/` folder says beside question 4.
+
 ## When this is the right play
 Pick it when the client's goals include **leads from LinkedIn**, **being named by AI assistants** (ChatGPT, Perplexity, Gemini, Claude) or **signal-based outbound** to a defined list of accounts. It needs: an ICP, a list of approved proof with sources, a voice sample, and a named person who approves every draft. Without proof or an approver, fix that first.
-
-## Before you start
-Ask in one short message, only what you can't find yourself:
-1. Goals: where leads should come from (LinkedIn, email outbound, AI answers, content) and what counts as a win (replies, meetings, pipeline).
-2. Tools: which agent app runs the schedule, where the board lives (Notion, Airtable, a sheet or a CRM view), the mailbox for drafts, and which of these are connected and tested, not just named.
-3. Who approves and sends, their time zone, and how many minutes a day they have (about 20 covers 5 accounts).
-4. The ICP, offer, proof and voice, or the `company-brain` module's `context/` folder if it is set up.
 
 ## Setup
 1. **Context files.** Fill `templates/context/icp.md`, `offer.md`, `proof.md` and `voice.md`, or point them at the company brain (`icp.md`, `competitors.md`, `proof.md`, `brand-voice.md`, `buyer-words.md`, `exclusions.md`, `rules.md`). Keep one copy of the truth. Write the 10 buyer questions in the buyer's words, from calls and reviews.

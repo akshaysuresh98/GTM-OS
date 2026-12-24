@@ -3,7 +3,7 @@ name: sale-season-ad-team
 description: "Use when planning paid ads for Black Friday, a launch week or any sale period: finding ads that others kept paying for, reading the page behind each, keeping the angle and dropping the ad, rebuilding it for your products and offer, checking the launch, and scaling only after three days on target. For the plan that ads, email, site and support share use sale-season-brain; outside a sale use paid-social-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ Six agents with one shared rule: copy only what someone already paid to keep run
 **Use another skill when:** you need the shared plan for ads, email, site and support first (sale-season-brain), or there's no sale (paid-social-team, ecom-growth-desk).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Which sale period, which products, what offer, and how much stock of each?
 2. Which competitors and niche brands should we read?
 3. What is the target cost per sale and the blended return floor for the season?
 4. Who approves briefs, copy, the launch and budget changes?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Step | Role | Hands to | Waits for a yes on |

@@ -3,7 +3,7 @@ name: linkedin-post-team
 description: "Use when someone wants LinkedIn posts that bring calls rather than impressions: finding posts far above their author's usual, breaking a winner down line by line, writing openings with named frameworks, ghostwriting in the author's voice, editing out machine-writing tells, briefing the visual, and ranking posts by booked calls with a swipe file and tracker. For a simple weekly posting rhythm use linkedin-content-team; to turn commenters into leads use lead-magnet-machine."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ Seven agents pass a post from research to the analyst, and the author checks and
 **Use another skill when:** you want a lighter weekly rhythm with comment handling (linkedin-content-team), or giveaways and commenter tiers are the point (lead-magnet-machine).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Whose voice: paste their best posts, their words, the words they never use, and their own numbers.
 2. Which topics, and which authors in the niche to read?
 3. Which DM tool and booking tool, and can resource links carry the commenter's name so visits tie back to leads?
 4. Who approves drafts?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Step | Role | Hands to |

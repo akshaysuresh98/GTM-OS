@@ -1,3 +1,5 @@
+Before anything else, run `python3 <the signal-engine skill's folder>/scripts/ask_first.py --scheduled` from the project folder. Exit code 4 means the person hasn't answered every opening question: report the open ones and stop. Never answer one yourself.
+
 Read house-rules.md, the 10 questions in icp.md and the competitors in offer.md.
 Make this week's run sheet with scripts/answer_share.py template. If the owner has confirmed that the
 assistant's terms allow automated use, fill it by asking each question in 3 fresh chats; otherwise hand the

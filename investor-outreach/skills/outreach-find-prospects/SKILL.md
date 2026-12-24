@@ -6,6 +6,8 @@ description: Define, validate and schedule the weekly investor search, plus the 
 
 `TOOLKIT` below is the `investor-outreach` folder of GTM-OS in the workspace. If it isn't there, start with the `investor-outreach` skill, which says how to get it. The approval and spending rules there apply here too.
 
+**Its opening questions come first.** From the workspace, run `python3 TOOLKIT/skills/investor-outreach/scripts/ask_first.py`. Exit code 4 means some are still open: ask the person exactly those, end your turn and wait. Never answer them yourself.
+
 **Input:** `[icp]` and `[search]` in `TOOLKIT/config/pipeline.toml`. **Output:** one workflow run per new candidate.
 
 1. Check `clay whoami`. If Clay isn't available, use the CSV fallback in `docs/integrations.md` (export from any prospect database, then continue with `outreach-research`).

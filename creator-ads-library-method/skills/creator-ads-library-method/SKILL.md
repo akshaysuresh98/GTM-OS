@@ -3,7 +3,7 @@ name: creator-ads-library-method
 description: "Use when a software or app team wants to study a competitor's large library of creator-led ads and copy its structure, not its words: counting ads by brand page and creators' pages, grouping by niche, finding the repeated video recipe, the comment-to-DM keywords, the awareness stages and the angles that repeat. For running a paid creator programme use creator-program-method; for organic short video use ugc-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,9 +14,17 @@ A big creator ad library shows what a competitor pays to keep running. Read it b
 **Use another skill when:** you're ready to find, price and brief creators (creator-program-method), you want organic short videos tested on your own accounts (ugc-team), or the references are ordinary brand ads (ad-brief-workflow).
 
 ## Start by asking
+**Ask first, then stop.** Send all 3 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Which competitors or reference brands to study?
 2. Which ad library or export is available?
 3. Who approves briefs and creator deals?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

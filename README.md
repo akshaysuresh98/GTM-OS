@@ -82,6 +82,7 @@ Each skill also says, near the top, when to pick a neighbour instead.
 - **Human approval gates** protect consequential actions. Some modules can run an already-approved sequence or a narrowly gated CRM update automatically; check each module's exact approval and stop rules before enabling it.
 - **No real contact data, IDs or credentials** in this repo; job-search records live in the user's private Supabase project.
 - **Each skill stands on its own.** Copy one skill folder and its checks, references and sample files come with it. The two exceptions say so in their text: the investor-outreach skills drive the toolkit folder beside them, and linkedin-sdr-team directs the other LinkedIn skills.
+- **It asks before it works.** A skill that starts work for you opens with a short list of questions. It sends you all of them, waits, and never answers one for you, on a new install too. Your answers stay in `gtm-answers/` in your project. Next time it shows them and asks what changed; a scheduled run stops and says so if one is missing.
 - **A finished example** in the newer skills shows what a good result looks like. Every company and person in the examples is made up.
 - **Agent Skills** in each module's `skills/` folder, designed for Claude Code and other compatible agents; each module documents its supported workflow.
 

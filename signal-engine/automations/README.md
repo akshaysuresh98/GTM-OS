@@ -15,7 +15,7 @@ Four scheduled runs do everything up to the human step. Run them in the approver
 1. Keep your data in a **private** repo or folder: `data/candidates.csv` (columns in `../skills/signal-engine/scripts/signal_queue.py`), `data/accounts.csv`, `data/exclusions.csv`, `data/contacted.csv`, and the context files.
 2. `cp signal-engine/automations/config.env.example signal-engine/automations/config.env` and edit it.
 3. Try it once by hand: `bash signal-engine/automations/daily.sh`. It posts nothing unless `NOTIFY_SEND=1`.
-4. Optional: set `AGENT` to a headless agent command that reads a prompt on stdin (for example `claude -p`), with tools limited to reading the web and context files and writing the run folder. Without it, run the prompt in a chat.
+4. Optional: set `AGENT` to a headless agent command that reads a prompt on stdin (for example `claude -p`), with tools limited to reading the web and context files and writing the run folder. Without it, run the prompt in a chat. The agent only drafts once a person has answered the skill's opening questions (the `ANSWERS` file); until then the run screens accounts and says which questions are open.
 5. Schedule it with what you already have: cron, GitHub Actions, n8n, Make, Zapier or a scheduled agent task. Scheduled tasks in desktop agent apps usually run only while the computer is awake and the app is open.
 
 ## Guardrails for the agent runs

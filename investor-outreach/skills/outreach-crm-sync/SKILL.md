@@ -6,6 +6,8 @@ description: After the reply check, classify each investor reply and write only 
 
 `TOOLKIT` below is the `investor-outreach` folder of GTM-OS in the workspace. If it isn't there, start with the `investor-outreach` skill, which says how to get it. The approval and spending rules there apply here too.
 
+**Its opening questions come first.** From the workspace, run `python3 TOOLKIT/skills/investor-outreach/scripts/ask_first.py`. Exit code 4 means some are still open: ask the person exactly those, end your turn and wait. Never answer them yourself.
+
 Runs straight after the reply check (`outreach-send`, route 0) marks a row `Replied`. It **never sends anything** to the investor. It only labels the reply, updates the Sheet and, for clear positive replies, writes to the CRM.
 
 ## The rules (tested in `TOOLKIT/code/route_reply.py`)

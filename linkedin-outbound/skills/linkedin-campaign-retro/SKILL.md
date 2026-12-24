@@ -3,7 +3,7 @@ name: linkedin-campaign-retro
 description: "Use when a LinkedIn campaign has run for a while and someone asks how it did, why acceptances, replies or meetings are low, or what to change next: checks the numbers, finds the first step that drops, and proposes one controlled experiment. For a rolling rating of every week against your own history use own_history.py in growth-plays; for a dashboard across channels use campaign-dashboard."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 
@@ -12,6 +12,19 @@ metadata:
 Analyse supplied tracker exports or aggregate campaign metrics. Separate observed results from hypotheses; small samples are directional, not proof.
 
 `examples/readout.md` is a finished one.
+
+## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
+1. Which campaign, which period and which segment?
+2. Where are the numbers: a tracker export, or counts for invites, accepts, replies, positive replies and meetings?
+3. What was the goal, and what counts as a positive reply here?
+4. What changed while it ran (list, sender, message, volume), and who decides on the next experiment?
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## Inputs
 

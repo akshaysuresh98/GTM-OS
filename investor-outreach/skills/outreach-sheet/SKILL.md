@@ -6,6 +6,8 @@ description: Create or repair the Google Sheet that sits between research and se
 
 `TOOLKIT` below is the `investor-outreach` folder of GTM-OS in the workspace. If it isn't there, start with the `investor-outreach` skill, which says how to get it. The approval and spending rules there apply here too.
 
+**Its opening questions come first.** From the workspace, run `python3 TOOLKIT/skills/investor-outreach/scripts/ask_first.py`. Exit code 4 means some are still open: ask the person exactly those, end your turn and wait. Never answer them yourself.
+
 The contract is in `TOOLKIT/docs/sheet.md`. Follow it exactly. The sender depends on the column letters.
 
 ## Build

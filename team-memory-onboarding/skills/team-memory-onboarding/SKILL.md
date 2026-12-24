@@ -3,7 +3,7 @@ name: team-memory-onboarding
 description: "Use when a team adds a shared AI teammate or agent and wants it to learn the business before it writes: teaching it from the website, checking what it learned (offer, ICP, competitors, positioning, voice), then letting it find buyers and draft outreach, and only then switching on a morning routine. For a full folder of sourced context use company-brain; for the sales memory it fills use sales-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,9 +14,17 @@ The memory is only as good as its first lesson. Teach it from the website, corre
 **Use another skill when:** you already have a filled company brain (go straight to signal-engine or sales-brain), or the team needs owners, review dates and rules for its context rather than a first set-up (company-brain).
 
 ## Start by asking
+**Ask first, then stop.** Send all 3 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Which website and CRM does it learn from?
 2. Who checks the five memory blocks?
 3. Where does the morning list post, and who approves outreach?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

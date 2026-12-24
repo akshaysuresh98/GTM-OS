@@ -3,7 +3,7 @@ name: brand-brain
 description: "Use when creative work keeps drifting off brand, or an agent is about to make brand images, ads or copy: a shared folder for the product catalogue, allowed and banned claims with proof, colours and type, the current collection, shot list, references, tone and ads that worked, plus a moodboard and a visual agent that read it. For images of a product being worn or used use product-visuals-brain; for ad results memory use paid-ads-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ A chat model forgets the brand every time. This brain gives it the catalog, the 
 **Use another skill when:** the problem is AI product photos that don't match the real product (product-visuals-brain), or which ads worked and why (paid-ads-brain).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Which claims are allowed, and what proves each?
 2. Which colours, fonts and shot rules are fixed?
 3. Which ads worked best, and why?
 4. Who approves directions and final assets?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

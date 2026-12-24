@@ -58,3 +58,16 @@ Do not enable live sends, CRM writes, scheduled jobs, external integrations or p
 Five skills needed nothing: deal-desk, campaign-dashboard, source-library, linkedin-sdr-onboard and the investor-outreach entry skill.
 
 **Not tested:** a live agent working through each skill from start to finish, and any connected LinkedIn, ad, search or email account. LinkedIn's own help pages could not be read, so the invite note limit comes from a third-party help page and the skills say to check it.
+
+## Opening questions, 2026-12-24
+
+**Finding:** 42 skills listed opening questions, but none told the agent to wait for the answers, and 5 skills told it to ask only what it could not find itself. On a new install an agent could answer them alone and carry on.
+
+**Change:**
+
+- 50 skills now open with the same rule: send every question, end the turn, wait. What the agent already knows goes beside its question for a yes. "Not sure" and "pick for me" count when the person says them.
+- Each carries `ask_first.py`, which keeps the person's answers in their project and stops with exit code 4 while one is open. With `--scheduled` it reports what is open and writes nothing.
+- The lists in the 35 generated modules, agent-teams, growth-plays and campaign-dashboard kept their questions word for word. deal-desk, the investor-outreach entry skill and five LinkedIn skills had no list and got one; the other five had theirs reworded as questions.
+- `linkedin-sdr-team` waits for the ten questions of `linkedin-sdr-onboard`, and the six investor steps wait for those of `investor-outreach`. `source-library` asks nothing: it only looks things up.
+- The two daily scripts that can call an agent skip its drafting while a question is open.
+- `.github/scripts/ask_first_check.py` runs in CI and fails when a skill, old or new, loses any of this.

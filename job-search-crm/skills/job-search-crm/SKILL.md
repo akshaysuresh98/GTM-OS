@@ -3,7 +3,7 @@ name: job-search-crm
 description: Run a GTM Engineer job search as an account-based pipeline, in the GTM-OS Job Search CRM app (on your computer or in Supabase) or in Google Sheets, Excel or Notion. Use to set up the CRM, find and score open roles, prepare applications that wait for approval, define target companies and priority tiers, track applications and recruiter, hiring-manager and referral contacts, plan follow-ups, check for duplicates and missing facts, read the funnel by source, or change the CRM's schema safely.
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 
@@ -22,17 +22,20 @@ Files in this skill: `scripts/jobcrm.py` (sheet setup, checks, follow-up plan, f
 The app, its database migrations and their tests are in the module's `app/` and `supabase/`
 folders; the skill works without them on the sheet path.
 
-## Start here: ask before building
+## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
 
-Ask only what you don't already know, in one short message:
+1. **Goal:** which roles do you want (for example founding or entry-level GTM Engineer), by when, and how many live applications at once?
+2. **Constraints:** where can you work, in which work mode, do you need visa sponsorship, and what is your pay floor?
+3. **Tooling:** do you want the app on your computer (no account), the app on Supabase (phone too), or a CRM in Google Sheets, Excel or Notion?
+4. **Channels:** which ways in will you use (referrals, hiring-manager notes, recruiters, job boards, events, content), and how many hours a week do you have?
 
-1. **Goal:** which roles (for example founding or entry-level GTM Engineer), by when, and how
-   many live applications you want at once.
-2. **Constraints:** where you can work, work mode, visa sponsorship needed or not, pay floor.
-3. **Tooling:** the app on their computer (no account), the app on Supabase (phone too), or a CRM
-   in Google Sheets, Excel or Notion. With no CRM, use the local app; do not ask them to buy one.
-4. **Channels:** which ways in they will use (referrals, hiring-manager notes, recruiters,
-   job boards, events, content), and how many hours a week they have.
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
+
+With no CRM, use the local app; do not ask them to buy one.
 
 ## 1. Diagnose and define
 

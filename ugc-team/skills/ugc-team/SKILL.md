@@ -3,7 +3,7 @@ name: ugc-team
 description: "Use when a brand runs or starts a user-generated or creator video programme on TikTok, Reels or Shorts: finding formats that already work from small accounts, breaking a video down shot by shot, mining hooks from real comments and reviews, writing one-format briefs, shortlisting creators, planning a clean test with account warm-up, and calling cut, keep or scale. For creator deals and affiliates at scale use creator-program-method; for paid ads use paid-social-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ Seven agents, one job each, from formats that already work to next month's plan.
 **Use another skill when:** the work is pricing, contracts, samples and affiliates (creator-program-method), or studying a competitor's paid creator ads (creator-ads-library-method).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Which product, for which audience, on which platforms, and what business result do you track (clicks, installs, sales)?
 2. Which competitors and creators should we watch?
 3. Which creator platform, video log and shared calendar do you use?
 4. Who approves briefs, outreach and final videos?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

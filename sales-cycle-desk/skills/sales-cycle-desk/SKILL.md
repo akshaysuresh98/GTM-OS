@@ -3,7 +3,7 @@ name: sales-cycle-desk
 description: "Use when reps want every step of a deal drafted from the same account facts: lookalikes of best customers, signals, one research note per account, the buying group, first touch and follow-ups, call prep and call insights, objections, a business case, value calculator, proposal or pipeline review. For account pages and tiers use abm-account-desk; for a single call, price or deal check use deal-desk."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,9 +14,17 @@ Reps lose time rebuilding the same account facts at every step. This desk keeps 
 **Use another skill when:** top accounts get their own page (abm-account-desk), you need just one call prepped or one forecast checked (deal-desk), or you want agents on a daily schedule with a review board (lean-gtm-team).
 
 ## Start by asking
+**Ask first, then stop.** Send all 3 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Who are your best customers, and why did they buy?
 2. Which signals matter for your product?
 3. What can a proposal promise, and who approves discounts?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

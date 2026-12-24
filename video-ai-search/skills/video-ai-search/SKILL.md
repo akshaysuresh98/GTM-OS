@@ -3,7 +3,7 @@ name: video-ai-search
 description: "Use when a team wants AI assistants (ChatGPT, Gemini, Perplexity, Google's AI answers) to cite its videos: choosing buyer questions to answer on video, planning a full-length video per question, scripting the first minute, fixing captions, chapters and descriptions, pitching other channels, or checking weekly who gets cited. For written pages and technical search work use seo-ai-search-desk."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ Trackers published in 2026 put YouTube among the sources AI answers cite most, n
 **Use another skill when:** the answer should be a web page, or the problem is crawling, rankings or titles (seo-ai-search-desk), or the videos are short social clips (ugc-team).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Which questions do buyers ask assistants?
 2. Who presents, and which channel?
 3. Which other channels could host you?
 4. Who approves publishing?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

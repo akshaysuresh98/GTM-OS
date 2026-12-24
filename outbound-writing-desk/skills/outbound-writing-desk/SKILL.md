@@ -3,7 +3,7 @@ name: outbound-writing-desk
 description: "Use when someone needs outbound written: cold email sequences for an individual contributor, a manager or a head of function, a LinkedIn message, a cold call script with answers to brush-offs, the right closing ask, a reply to a prospect, a weekly read of outbound results, or a stress test of a campaign idea before it is built. It writes; to find accounts and signals use signal-engine or signal-outbound-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,9 +14,17 @@ Most outbound copy fails because it is written for nobody in particular. This de
 **Use another skill when:** you need accounts and signals first (signal-engine, signal-outbound-team), the messages only go out on LinkedIn (linkedin-draft-outreach, signal-dm-system), or the deal is past the first call (deal-desk).
 
 ## Start by asking
+**Ask first, then stop.** Send all 3 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Who do you sell to, at which seniority levels?
 2. What real proof can be named (customers, results)?
 3. Which channels (email, LinkedIn, phone), and who approves sends?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

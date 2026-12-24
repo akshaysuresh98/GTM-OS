@@ -3,7 +3,7 @@ name: linkedin-sales-team
 description: "Use when a founder or small sales team wants agents that share one LinkedIn lead table with clear ownership: a prospector, a researcher who scores out of 100, an opener that asks about the buyer's work, up to two follow-ups with a new angle each, and a replier that checks fit before offering a call. For one person sending DMs from signals use signal-dm-system; for enrichment, giveaway posts and a weekly report too use linkedin-lead-gen-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,11 +14,19 @@ Most LinkedIn outreach fails before anyone reads it: it goes to people with no r
 **Use another skill when:** one person writes and sends (signal-dm-system), you need contact data, giveaway posts and a report (linkedin-lead-gen-team), or replies are already piling up (linkedin-inbox-team).
 
 ## Start by asking
+**Ask first, then stop.** Send all 5 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Which companies and which job titles buy, and who do you turn away?
 2. Which part of the buyer's daily work does your product change? The first message asks about that.
 3. Which events give someone a reason to talk now (a raise, a hire in an area you help, a comment on your topic or on your post)?
 4. What may an answer say on price, setup time, what the product does and doesn't do, and which customers can be named?
 5. Whose LinkedIn and voice is it, which CRM or sheet holds the table, how are approved messages sent (a DM tool, or by hand), where does the team approve drafts, and what is the booking link?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Owns the status | Hands to |

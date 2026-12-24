@@ -3,7 +3,7 @@ name: campaign-dashboard
 description: Builds one read-only page that shows whether live GTM campaigns are working. Sourced pipeline, meetings and wins per play, each play's meeting rate against its holdout with an honest verdict, send health (bounces, replies, unsubscribes, spam complaints against limits), failed runs, spend against budget and changes waiting for approval. Works from a SQLite or DuckDB warehouse or plain CSV exports. Use when the user asks for a campaign dashboard, whether outbound or a play is working, campaign health, or a weekly results page.
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
@@ -11,12 +11,18 @@ metadata:
 
 A team running several plays needs one page that answers three questions without a meeting: is it making money, is each campaign healthy, and is the system behind it working. This skill builds that page from data you already export. It reads; it never writes to a CRM, a sequencer or any live tool.
 
-## Before you start
-Ask, in one round:
+## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Which plays are live, and does every touch, meeting and opportunity carry a `play_id`? Without one, the page can't credit a play.
 2. Where do touches come from (sequencer, LinkedIn log, CRM activity export) and can they be exported daily as CSV?
 3. Is any play holding accounts out (10 to 20% is common)? Without a holdout, the page shows activity, not proof.
 4. What monthly budget should spend be shown against, and who decides to pause a play?
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 Check which tools are connected and verified (a read-only call worked) and which are only named, and say which. Work from a CSV export when nothing is verified.
 

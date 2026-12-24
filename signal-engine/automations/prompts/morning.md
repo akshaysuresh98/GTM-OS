@@ -1,3 +1,5 @@
+The signal-engine skill's opening questions come before this. `daily.sh` has checked that they are answered. If a person started you in a chat instead, ask them first, as the skill says. Never answer one yourself.
+
 Read house-rules.md and the context files (icp.md, offer.md, proof.md, voice.md, and rules.md if it exists).
 Today's screened accounts are in ${RUN_DIR}/today.csv.
 

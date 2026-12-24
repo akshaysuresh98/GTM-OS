@@ -3,7 +3,7 @@ name: gtm-brain
 description: "Use when marketing, sales, success and their agents each keep their own notes and need one record: every company under one name and domain, with its owner, stage, signals, people and calls joined, plus the value proposition, competitors, preferences and lessons. Use for 'what do we know about this company' and for setting up that memory. For one sales team use sales-brain; for the company's own facts and rules use company-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,9 +14,17 @@ A folder of notes only becomes a brain when the pieces are joined, each agent kn
 **Use another skill when:** Which memory to pick: one team that sells, sales-brain; account pages for named accounts, abm-brain; several teams who need one record of every company, gtm-brain; an assistant for each teammate, team-os-brain; the company's facts, owners and rules for any agent, company-brain.
 
 ## Start by asking
+**Ask first, then stop.** Send all 3 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Which system is the source of truth for companies and owners?
 2. Who owns the value proposition and the competitor notes?
 3. Where do agents answer questions (chat, CRM), and who approves their messages?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

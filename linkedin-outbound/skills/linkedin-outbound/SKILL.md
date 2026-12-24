@@ -3,7 +3,7 @@ name: linkedin-outbound
 description: "Account-first LinkedIn outbound that a person sends by hand. Picks accounts and people from signals, builds a capped daily list, drafts connection notes and follow-ups that don't pitch too early, lints them, and tracks acceptance and replies. Use when the user wants LinkedIn prospecting, connection requests, LinkedIn messages or sequences, social selling, Sales Navigator lists or a LinkedIn play. For the full sequence with onboarding, voice work and retrospectives use linkedin-sdr-team; for agents sharing a lead table use linkedin-sales-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
@@ -11,12 +11,20 @@ metadata:
 
 LinkedIn works when it reads like one professional noticing another for a real reason. It fails when it reads like a sequence. This skill picks fewer, better people, gives each a reason grounded in a source, keeps the first touch free of a pitch, and leaves every send to a person in their own account.
 
-## Before you start
-Ask, in one short message, only what you can't find yourself:
-1. What you sell and to whom (or read the company brain: `context/icp.md`, `personas.md`, `buyer-words.md`, `approved-claims.md`, `proof.md`, `exclusions.md`, `rules.md`, if the `company-brain` module is set up).
-2. Who sends: which people's profiles, and how much time each has per day (about 20 minutes covers 10 to 15 people).
-3. Where prospects come from: a Sales Navigator list, a CRM view, an enrichment table or a CSV. Which tools are connected and tested, and which are only named.
-4. What counts as a win: accepted invite, reply, meeting, or pipeline.
+## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
+1. What do you sell, and to whom?
+2. Who sends: which people's profiles, and how much time does each have per day (about 20 minutes covers 10 to 15 people)?
+3. Where do prospects come from: a Sales Navigator list, a CRM view, an enrichment table or a CSV? Which tools are connected and tested, and which are only named?
+4. What counts as a win: accepted invite, reply, meeting, or pipeline?
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
+
+If the `company-brain` module is set up, read `context/icp.md`, `personas.md`, `buyer-words.md`, `approved-claims.md`, `proof.md`, `exclusions.md` and `rules.md`, and show what they say beside question 1.
 
 ## Steps
 1. **Profiles first.** Check each sender's headline, about section and featured items against `references/playbook.md` (profile check). A stranger reads the profile before accepting.

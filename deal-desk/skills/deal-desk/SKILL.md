@@ -3,7 +3,7 @@ name: deal-desk
 description: Deal desk for the middle and end of the funnel. Discovery call prep, objection maps with proof, demo follow-up emails, pricing (value metric, tiers, discount guardrails), deal risk reads with reasons, forecast sanity checks and a Monday pipeline brief from a CRM export. Use when the user asks to prep a call, handle objections, follow up a demo, set or defend pricing, review risky deals or check a forecast.
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
@@ -11,8 +11,21 @@ metadata:
 
 Most GTM builds stop at the booked meeting. Revenue is won or lost after it: in the discovery call, the demo follow-up, the price and the honesty of the forecast. This skill turns those moments into repeatable steps that read the company brain and the CRM, draft for a person to send, and flag risk with a reason for every point.
 
+## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
+1. Which job do you need (call prep, objections, demo follow-up, pricing, risky deals, forecast or the Monday brief), for which account or pipeline, and by when?
+2. What do you sell, to whom, and which proof and claims may be used?
+3. Where do deals, call notes and recordings live, and can they be exported?
+4. What are your list prices and discount limits, and who approves a discount or a message to a customer?
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
+
 ## Before you start
-- Read the company brain files the task needs (the `company-brain` module in GTM-OS sets one up): `context/icp.md`, `personas.md`, `positioning-and-messaging.md`, `approved-claims.md`, `proof.md`, `competitors.md`. If there is no brain, research the account and the company's own site first, then ask only what's left.
+- Read the company brain files the task needs (the `company-brain` module in GTM-OS sets one up): `context/icp.md`, `personas.md`, `positioning-and-messaging.md`, `approved-claims.md`, `proof.md`, `competitors.md`. If there is no brain, work from the answers above, then research the account and the company's own site.
 - Check which CRM and call-recording tools are verified (a read-only call worked), only visible in a tool catalog, or only named by the user, and say which. Work from a CSV export when nothing is verified.
 
 ## Jobs

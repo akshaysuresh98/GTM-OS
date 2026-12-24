@@ -3,13 +3,26 @@ name: linkedin-draft-outreach
 description: "Use when qualified LinkedIn prospects need a connection note, a first message after they accept, or follow-ups written from sourced evidence in the sender's own voice, then checked and handed over for a person to send. It writes; to rank the list first use linkedin-lead-filter, to answer replies use linkedin-sdr-reply-handler, and for cold email use outbound-writing-desk."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 
 # LinkedIn Draft Outreach
 
 Draft individual messages for qualified prospects. Read the SDR brief, company brain, voice profile and lead evidence before writing.
+
+## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
+1. Who is sending, and where is their voice profile, or a few messages they wrote themselves?
+2. What do you sell, to whom, and which claims and proof are approved?
+3. Which people is this for, what evidence is there for each (link and date), and which message is next: a connection note, a first message or a follow-up?
+4. Who reviews the drafts, and who must not be contacted?
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## Pre-draft checks
 

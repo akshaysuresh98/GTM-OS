@@ -3,7 +3,7 @@ name: signal-dm-system
 description: "Use when a team wants LinkedIn DMs that only go to people who just did something (commented on a post, engaged with a competitor, changed jobs), or asks for a lead scorecard, a first DM per signal, a day 3, 7 and 14 follow-up, or answers to interested, not now and not a fit. For a five-agent team on one lead table use linkedin-sales-team; for email as well use signal-engine."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,9 +14,17 @@ Never message a cold list. Score each person who just did something, write to th
 **Use another skill when:** one person or a small list needs a whole LinkedIn motion with voice, queue and retrospectives (linkedin-sdr-team), several agents share one lead table (linkedin-sales-team), or email is the main channel (signal-engine).
 
 ## Start by asking
+**Ask first, then stop.** Send all 3 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Which signals matter (commenters, competitor engagers, job changers)?
 2. What points does each scorecard question earn in your market?
 3. Who approves every message?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

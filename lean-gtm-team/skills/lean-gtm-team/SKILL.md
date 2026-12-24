@@ -3,7 +3,7 @@ name: lean-gtm-team
 description: "Use when a small B2B team wants agents to cover most of its go-to-market with one review board: prospecting, founder posts, call notes and follow-ups, same-day proposals, nudges on stalled deals, weekly competitor notes, a nightly CRM check and a Monday pipeline report, coordinated by a chief of staff. For outbound alone use icp-to-call-team; for two people running outbound and content use two-person-gtm-stack; for an assistant per teammate use team-os-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ A small B2B team rarely has people for every go-to-market job, so seven agents c
 **Use another skill when:** the gap is only new meetings (icp-to-call-team), marketing channels and spend (marketing-lead-team), or each teammate should have their own assistant (team-os-brain).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. What is the product, who buys it, what does it cost, and who are the main competitors?
 2. Which CRM (or Google Sheets, Excel or Notion standing in for one), call notes tool and calendar do you use?
 3. Who approves cards on the board, and how fast can they review each day?
 4. Which agent do you need first? Start with that one and the chief of staff, then add the rest one at a time.
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands back | Waits for a yes on |

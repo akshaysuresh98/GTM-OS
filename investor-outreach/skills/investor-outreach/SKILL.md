@@ -6,6 +6,22 @@ description: Set up, run or troubleshoot a human-in-the-loop investor outreach p
 
 This skill drives the GTM-OS `investor-outreach` toolkit. Find the toolkit folder first: look for `investor-outreach/config/pipeline.example.toml` in the workspace. If it's not there, ask the user to clone `https://github.com/akshaysuresh98/GTM-OS` and stop. Below, `TOOLKIT` means that folder.
 
+## Start by asking
+**Ask first, then stop.** Send all 7 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
+1. What is the company called, what does it do in one sentence, and which facts may the emails state?
+2. Which round are you raising, and is there a detail to mention, such as a tax scheme?
+3. Which investors do you want: region, core and related sectors, and the topics they post about?
+4. Who is the sender, at what time and in which time zone should emails go, and how many new ones each weekday?
+5. Which CRM, if any, should positive replies go to?
+6. Where should the history of researched people be kept: Clay Audiences (keeps the full research) or a Seen tab in the Sheet (keeps the outcome only)?
+7. Is your Clay plan free, a trial or paid, and who gives the yes before credits are spent or an email goes out?
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
+
 ## Rules that apply at every stage
 
 1. **Nothing is sent without approval.** New rows always enter the Sheet as `Needs review`. Never switch on a sender, run a send, or change a row to `Ready` unless the user explicitly says so for that action.
@@ -29,7 +45,7 @@ This skill drives the GTM-OS `investor-outreach` toolkit. Find the toolkit folde
 ## Step 1: config
 
 1. `cp config/pipeline.example.toml config/pipeline.toml`.
-2. Interview the user for each field: company name, `about_us` (facts only), round, the ICP fields, send time and batch size. Don't invent facts or traction.
+2. Fill each field from their answers, and ask for any the questions above didn't cover: company name, `about_us` (facts only), round, the ICP fields, send time and batch size. Don't invent facts or traction.
    Ask which CRM, if any, positive replies should go to (`[crm] provider`).
    Ask where to keep the history of researched people (`[history] store`): Clay Audiences (default, keeps full research) or a Seen tab in the Sheet (no Audiences dependency, keeps the outcome only).
 3. Run `python tools/render.py`. If it reports unfilled tokens, fill those fields and re-run.

@@ -23,6 +23,8 @@ jobs:
           python .github/scripts/frontmatter_check.py .
       - name: Shared files inside skills match their originals
         run: python .github/scripts/sync_shared.py --check
+      - name: Every skill asks its opening questions and waits
+        run: python .github/scripts/ask_first_check.py
       - name: Every skill works when installed on its own
         run: python .github/scripts/standalone_check.py
       - name: Compile Python modules

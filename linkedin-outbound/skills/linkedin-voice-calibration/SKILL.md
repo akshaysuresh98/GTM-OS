@@ -3,7 +3,7 @@ name: linkedin-voice-calibration
 description: "Use when drafts don't sound like the sender, or before the first LinkedIn message is written for someone: builds a reusable voice profile from writing they supply, tests it on three short messages and corrects it from their feedback. To write the campaign's messages afterwards use linkedin-draft-outreach; for a company's brand voice use company-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -11,9 +11,19 @@ metadata:
 
 Create a reusable voice profile for outreach drafts. The sender must provide or approve the examples; do not scrape their posts or private messages.
 
-## Inputs
+## Start by asking
+**Ask first, then stop.** Send all 3 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
 
-Request 5–10 examples of the sender's own writing if available: LinkedIn posts, messages, emails or notes. Ask which examples best represent their current voice and which styles to avoid. Remove confidential details before analysis.
+1. Whose voice is it, and can you paste 5 to 10 things they wrote themselves (LinkedIn posts, messages, emails or notes)?
+2. Which of those sound most like them today, and which styles should be avoided?
+3. What will the voice be used for, and who says when a draft sounds right?
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
+
+Remove confidential details before analysis.
 
 ## Analyse
 

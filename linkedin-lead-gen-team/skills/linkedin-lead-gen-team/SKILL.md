@@ -3,7 +3,7 @@ name: linkedin-lead-gen-team
 description: "Use when building a LinkedIn-first lead generation system with agents: ICP, signals, a scored daily list, verified contact data, research, invite notes, first messages, two follow-ups, reply sorting, tiered call booking, giveaway posts that feed it, and a Monday report. For a five-agent version on one lead table use linkedin-sales-team; for email and LinkedIn together use full-funnel-sales-team; for replies only use linkedin-inbox-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ Cramming lead generation into a single assistant tends to flatten every message 
 **Use another skill when:** five roles are enough (linkedin-sales-team), one person runs it with voice work and a queue (linkedin-sdr-team), or replies are the bottleneck (linkedin-inbox-team).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. What does the product do, for whom, at what price, and who are the three to five best customers?
 2. Which lead database, enrichment sources and DM tool do you use, and where is the CRM (or sheet)?
 3. Who fits for a call: what counts as tier 1, 2 and 3?
 4. Who approves messages, and in which channel?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Step | Role | Hands to |

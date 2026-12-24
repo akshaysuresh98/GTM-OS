@@ -3,7 +3,7 @@ name: company-brain
 description: "Build, maintain and use a company brain, the one shared GTM context every agent and team reads (ICP and who not to sell to, buyer words from calls, sourced proof, competitors, pricing and approvers, voice, rules from corrections, plays, decisions, memory), kept small, sourced and current. Use when setting up context for a company, before building agents, after calls or corrections, or when context feels stale or costly. For a ready layout for one kind of work use sales-brain, abm-brain, gtm-brain, team-os-brain, paid-ads-brain, sale-season-brain, brand-brain or product-visuals-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
@@ -13,14 +13,21 @@ The company brain is a folder of short markdown files the company owns: how it s
 
 Facts about specific customers and deals stay in the CRM and warehouse. The brain holds how the company sells, plus pointers to those systems.
 
-## Before you start
+## Start by asking
+**Ask first, then stop.** Send all 5 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
 
-Check for an existing workspace (`AGENTS.md`, `CLAUDE.md`, `INDEX.md`, `context/`). If there is none, create one with `python3 scripts/scaffold.py <folder> --company "<name>" --owner "<owner>" --approver "<approver>"`. Then ask, with a default for each:
+1. What is the company called, and is there a workspace already (`AGENTS.md`, `CLAUDE.md`, `INDEX.md`, `context/`), or should this be a new one?
+2. Where should the brain live: a Git repo (gives history and review), a shared drive folder, or a Notion space mirrored to files?
+3. Who owns each area (ICP, messaging, claims, competitors) and who approves changes to approved claims?
+4. Which sources can feed it: call recordings, CRM win/loss notes, website, sales decks, support tickets, past campaigns?
+5. How often should it be reviewed: weekly `memory/latest.md`, monthly context and quarterly ICP, or another rhythm?
 
-- Where should the brain live: a Git repo (default, gives history and review), a shared drive folder, or a Notion space mirrored to files?
-- Who owns each area (ICP, messaging, claims, competitors) and who approves changes to approved claims?
-- Which sources can feed it: call recordings, CRM win/loss notes, website, sales decks, support tickets, past campaigns?
-- How often should it be reviewed: weekly `memory/latest.md`, monthly context, quarterly ICP (default)?
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
+
+When they say "pick for me", take a Git repo and that review rhythm, and say so. If there is no workspace yet, create one with `python3 scripts/scaffold.py <folder> --company "<name>" --owner "<owner>" --approver "<approver>"`.
 
 ## Structure (created by the scaffold)
 

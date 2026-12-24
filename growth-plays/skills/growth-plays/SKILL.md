@@ -3,7 +3,7 @@ name: growth-plays
 description: "Seven ready growth plays with steps, approval points, measures and stop rules (LinkedIn lead magnet with commenter tiers, account pages with the account's own numbers, a two-person content-plus-outbound loop, video answers for AI search, paid social creative testing, a creator program priced against paid reach, a seasonal sale run), plus checks that propose a kill, iterate, scale or wait per ad, find empty funnel stages, hold a sale push that breaks its limits and price a creator deal. Use when choosing or running one of these plays, deciding what to do with live ads, or pricing a creator. To run one play in depth use its own skill: lead-magnet-machine, abm-account-desk, two-person-gtm-stack, video-ai-search, paid-social-team, creator-program-method or sale-season-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
@@ -12,12 +12,20 @@ metadata:
 Seven plays and the checks that go with them. The checks propose and hold; they never change a budget, pause an ad, launch anything or contact anyone. A person approves every step that spends, sends or publishes.
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. What is the goal this quarter (LinkedIn conversations, top accounts, AI search, paid efficiency, creators, a sale)?
 2. Which channels and tools are live, and what is the monthly budget?
 3. Who approves posts, messages, launches and budget changes?
 4. Is there a shared brain (ICP, buyer words, sourced proof)? If not, start with `company-brain`.
 
 Then pick one play from `references/plays.md` and fill its one-page shape before building anything.
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The checks
 Run them from this skill's folder, with your own exports in place of the file names.

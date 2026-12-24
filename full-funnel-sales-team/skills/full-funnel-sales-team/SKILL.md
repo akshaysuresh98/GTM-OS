@@ -3,7 +3,7 @@ name: full-funnel-sales-team
 description: "Use when a sales team wants a complete set of agents across email and LinkedIn, from first signal to booked call: ICP, signals, lookalikes, buying group, verified contact data, research, email and LinkedIn writers, replies, follow-ups, meeting prep and CRM upkeep with duplicate merging. For a leaner nine-step version use icp-to-call-team; for a small team that also needs proposals and pipeline nudges use lean-gtm-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ A dozen agents grouped in four stages: choose accounts, choose contacts, draft o
 **Use another skill when:** you want fewer roles and no contact-data step (icp-to-call-team), the gaps are proposals, stalled deals and reporting (lean-gtm-team), or two people do all of it (two-person-gtm-stack).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. What do you sell, who is your best customer in one sentence, and what proof may you use?
 2. Which CRM (or sheet), lead database, enrichment providers, sequencer (drafts only) and booking tool do you use?
 3. Who approves emails, LinkedIn messages, replies and merges?
 4. Which accounts or people must never be contacted?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Step | Role | Hands to |

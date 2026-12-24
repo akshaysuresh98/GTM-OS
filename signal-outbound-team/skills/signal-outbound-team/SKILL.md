@@ -3,7 +3,7 @@ name: signal-outbound-team
 description: "Use when setting up a team of agents for outbound by LinkedIn or email where nobody is written to without a buying signal: a signal finder, a watcher of competitors' posts, a qualifier with eight fit questions and tiers, a researcher, a first message, one follow-up a day later and a reply handler. For DMs by one person use signal-dm-system; for LinkedIn from ICP to weekly report use linkedin-lead-gen-team; for a daily engine with a scored draft gate use signal-engine."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ Seven agents split the prospecting day between them, and they share one rule: wi
 **Use another skill when:** one person sends the DMs (signal-dm-system), LinkedIn is the only channel and you want lists, enrichment and booking too (linkedin-lead-gen-team), or you want calls booked from one ICP end to end (icp-to-call-team).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. The ICP card: who (size, stage, country, industry), the stack that shows the problem, the moment that opens the window, the buyer and what they're judged on, and who you turn down.
 2. Which competitors and niche creators show up in your deals?
 3. Which signals matter for you (drop the ones that don't connect to your pain)?
 4. Which DM tool and CRM, and who approves messages?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

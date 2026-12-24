@@ -3,7 +3,7 @@ name: lead-magnet-machine
 description: "Use when a team wants inbound leads from LinkedIn giveaway posts: comment-a-keyword posts, choosing or building the giveaway, turning standout posts into reusable ideas, briefing the visual, sorting commenters into tiers, or drafting the DMs and follow-ups after a post. For weekly posting without giveaways use linkedin-content-team or linkedin-post-team; for cold LinkedIn DMs use signal-dm-system."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ Posts that bring leads are built, not improvised: from what buyers already read,
 **Use another skill when:** most posts give nothing away and the goal is steady posting (linkedin-content-team) or posts judged by booked calls (linkedin-post-team), or you're writing to people who never commented (signal-dm-system).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Who is the ICP, and who are the competitors?
 2. Which accounts do your buyers follow?
 3. What can you give away (templates, playbooks, data)?
 4. Who approves posts and DMs?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

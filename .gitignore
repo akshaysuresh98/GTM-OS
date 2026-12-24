@@ -10,3 +10,4 @@ __pycache__/
 *.db
 */examples/out/
 runs/
+gtm-answers/

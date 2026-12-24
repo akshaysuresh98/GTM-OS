@@ -3,7 +3,7 @@ name: creator-program-method
 description: "Use when a consumer brand wants creators to carry more of its growth: sourcing small creators, pricing a creator deal against paid reach, writing outreach or an outcome brief, setting the bar for shop affiliates and samples, or judging whether the creator programme works. For organic short-video testing use ugc-team; to study a competitor's creator ads use creator-ads-library-method."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,9 +14,17 @@ Brands that scale with creators run it like a sales floor: many small creators, 
 **Use another skill when:** you want to find and test video formats on short-video platforms (ugc-team), study another brand's creator ads (creator-ads-library-method), or only need one price (creator_price.py in growth-plays).
 
 ## Start by asking
+**Ask first, then stop.** Send all 3 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. What do you pay per thousand views on paid social for the same audience?
 2. Which shop platform, if any, and what are its fees?
 3. Who signs creator deals and approves samples?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

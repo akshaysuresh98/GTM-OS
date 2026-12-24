@@ -3,7 +3,7 @@ name: sale-season-brain
 description: "Use when a store plans its biggest sale (Black Friday, a launch week, a seasonal sale) and ads, email, site and support must agree: one playbook with starting rules for campaigns, day-one ads, winners, budget steps, email-only discounts, offer wording, guardrails and ending the sale. For agents that research and build the sale ads use sale-season-ad-team; outside a sale use ecom-growth-desk."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ Big sales go wrong between teams: ads advertise an offer the website doesn't car
 **Use another skill when:** you need the ads researched and built (sale-season-ad-team), or it's an ordinary week (ecom-growth-desk, paid-ads-brain).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Sale dates, and how much spend stays on evergreen campaigns?
 2. The return floor, acquisition-cost ceiling and stock minimum per product?
 3. Which discount goes to email only?
 4. Who approves launches, budget steps and switch-offs?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

@@ -3,7 +3,7 @@ name: marketing-lead-team
 description: "Use when setting up an agent-run marketing function with one lead over ads, creative, content, email, pages, positioning and reporting desks, or when asked for a weekly marketing review, desk briefs, a mid-week budget check, or a decision log. For the paid social desk alone in more depth use paid-social-team; for an online store run on margin use ecom-growth-desk; for sales work use lean-gtm-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ A lead agent sets the plan and reads back the results; seven desks carry it out.
 **Use another skill when:** paid social is the only live channel (paid-social-team), you run a store and margin decides (ecom-growth-desk), or the work is sales rather than marketing (lean-gtm-team).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. What is the business result that pays the bills (sale, signup, booked call), and its target cost?
 2. What is this month's spend plan, and the floor for blended return on spend?
 3. Which channels are live (paid social, email, LinkedIn, site), and where does the team approve work?
 4. Is there a shared context file with the ICP, offer, proof and competitors? If not, the positioning desk writes it first, with the team, by hand.
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Does | Hands to | Waits for a yes on |

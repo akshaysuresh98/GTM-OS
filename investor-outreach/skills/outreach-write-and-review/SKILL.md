@@ -6,6 +6,8 @@ description: Configure the writer agent and the separate tool-less reviewer agen
 
 `TOOLKIT` below is the `investor-outreach` folder of GTM-OS in the workspace. If it isn't there, start with the `investor-outreach` skill, which says how to get it. The approval and spending rules there apply here too.
 
+**Its opening questions come first.** From the workspace, run `python3 TOOLKIT/skills/investor-outreach/scripts/ask_first.py`. Exit code 4 means some are still open: ask the person exactly those, end your turn and wait. Never answer them yourself.
+
 Only the opener is personalised. The rest of every email is fixed copy in the Sheet's Templates tab, so the offer lives in one place (`config/pipeline.toml`, rendered to `build/templates.md`).
 
 1. Writer: an agent node from `build/prompts/write-sequence.md`, with no tools. Output: `opener`.

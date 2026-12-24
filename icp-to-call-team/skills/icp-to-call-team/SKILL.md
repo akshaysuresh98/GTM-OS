@@ -3,7 +3,7 @@ name: icp-to-call-team
 description: "Use when setting up a team of agents that takes one ICP all the way to booked calls by email or LinkedIn: writing the ICP from best customers, dated signals, a CRM check, research with a fit score, mapping the buying group, first touch, follow-ups, replies and a weekly read, with a lead agent checking each hand-off. For twelve roles with contact data, meeting prep and CRM upkeep use full-funnel-sales-team; for LinkedIn only use linkedin-lead-gen-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ A lead agent and nine agents take one ICP all the way to booked calls. They all 
 **Use another skill when:** you also want verified contact data, lookalikes, meeting prep and CRM upkeep (full-funnel-sales-team), LinkedIn only (linkedin-lead-gen-team), or a team to run proposals and pipeline too (lean-gtm-team).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. What does the product do, for whom, at what price, and who are your three to five best customers and why?
 2. Which CRM (or sheet), enrichment and sequencing tools do you use? The sequencer makes drafts only.
 3. Who approves messages, and in which channel do the agents hand work to each other?
 4. Which countries, sizes or industries are off limits?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Step | Role | Hands to |

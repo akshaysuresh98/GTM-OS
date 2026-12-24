@@ -3,7 +3,7 @@ name: linkedin-content-team
 description: "Use when a founder or team wants to post on LinkedIn every week with help from agents: finding ideas from posts that beat their author's usual, writing and choosing opening lines, drafting in the author's voice with rotating formats, building an occasional giveaway, briefing the visual, and answering comments. For posts broken down line by line and ranked by booked calls use linkedin-post-team; for a giveaway-led lead system use lead-magnet-machine."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ Posting every week is many small jobs: the idea, the opening, the format, the re
 **Use another skill when:** posts are judged by booked calls and you want a swipe file and tracker (linkedin-post-team), or every post gives something away and commenters become leads (lead-magnet-machine).
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Whose account is it, and what do they want posts to produce (calls, leads, hires)?
 2. Which accounts in the niche should we learn from?
 3. A voice file: three to five of the author's best posts pasted in, words they use and never use. A brand file: colours, fonts, logo.
 4. Who fits for a call (title, company, size)?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Step | Role | When | Hands to |

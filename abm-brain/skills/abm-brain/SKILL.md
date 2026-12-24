@@ -3,7 +3,7 @@ name: abm-brain
 description: "Use when a team doing account-based marketing needs one shared memory: tier rules, won and lost deals with reasons, buying groups, which account pages were sent and who opened or passed them on, call questions, sourced numbers for the calculator, and which signals led to meetings. Sets up the folder and the agents that read it. To run the steps (briefs, pages, touches, proposals) use abm-account-desk; for general sales memory use sales-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,10 +14,18 @@ Research used to make account-based work expensive, so it was kept for a handful
 **Use another skill when:** you want the steps rather than the memory (abm-account-desk). Which memory to pick: one team that sells, sales-brain; account pages for named accounts, abm-brain; several teams who need one record of every company, gtm-brain; an assistant for each teammate, team-os-brain; the company's facts, owners and rules for any agent, company-brain.
 
 ## Start by asking
+**Ask first, then stop.** Send all 4 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. What deal size and headcount put an account in tier one, two or three?
 2. Which CRM or sheet holds won and lost deals, and does each have a reason?
 3. Which page tool tracks opens per account, and can it see new visitors at the same company?
 4. Who reviews pages and approves the two touches?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

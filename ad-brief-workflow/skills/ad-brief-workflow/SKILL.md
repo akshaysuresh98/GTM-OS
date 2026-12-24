@@ -3,7 +3,7 @@ name: ad-brief-workflow
 description: "Use when a creative team needs paid social ad briefs built from what competitors keep running: pulling and ranking ads from a public ad library, breaking an ad into opening, format, angle and offer, checking an idea against a test log, writing or scoring a brief, or splitting an ad that makes two promises. To run the ads as well use paid-social-team; to map an account by awareness stage use awareness-funnel-map."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -14,9 +14,17 @@ Long-running, duplicated ads show what competitors pay to scale. This workflow t
 **Use another skill when:** you also want agents to launch and judge the ads (paid-social-team), the references are creators' ads for an app (creator-ads-library-method), or you want to see which awareness stages your ads miss (awareness-funnel-map).
 
 ## Start by asking
+**Ask first, then stop.** Send all 3 questions below in one message, end your turn and wait. Do no research, plan, draft or file until the person has answered every one. That holds on a new install, and when their request already seems to cover it.
+
 1. Which competitors and reference brands?
 2. Where is your test log?
 3. Who scores and approves briefs?
+
+
+- What you already know (from their message, memory, a file or a website) goes beside its question for them to confirm. It's an answer once they do.
+- "None", "not sure" and "pick for me" are answers when they say them, never when you do.
+- Then, from their project folder, run `python3 <this skill's folder>/scripts/ask_first.py`. It keeps the answers and stops with exit code 4 while one is open: ask for exactly that, and wait.
+- When someone starts this again, show the saved answers and ask what has changed. A scheduled run has nobody to ask: it runs the script with `--scheduled` first and, on exit code 4, reports the open questions and does nothing else.
 
 ## The team
 | Role | Runs | Hands to |

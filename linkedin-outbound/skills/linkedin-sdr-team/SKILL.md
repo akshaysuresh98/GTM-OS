@@ -3,7 +3,7 @@ name: linkedin-sdr-team
 description: "Orchestrate a full LinkedIn SDR operating system: onboarding, voice calibration, lead intake, 31-type buying-signal research, lead scoring, personalised outreach, reply handling and campaign optimisation. Use when setting up or running a complete LinkedIn outbound motion. It needs the other linkedin- skills of the same module installed beside it. For a lighter daily queue use linkedin-outbound."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -11,9 +11,13 @@ metadata:
 
 Run a complete, modular LinkedIn SDR operation. This is the orchestrator; specialist skills can also be used independently.
 
+## Ask first
+
+**The opening questions come first.** Start with `linkedin-sdr-onboard`: send its ten questions in one message, end your turn and wait. Nothing below starts until its `ask_first.py` exits 0. Never answer one yourself; what the company brain says goes beside the question for the person to confirm. Each specialist skill then asks its own few questions when its step starts.
+
 ## End-to-end operating sequence
 
-1. **Onboard the business.** Read the GTM-OS `company-brain` context first. Establish offer, ICP, personas, exclusions, approved proof, campaign goal, data-source policy and approval owners. Save the brief from `templates/sdr-brief.md`.
+1. **Onboard the business.** Read the GTM-OS `company-brain` context if there is one. From the person's answers, establish offer, ICP, personas, exclusions, approved proof, campaign goal, data-source policy and approval owners. Save the brief from `templates/sdr-brief.md`.
 2. **Calibrate the sender's voice.** Use `linkedin-voice-calibration` with writing examples the sender supplies or approves. Save the resulting voice profile and get feedback on test drafts.
 3. **Import and clean leads.** Use `linkedin-lead-filter` and the existing `linkedin-outbound` schemas/tools. Normalise fields, deduplicate, suppress opt-outs and exclusions, and separate account fit from person fit.
 4. **Research buying signals.** Apply the 31-type taxonomy in `references/buying-signals.md`. Capture source URL, event date, confidence and evidence summary for each signal. Never convert a weak inference into a factual personalisation line.
@@ -58,4 +62,4 @@ Run a complete, modular LinkedIn SDR operation. This is the orchestrator; specia
 
 ## Quick start
 
-"Run the LinkedIn SDR Team for [offer] and [ICP]. Start by reading the company brain, create the operating brief, and stop before any outreach is sent."
+"Run the LinkedIn SDR Team for [offer] and [ICP]. Ask me the opening questions first, then create the operating brief, and stop before any outreach is sent."
