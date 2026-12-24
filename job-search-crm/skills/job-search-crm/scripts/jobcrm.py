@@ -34,13 +34,14 @@ THANK_YOU_DAYS = 1
 QUIET_DAYS = 7
 
 TABLES = {
-    "companies": ["id", "name", "website", "industry", "priority", "created_at"],
+    "companies": ["id", "name", "website", "industry", "priority", "employees", "created_at"],
     "contacts": ["id", "company_id", "name", "role", "email", "linkedin_url", "source_note",
                  "do_not_contact", "notes", "created_at"],
     "applications": ["id", "company_id", "job_title", "job_url", "salary_range", "work_mode",
                      "visa_sponsorship", "gtm_tech_stack", "source", "stage", "stage_entered_at",
                      "applied_at", "last_contacted_at", "rejection_reason", "created_at",
-                     "updated_at"],
+                     "updated_at", "visa_status", "posted_on", "last_seen_open", "form_only",
+                     "fit_score", "fit_reason", "draft", "draft_status", "notes"],
     "tasks": ["id", "application_id", "title", "due_at", "completed_at", "automated",
               "trigger_stage", "created_at"],
     "activity_log": ["id", "application_id", "company_id", "contact_id", "activity_type", "body",
@@ -66,11 +67,13 @@ ALLOWED = {
     ("applications", "rejection_reason"): {"", "No Response", "Rejected After Application",
                                            "Rejected After Interview", "Role Closed", "Withdrew",
                                            "Offer Declined", "Other"},
+    ("applications", "visa_status"): {"", "Not stated", "Available", "Not available", "Not needed"},
+    ("applications", "draft_status"): {"", "Draft", "Approved", "Sent"},
     ("activity_log", "activity_type"): {"note", "email", "call", "interview", "stage_change"},
 }
 DATE_COLS = {"created_at", "updated_at", "stage_entered_at", "applied_at", "last_contacted_at",
-             "due_at", "completed_at", "happened_at", "changed_at"}
-BOOL_COLS = {"do_not_contact", "visa_sponsorship", "automated"}
+             "due_at", "completed_at", "happened_at", "changed_at", "posted_on", "last_seen_open"}
+BOOL_COLS = {"do_not_contact", "visa_sponsorship", "automated", "form_only"}
 TRUE = {"true", "t", "yes", "y", "1", "x", "checked"}      # "t"/"f": Postgres CSV export
 FALSE = {"", "false", "f", "no", "n", "0", "unchecked"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}")
@@ -344,6 +347,8 @@ def plan(folder, today, out=None):
         stage = app["stage"]
         started = as_date(app.get("stage_entered_at")) or (
             as_date(app.get("applied_at")) if stage == "Applied" else None) or last_touch(app) or today
+        if stage in FOLLOW_UP_STAGES and as_bool(app.get("form_only")):
+            continue                                # the ad asks people not to contact the team
         if stage in FOLLOW_UP_STAGES:
             due = started + dt.timedelta(days=FOLLOW_UP_DAYS)
             title = f"Follow up with {company} about {app.get('job_title', '')}"

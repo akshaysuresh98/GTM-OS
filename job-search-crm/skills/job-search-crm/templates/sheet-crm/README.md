@@ -19,12 +19,14 @@ CSV export from the app can be checked with the same script.
 | applications | stage | Target Company, Referral Requested, Applied, Recruiter Screen, Hiring Manager, GTME Take-Home, Final Round, Offer, Rejected |
 | applications | source | Referral, Hiring Manager Outreach, Recruiter Inbound, Cold Apply, Job Board, Network, Other |
 | applications | rejection_reason | No Response, Rejected After Application, Rejected After Interview, Role Closed, Withdrew, Offer Declined, Other |
-| applications | work_mode | Remote, Hybrid, Onsite |
+| applications | work_mode | Remote, Hybrid, Onsite, or blank when the ad doesn't say |
+| applications | visa_status | Not stated, Available, Not available, Not needed |
+| applications | draft_status | Draft, Approved, Sent |
 | contacts | role | Recruiter, Hiring Manager, Referral |
 | companies | priority | low, medium, high |
 | activity_log | activity_type | note, email, call, interview, stage_change |
 
-Dates are `YYYY-MM-DD`. True/false columns (`do_not_contact`, `visa_sponsorship`, `automated`)
+Dates are `YYYY-MM-DD`. True/false columns (`do_not_contact`, `visa_sponsorship`, `form_only`, `automated`)
 take `true` or `false` (a ticked checkbox exports as `TRUE`, which also works). Give every row a
 short `id` you never reuse, such as `c12`, `p40`, `a7`, and link rows by those ids.
 

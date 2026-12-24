@@ -1,0 +1,22 @@
+{
+ "jobs": [
+  {
+   "id": 1,
+   "title": "RevOps Engineer",
+   "absolute_url": "https://boards.greenhouse.io/oakenframe/jobs/1",
+   "location": {
+    "name": "Remote, India"
+   },
+   "content": "&lt;p&gt;Own HubSpot and our warehouse. SQL every day. 5+ years.&lt;/p&gt;"
+  },
+  {
+   "id": 2,
+   "title": "GTM Engineer, Internship",
+   "absolute_url": "https://boards.greenhouse.io/oakenframe/jobs/2",
+   "location": {
+    "name": "Remote, India"
+   },
+   "content": "&lt;p&gt;This is an unpaid internship.&lt;/p&gt;"
+  }
+ ]
+}

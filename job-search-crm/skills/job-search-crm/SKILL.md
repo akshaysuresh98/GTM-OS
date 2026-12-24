@@ -1,9 +1,9 @@
 ---
 name: job-search-crm
-description: Run a GTM Engineer job search as an account-based pipeline, in the GTM-OS Job Search CRM app (Supabase) or in Google Sheets, Excel or Notion. Use to set up the CRM, define target companies and priority tiers, track applications and recruiter, hiring-manager and referral contacts, plan follow-ups, check for duplicates and missing facts, read the funnel by source, or change the CRM's schema safely.
+description: Run a GTM Engineer job search as an account-based pipeline, in the GTM-OS Job Search CRM app (on your computer or in Supabase) or in Google Sheets, Excel or Notion. Use to set up the CRM, find and score open roles, prepare applications that wait for approval, define target companies and priority tiers, track applications and recruiter, hiring-manager and referral contacts, plan follow-ups, check for duplicates and missing facts, read the funnel by source, or change the CRM's schema safely.
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -15,6 +15,8 @@ and every next step is a dated task. This skill runs it in the five stages of th
 Engineering field guide, in order. Later stages never skip an earlier one.
 
 Files in this skill: `scripts/jobcrm.py` (sheet setup, checks, follow-up plan, funnel),
+`scripts/jobsearch.py` (find, score, draft check, approval, daily list, local board),
+`examples/practice/` (made-up profile, job feeds and drafts),
 `templates/sheet-crm/README.md` (Sheets, Excel and Notion setup),
 `references/stages-and-plays.md` (tiers, stage exit facts, plays, cadence, weekly review).
 The app, its database migrations and their tests are in the module's `app/` and `supabase/`
@@ -27,8 +29,8 @@ Ask only what you don't already know, in one short message:
 1. **Goal:** which roles (for example founding or entry-level GTM Engineer), by when, and how
    many live applications you want at once.
 2. **Constraints:** where you can work, work mode, visa sponsorship needed or not, pay floor.
-3. **Tooling:** the Supabase app, or a CRM in Google Sheets, Excel or Notion. With no CRM,
-   use a sheet; do not ask them to buy one.
+3. **Tooling:** the app on their computer (no account), the app on Supabase (phone too), or a CRM
+   in Google Sheets, Excel or Notion. With no CRM, use the local app; do not ask them to buy one.
 4. **Channels:** which ways in they will use (referrals, hiring-manager notes, recruiters,
    job boards, events, content), and how many hours a week they have.
 
@@ -62,6 +64,14 @@ Ask only what you don't already know, in one short message:
 - Draft messages for the person to review. Keep them short and specific to the role.
 
 ## 4. Engineer, integrate and operate
+
+**Local path (no account).** `jobsearch.py start FOLDER`, then help them fill `profile.json` with
+facts they can prove, never invented ones, and `feeds.csv` with companies from their target list.
+Run `find` and `score`, read the reasons with them, and correct the profile when a score is wrong.
+For each application: read the ad, write 40 to 180 words from the profile's facts, save it with
+`draft`, fix what the check lists, and stop. The person reads it and runs `approve` themselves,
+then sends it themselves. `move` and `log` record what happened. When an ad says to use the form
+only, set `form_only` and contact nobody.
 
 **App path (Supabase).** Run every file in `supabase/migrations/` in order, then the app (see
 the module README). The database does the operating work: it stamps `stage_entered_at` and
@@ -99,5 +109,5 @@ project URLs in this public repository, its fixtures or its commits.
 
 ## Tests
 
-- Sheet script: `cd scripts && python -m unittest test_jobcrm.py`
+- Scripts: `cd scripts && python -m unittest test_jobcrm test_jobsearch`
 - Migrations: `supabase/tests/run.sh` against a throwaway local Postgres (never a real project).

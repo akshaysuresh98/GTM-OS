@@ -1,0 +1,41 @@
+{
+ "apiVersion": "1",
+ "jobs": [
+  {
+   "title": "GTM Engineer",
+   "location": "Bengaluru",
+   "workplaceType": "Hybrid",
+   "isListed": true,
+   "publishedAt": "@4",
+   "jobUrl": "https://jobs.ashbyhq.com/brightloom/1",
+   "descriptionPlain": "Our leads wait a day for an answer. You'll build routing in HubSpot and n8n, and lists in Clay. 1+ years of building things. Some SQL and Python."
+  },
+  {
+   "title": "Senior GTM Engineer",
+   "location": "Bengaluru",
+   "workplaceType": "Hybrid",
+   "isListed": true,
+   "publishedAt": "@9",
+   "jobUrl": "https://jobs.ashbyhq.com/brightloom/2",
+   "descriptionPlain": "6+ years of experience with Salesforce."
+  },
+  {
+   "title": "Account Executive",
+   "location": "Mumbai",
+   "workplaceType": "OnSite",
+   "isListed": true,
+   "publishedAt": "@2",
+   "jobUrl": "https://jobs.ashbyhq.com/brightloom/3",
+   "descriptionPlain": "Close deals."
+  },
+  {
+   "title": "GTM Engineer (hidden)",
+   "location": "Bengaluru",
+   "workplaceType": "Remote",
+   "isListed": false,
+   "publishedAt": "@1",
+   "jobUrl": "https://jobs.ashbyhq.com/brightloom/4",
+   "descriptionPlain": "Not listed."
+  }
+ ]
+}

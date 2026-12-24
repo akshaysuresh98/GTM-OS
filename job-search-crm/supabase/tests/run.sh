@@ -13,4 +13,7 @@ run "$here/v1_0_seed.sql"
 run "$here/../migrations/20261216150000_job_search_crm_v1_1.sql"
 run "$here/../migrations/20261216150000_job_search_crm_v1_1.sql"   # safe to run twice
 run "$here/v1_1_test.sql"
+run "$here/../migrations/20261224100000_job_search_crm_v1_2.sql"
+run "$here/../migrations/20261224100000_job_search_crm_v1_2.sql"
+run "$here/v1_2_test.sql"
 echo "All migration tests passed."

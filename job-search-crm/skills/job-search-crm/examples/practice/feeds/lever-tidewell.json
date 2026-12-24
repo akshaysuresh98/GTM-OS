@@ -1,0 +1,28 @@
+[
+ {
+  "id": "a",
+  "text": "Founding GTM Engineer",
+  "categories": {
+   "location": "New York"
+  },
+  "workplaceType": "on-site",
+  "createdAt": "@11",
+  "hostedUrl": "https://jobs.lever.co/tidewell/a",
+  "descriptionPlain": "First GTM hire. We will sponsor visas. You know Clay and an outreach tool. 0 to 2 years.",
+  "lists": [],
+  "additionalPlain": "Please apply only through this form."
+ },
+ {
+  "id": "b",
+  "text": "Growth Engineer",
+  "categories": {
+   "location": "London"
+  },
+  "workplaceType": "on-site",
+  "createdAt": "@20",
+  "hostedUrl": "https://jobs.lever.co/tidewell/b",
+  "descriptionPlain": "TypeScript and experiments. We cannot offer visa sponsorship.",
+  "lists": [],
+  "additionalPlain": ""
+ }
+]

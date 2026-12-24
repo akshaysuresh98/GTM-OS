@@ -1,0 +1,52 @@
+{
+  "_note": "A made-up person. Use this profile when you show the project to anyone.",
+  "name": "Practice Candidate",
+  "titles": [
+    "gtm engineer",
+    "go-to-market engineer",
+    "growth engineer",
+    "revops engineer",
+    "founding gtm"
+  ],
+  "titles_no": [
+    "senior",
+    "staff",
+    "head",
+    "director",
+    "principal",
+    "vp"
+  ],
+  "home_country": "India",
+  "home_places": [
+    "Bengaluru",
+    "Bangalore",
+    "Mumbai",
+    "Kochi"
+  ],
+  "remote_ok": true,
+  "abroad_with_visa": true,
+  "max_years_asked": 3,
+  "deal_breakers": [
+    "commission only",
+    "unpaid"
+  ],
+  "tools": [
+    "Clay",
+    "HubSpot",
+    "n8n",
+    "Python",
+    "SQL"
+  ],
+  "facts": [
+    {
+      "text": "Built an inbound router that passes 8 of 8 tests",
+      "source": "course day 14, practice data",
+      "link": "https://portfolio.example/router"
+    },
+    {
+      "text": "Grew newsletter sign-ups from 200 to 900 in 6 months at a book shop",
+      "source": "made up",
+      "link": ""
+    }
+  ]
+}

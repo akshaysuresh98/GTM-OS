@@ -1,0 +1,11 @@
+Hi,
+
+Your GTM Engineer ad says leads wait a day for an answer. I'd start there.
+
+I built an inbound router in n8n on practice data. It checks each lead, drafts the reply and waits for a person, and it passes 8 of 8 tests: https://portfolio.example/router
+
+I'm early in this work, and before it I grew a book shop's sign-ups from 200 to 900 in 6 months, so I'm used to measuring what I change.
+
+At Brightloom, who sorts the leads today?
+
+Practice Candidate

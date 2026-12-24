@@ -23,7 +23,7 @@
 
 ## Remaining limitations / follow-up
 
-1. The job-search CRM README already documents that some v1.1 fields and the activity log are not yet exposed in the app UI. Database support does not mean the UI workflow is complete.
+1. The job-search CRM README already documents that some v1.1 fields and the activity log are not yet exposed in the app UI. Database support does not mean the UI workflow is complete. Update, 24 December 2026: v1.2 adds these screens.
 2. The Supabase migration suite requires a disposable local PostgreSQL instance; it is not run by the new Python-only quality workflow.
 3. Third-party plan limits, prices, platform policies and linked source availability can change; revalidate them at the point of use.
 4. This audit reviewed repository content through GitHub's file interface. It did not execute the code in a local checkout. The new CI workflow is the executable verification gate; its run result must be checked after GitHub Actions completes.
