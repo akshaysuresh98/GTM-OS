@@ -1,6 +1,6 @@
 ---
 name: linkedin-outbound
-description: Account-first LinkedIn outbound that a person sends by hand. Picks accounts and people from signals, builds a capped daily list, drafts connection notes and follow-ups that don't pitch too early, lints them, and tracks acceptance and replies. Use when the user wants LinkedIn prospecting, connection requests, LinkedIn messages or sequences, social selling, Sales Navigator lists or a LinkedIn play.
+description: "Account-first LinkedIn outbound that a person sends by hand. Picks accounts and people from signals, builds a capped daily list, drafts connection notes and follow-ups that don't pitch too early, lints them, and tracks acceptance and replies. Use when the user wants LinkedIn prospecting, connection requests, LinkedIn messages or sequences, social selling, Sales Navigator lists or a LinkedIn play. For the full sequence with onboarding, voice work and retrospectives use linkedin-sdr-team; for agents sharing a lead table use linkedin-sales-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
   version: "1.0.0"

@@ -1,15 +1,17 @@
 ---
 name: abm-account-desk
-description: "Account-based work in seven steps run by agents and one person: find the ICP from won deals and write tier rules, build and qualify one merged account list, pick the accounts with a live reason this week, write the account brief (buying group, earnings calls, leaders' posts), send one reviewed page with a value calculator in two touches, watch opens and forwards and score account heat, and turn each call into a follow-up, a business case and a proposal. Use when a team wants ABM on hundreds of accounts, not only the top few."
+description: "Use when a team runs account-based work step by step: tier rules from won deals, building and qualifying an account list, picking accounts with a live reason this week, an account brief, a one-page account site with a value calculator, the two touches, engagement alerts, or a business case and proposal after a call. For the shared memory behind it use abm-brain; for a sales cycle without account pages use sales-cycle-desk."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # ABM account desk
 
 Research and coordination used to limit account-based work to a few big accounts. Here agents do the research and drafting for each step, one person reviews the story, and the account list, pages and signals all live in one ABM brain.
+
+**Use another skill when:** you want to set up the memory these steps read and write (abm-brain), you sell without account pages (sales-cycle-desk), or you only need one call prepped or one deal checked (deal-desk).
 
 ## Start by asking
 1. What do your won deals have in common, and what deal size and headcount set each tier?
@@ -39,23 +41,38 @@ Research and coordination used to limit account-based work to a few big accounts
 - Funding, hiring for the problem, new leaders in the buying group, and engagement; each signal with its link and date.
 
 ### Brief writer
-- Buying group, this year's goals in the company's words, earnings-call quotes for public companies, and where the offer fits.
+- One page: buying group, this year's goals in the company's words, earnings-call quotes for public companies with speaker and date, the closest won and lost deals, where the offer fits, and what nobody knows yet.
 
 ### Page writer
-- One page per account with a calculator on real customer results; a heads-up message first, then the email with the page.
+- One page per account with a calculator on real customer results, built as in `references/brief-page-and-close.md`; a heads-up message first, then the email with the page two days later.
 
 ### Engagement watcher
 - Heat from opens, forwards, calculator use, pricing visits and replies; new visitors who weren't sent the page alert the owner.
 
 ### After-call writer
-- Questions that were missed, a follow-up email, a business case and a proposal draft, each for review.
+- Questions that were missed, a follow-up email, a business case and a proposal draft, each for review. Anything the call didn't settle appears as a question, never as a filled-in answer.
+
+## What you hand over
+- This week's accounts, each with its live reason, link and date, and why the others wait.
+- Per account: a one-page brief, the page copy with a calculator whose every assumption is visible, and the two touches, waiting for a yes. `examples/account-brief.md` is a finished one.
+- After a call: the follow-up, the business case and the proposal draft, each marked with what still needs confirming.
+
+## If something is missing
+- Fewer than ten won deals with a reason: write the tier rules as a guess, say so, and review them after the next five.
+- No real customer result: leave the calculator off the page. A made-up number loses the account.
+- A role in the buying group has no clear person: leave it blank and make it the first question on the call.
+- The page tool can't show new visitors: skip the forward alert and ask the champion who else has seen it.
 
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns). `--today` is there only because the sample dates are fixed, so leave it off for your own files.
+
 ```bash
-python3 deal-desk/skills/deal-desk/scripts/account_engagement.py heat --events events.csv
-python3 deal-desk/skills/deal-desk/scripts/account_engagement.py forwards --sent sent.csv --visits visits.csv
-python3 deal-desk/skills/deal-desk/scripts/account_engagement.py signals --acted acted.csv
-python3 deal-desk/skills/deal-desk/scripts/deal_risk.py brief deals.csv --target 250000
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/account_engagement.py heat --events examples/abm-events.csv --today 2026-12-21       # exit 1: two accounts are warm, one went cold
+python3 scripts/account_engagement.py forwards --sent examples/abm-sent.csv --visits examples/abm-visits.csv   # exit 1: a page was passed on
+python3 scripts/account_engagement.py signals --acted examples/abm-acted.csv                       # exit 1: one signal never led to a meeting
+python3 scripts/draft_gate.py check examples/touch-2-email.txt --type reply --proof examples/proof.md   # the second touch carries the page link, so it is checked as a reply
+python3 scripts/deal_risk.py brief examples/open-deals.csv --target 150000 --today 2026-12-12
 ```
 
 ## Never
@@ -64,4 +81,10 @@ python3 deal-desk/skills/deal-desk/scripts/deal_risk.py brief deals.csv --target
 - Send a page or either touch before a person reviewed it.
 - Alert the buyer about their own engagement; alerts go to the account owner only.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `references/brief-page-and-close.md`: tier rules, the qualifier's labels, the brief, the page and calculator, the two touches, alerts, and the after-call set.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads, and the starting schedule.
+- `examples/`: one account from reason to touches, plus engagement and deal exports. All made up.
+- `scripts/`: `account_engagement.py`, `deal_risk.py`, `draft_gate.py` (uses `slop_check.py`), `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

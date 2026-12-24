@@ -42,7 +42,7 @@ The classifier only labels. A tested rule (`code/route_reply.py`) decides: write
 | Reviewer output empty | `prepare_sheet_row` sets `qualifies = false`, so the row never reaches the Sheet |
 | No firm domain | Skip work-email lookup, go straight to personal email |
 | No email at all | `qualifies = false`, not added to the Sheet |
-| Platform rate limit | Wait and retry once (Make's API allows about 30 calls a minute) |
+| Platform rate limit | Wait a minute and retry once. Make's API limit depends on the plan: 60 calls a minute on Core, 120 on Pro, 240 on Teams, 1,000 on Enterprise (checked December 2026) |
 | Spend needs approval | The run pauses until a human approves the credit spend |
 
 ## Fallbacks when an agent or tool is unavailable

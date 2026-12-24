@@ -4,6 +4,8 @@ description: After the reply check, classify each investor reply and write only 
 ---
 # Write positive replies to the CRM
 
+`TOOLKIT` below is the `investor-outreach` folder of GTM-OS in the workspace. If it isn't there, start with the `investor-outreach` skill, which says how to get it. The approval and spending rules there apply here too.
+
 Runs straight after the reply check (`outreach-send`, route 0) marks a row `Replied`. It **never sends anything** to the investor. It only labels the reply, updates the Sheet and, for clear positive replies, writes to the CRM.
 
 ## The rules (tested in `TOOLKIT/code/route_reply.py`)

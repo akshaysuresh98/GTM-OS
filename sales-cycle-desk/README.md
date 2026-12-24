@@ -23,19 +23,20 @@ Each role's rules, what it never does and where a person decides are in [skills/
 bash sales-cycle-desk/examples/run-example.sh
 ```
 
-It checks the team's starting job list (`skills/sales-cycle-desk/templates/jobs.csv`): a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review.
+It runs every check in the skill on made-up sample files, starting with the job list: a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review. `skills/sales-cycle-desk/examples/` shows what a finished result looks like.
 
 ## Use it
 
 1. Fill `skills/sales-cycle-desk/templates/context.md`, or point the team at a [company-brain](../company-brain/) folder.
 2. Edit the job list with your owners, approvers and times, and run the lint again.
 3. Set up one role at a time in the agent app you use, test it on about ten records by hand, then schedule it.
-4. Run the checks from the GTM-OS root:
+4. Run the checks from the skill's folder (`cd sales-cycle-desk/skills/sales-cycle-desk`). They work as written on the sample files; put your own export in their place:
 
 ```bash
-python3 deal-desk/skills/deal-desk/scripts/deal_risk.py risk deals.csv
-python3 deal-desk/skills/deal-desk/scripts/deal_risk.py brief deals.csv --target 250000
-python3 signal-engine/skills/signal-engine/scripts/draft_gate.py check draft.txt --type first-email --proof proof.md
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/deal_risk.py risk examples/open-deals.csv --today 2026-12-12
+python3 scripts/deal_risk.py brief examples/open-deals.csv --target 150000 --today 2026-12-12
+python3 scripts/draft_gate.py check examples/first-email.txt --type first-email --proof examples/proof.md
 ```
 
 ## Disclaimer

@@ -1,0 +1,7 @@
+prospect_id,company,signal_type,signal_detail,source_name,source_url,observed_at,evidence_confidence,analyst_note
+P01,Zelliongroup,new office or facility,Two plants opened in Ohio,company press release,https://example.com/zellion/ohio,2026-11-24,high,
+P01,Zelliongroup,relevant role opened,Hiring a contracts analyst,careers page,https://example.com/zellion/jobs,2026-12-03,high,ad still live 21 Dec
+P01,Zelliongroup,relevant executive post,Head of procurement on renewals found by invoice,public comment,https://example.com/post/1,2026-12-12,high,
+P02,Pellam Fabrication,leadership appointment,New head of procurement,company news,https://example.com/pellam/news,2026-11-10,high,
+P03,Bralida Foods,new funding,Series B announced,trade press,https://example.com/news/bralida,2026-10-02,medium,
+P04,Raskex Manufacturing,vendor evaluation,Heard they are looking,,,2026-12-01,low,no source

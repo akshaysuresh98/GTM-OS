@@ -24,23 +24,24 @@ Each role's rules, what it never does and where a person decides are in [skills/
 bash ecom-growth-desk/examples/run-example.sh
 ```
 
-It checks the team's starting job list (`skills/ecom-growth-desk/templates/jobs.csv`): a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review.
+It runs every check in the skill on made-up sample files, starting with the job list: a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review. `skills/ecom-growth-desk/examples/` shows what a finished result looks like.
 
 ## Use it
 
 1. Fill `skills/ecom-growth-desk/templates/context.md`, or point the team at a [company-brain](../company-brain/) folder.
 2. Edit the job list with your owners, approvers and times, and run the lint again.
 3. Set up one role at a time in the agent app you use, test it on about ten records by hand, then schedule it.
-4. Run the checks from the GTM-OS root:
+4. Run the checks from the skill's folder (`cd ecom-growth-desk/skills/ecom-growth-desk`). They work as written on the sample files; put your own export in their place:
 
 ```bash
-python3 growth-plays/skills/growth-plays/scripts/ecom_numbers.py clean --gross 120000 --tax 18000 --discounts 9000 --returns 6000 --ad-spend 30000
-python3 growth-plays/skills/growth-plays/scripts/ecom_numbers.py margin --periods periods.csv
-python3 growth-plays/skills/growth-plays/scripts/ecom_numbers.py tiers --days days.csv --tiers tiers.csv --current 2
-python3 growth-plays/skills/growth-plays/scripts/ecom_numbers.py concentration --launches launches.csv
-python3 growth-plays/skills/growth-plays/scripts/ecom_numbers.py rpv --test test.csv
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py verdict --results results.csv --target-cpa 40 --spend-gate 80
-python3 growth-plays/skills/growth-plays/scripts/ad_launch_check.py --plan launch.csv --campaign-budget 300
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/ecom_numbers.py clean --gross 120000 --tax 18000 --discounts 9000 --returns 6000 --ad-spend 30000
+python3 scripts/ecom_numbers.py margin --periods examples/ecom-periods.csv                         # exit 1: one month has a blank cost
+python3 scripts/ecom_numbers.py tiers --days examples/ecom-days.csv --tiers examples/ecom-tiers.csv --current 2   # exit 1: a move up waits for a yes
+python3 scripts/ecom_numbers.py concentration --launches examples/ecom-launches.csv                # exit 1: too much on one format and one product
+python3 scripts/ecom_numbers.py rpv --test examples/ecom-test.csv                                  # exit 1: one arm is short of visitors
+python3 scripts/ad_decision.py verdict --results examples/ads-results.csv --target-cpa 40 --spend-gate 80
+python3 scripts/ad_launch_check.py --plan examples/launch-plan.csv --campaign-budget 150 --now 2026-12-21T12:00:00+05:30
 ```
 
 ## Disclaimer

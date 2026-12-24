@@ -1,15 +1,17 @@
 ---
 name: ugc-team
-description: "Seven agents for a user-generated video program: find formats that already work through outliers from small accounts, break winners down shot by shot, mine hooks from real words, write one-format briefs, shortlist small creators, plan clean tests with warm-ups, and call cut, keep or scale on your own history. Use when a brand runs or starts a UGC or creator video program on TikTok, Reels or Shorts."
+description: "Use when a brand runs or starts a user-generated or creator video programme on TikTok, Reels or Shorts: finding formats that already work from small accounts, breaking a video down shot by shot, mining hooks from real comments and reviews, writing one-format briefs, shortlisting creators, planning a clean test with account warm-up, and calling cut, keep or scale. For creator deals and affiliates at scale use creator-program-method; for paid ads use paid-social-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # UGC team
 
 Seven agents, one job each, from formats that already work to next month's plan. They never invent a format: they find one that works, test it cleanly across creators, and let your own numbers decide. A person approves every brief, every creator contact and every final video.
+
+**Use another skill when:** the work is pricing, contracts, samples and affiliates (creator-program-method), or studying a competitor's paid creator ads (creator-ads-library-method).
 
 ## Start by asking
 1. Which product, for which audience, on which platforms, and what business result do you track (clicks, installs, sales)?
@@ -55,13 +57,27 @@ Seven agents, one job each, from formats that already work to next month's plan.
 - Compares videos only at equal ages (two days and one week old) and only against your own earlier videos, split into thirds; outside benchmarks don't count. Top third on both reach and the business result: scale it. Middle third, or strong reach with a weak result: run another round with new openings. Bottom third after two rounds: drop it. Dropping a creator needs a person's yes.
 - Prices each creator deal against the same reach bought as ads.
 
+## What you hand over
+- Per format: the proof it works (three unrelated small accounts), the shot list with what must stay, and hooks from buyers' words.
+- Per brief: one format, two or more creators per hook, the calendar and what waits for a yes. `examples/format-brief.md` is a finished one.
+- Weekly: cut, keep or scale per video, on your own numbers at the same age.
+
+## If something is missing
+- An account's usual views aren't known: compare with followers, and mark it as weaker proof.
+- Fewer than three accounts have hit with a format: watch it, don't brief it.
+- No result can be tied to a video (sale, install, click): rank on views, and don't call anything a scale.
+- A creator hasn't agreed to disclosure or terms in writing: no brief goes out.
+
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns). `--today` is there only because the sample dates are fixed, so leave it off for your own files.
+
 ```bash
-python3 growth-plays/skills/growth-plays/scripts/content_numbers.py outliers --items videos.csv
-python3 growth-plays/skills/growth-plays/scripts/content_numbers.py angles --quotes quotes.csv
-python3 growth-plays/skills/growth-plays/scripts/content_numbers.py matrix --plan plan.csv --accounts accounts.csv
-python3 growth-plays/skills/growth-plays/scripts/content_numbers.py calls --items results.csv
-python3 growth-plays/skills/growth-plays/scripts/creator_price.py --paid-cpm 12 --creators creators.csv
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/content_numbers.py outliers --items examples/video-items.csv --today 2026-12-21
+python3 scripts/content_numbers.py angles --quotes examples/angle-quotes.csv
+python3 scripts/content_numbers.py matrix --plan examples/ugc-plan.csv --accounts examples/ugc-accounts.csv        # exit 1: two hooks on one creator, and a post before warm-up ends
+python3 scripts/content_numbers.py calls --items examples/video-calls.csv
+python3 scripts/creator_price.py --paid-cpm 12 --creators examples/creators.csv                                  # exit 1: one asked price is five times fair
 ```
 
 ## Never
@@ -69,4 +85,9 @@ python3 growth-plays/skills/growth-plays/scripts/creator_price.py --paid-cpm 12 
 - Guess a contact address, or post on an account still warming up.
 - Let a paid post go out without the advertising disclosure the platform and the law require.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `templates/context.md`, `templates/jobs.csv`: what every role reads first, and the starting schedule.
+- `examples/`: a format brief, and video, quote, plan and creator exports. All made up.
+- `scripts/`: `content_numbers.py`, `creator_price.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

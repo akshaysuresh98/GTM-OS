@@ -1,15 +1,17 @@
 ---
 name: awareness-funnel-map
-description: "Map every live ad in an account (yours or a reference brand's) to the buyer's awareness stage, from unaware to most aware, with each stage's share of ads, the job its opening does, and the page it lands on; then compare your own account against it to find empty or thin stages. Use when an ad account talks only to people who already know the product."
+description: "Use when an ad account seems to talk only to people who already know the product, or someone asks to tag ads by buyer awareness (unaware, problem, solution, product, most aware), find empty or thin funnel stages, compare an account with a reference brand's ads, or match landing pages to stages. It maps and briefs the gap; to write the briefs use ad-brief-workflow."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # Awareness funnel map
 
 Most accounts crowd the bottom of the funnel. Mapping each ad to the stage its opening speaks to shows where the gaps are, and which landing page each stage should get.
+
+**Use another skill when:** you need the briefs themselves (ad-brief-workflow), daily verdicts on live ads (paid-social-team), or the reference is a large library of creators' ads (creator-ads-library-method).
 
 ## Start by asking
 1. Which account or reference brand to map?
@@ -24,19 +26,41 @@ Most accounts crowd the bottom of the funnel. Mapping each ad to the stage its o
 
 ## Role rules
 ### Mapper
-- Tags each ad by what its opening assumes the viewer knows: nothing, the problem, the kind of fix, the product, or the offer.
+- Tags each ad by what its opening assumes the viewer knows: nothing, the problem, the kind of fix, the product, or the offer. Uses the first line or first three seconds only, notes the words that decided it, and follows the tie-breaks in `references/stages.md`.
+- Tags twenty ads, has a person tag the same twenty blind, and settles the differences before doing the rest.
 
 ### Gap reader
 - Lists stages with no or few ads and stages sharing one landing page; colder stages need longer pages that teach the problem.
+- Puts your shares next to the reference brand's. A gap matters when they pay to be there and you don't, or when your warm ads are getting more expensive because nobody new is coming in.
+
+## What you hand over
+- The map: every live ad with its stage and the words that decided it, each stage's share of ads and spend, and the page it lands on.
+- The gaps, first one to brief at the top, each with the page it needs. `examples/map.md` is a finished one.
+- Ads two people tagged differently, listed for a decision rather than quietly picked.
+
+## If something is missing
+- An ad's first line or first three seconds can't be read: tag it "unread" and leave it out of the shares. Don't tag from the product shot.
+- No spend for the reference brand (a public library doesn't show it): compare shares of ads only, and say so.
+- Fewer than 15 live ads: list them, but call the shares a rough picture.
+- No page for a colder stage: that is the finding. Brief the page before the ad.
 
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns).
+
 ```bash
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py stages --ads ads.csv
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py pages --pages pages.csv
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/ad_decision.py stages --ads examples/ads-stages.csv     # ads per stage, thin and empty stages, stages sharing a page
+python3 scripts/ad_decision.py pages --pages examples/lp-pages.csv       # exit 1: the sample pages don't match their stage
 ```
 
 ## Never
 - Send, publish, launch or change anything outside the brain without a person's yes on that exact item.
 - Write a fact into the brain without its source and date, or overwrite a fact a person confirmed without saying so.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `references/stages.md`: the five stages, how to tag an ad, tie-breaks, and what each stage's page needs.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads, and the starting schedule.
+- `examples/`: tagged ads, pages and a finished map. All made up.
+- `scripts/`: `ad_decision.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

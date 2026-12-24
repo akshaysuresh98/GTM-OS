@@ -21,19 +21,20 @@ Each role's rules, what it never does and where a person decides are in [skills/
 bash creator-program-method/examples/run-example.sh
 ```
 
-It checks the team's starting job list (`skills/creator-program-method/templates/jobs.csv`): a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review.
+It runs every check in the skill on made-up sample files, starting with the job list: a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review. `skills/creator-program-method/examples/` shows what a finished result looks like.
 
 ## Use it
 
 1. Fill `skills/creator-program-method/templates/context.md`, or point the team at a [company-brain](../company-brain/) folder.
 2. Edit the job list with your owners, approvers and times, and run the lint again.
 3. Set up one role at a time in the agent app you use, test it on about ten records by hand, then schedule it.
-4. Run the checks from the GTM-OS root:
+4. Run the checks from the skill's folder (`cd creator-program-method/skills/creator-program-method`). They work as written on the sample files; put your own export in their place:
 
 ```bash
-python3 growth-plays/skills/growth-plays/scripts/creator_price.py --paid-cpm 12 --creators creators.csv
-python3 growth-plays/skills/growth-plays/scripts/ecom_numbers.py affiliates --creators affiliates.csv
-python3 growth-plays/skills/growth-plays/scripts/content_numbers.py outliers --items items.csv
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/creator_price.py --paid-cpm 12 --creators examples/creators.csv                    # exit 1: one asked price is five times fair
+python3 scripts/ecom_numbers.py affiliates --creators examples/ecom-affiliates.csv                 # exit 1: two shop creators don't clear the bar for a sample
+python3 scripts/content_numbers.py outliers --items examples/video-items.csv --today 2026-12-21    # formats that work from small accounts
 ```
 
 ## Disclaimer

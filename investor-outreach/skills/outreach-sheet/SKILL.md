@@ -4,6 +4,8 @@ description: Create or repair the Google Sheet that sits between research and se
 ---
 # Outreach Sheet
 
+`TOOLKIT` below is the `investor-outreach` folder of GTM-OS in the workspace. If it isn't there, start with the `investor-outreach` skill, which says how to get it. The approval and spending rules there apply here too.
+
 The contract is in `TOOLKIT/docs/sheet.md`. Follow it exactly. The sender depends on the column letters.
 
 ## Build

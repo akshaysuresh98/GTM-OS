@@ -1,15 +1,17 @@
 ---
 name: linkedin-lead-gen-team
-description: "A dozen single-purpose agents that turn LinkedIn activity into booked calls, built on one principle: no lead hears from us until there's a genuine reason for them to answer. The jobs run from ICP and signals through a scored list, checked contact data, research, invite notes, first messages, nudges, reply triage, tiered call booking and giveaway posts, to a weekly report compared with your own past results. Use when building a LinkedIn-first lead generation system."
+description: "Use when building a LinkedIn-first lead generation system with agents: ICP, signals, a scored daily list, verified contact data, research, invite notes, first messages, two follow-ups, reply sorting, tiered call booking, giveaway posts that feed it, and a Monday report. For a five-agent version on one lead table use linkedin-sales-team; for email and LinkedIn together use full-funnel-sales-team; for replies only use linkedin-inbox-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # LinkedIn lead gen team
 
 Cramming lead generation into a single assistant tends to flatten every message to the middle. This setup gives a dozen agents one job each under a single principle: no lead hears from us until there's a genuine reason for them to answer. A person approves each note, message and booking.
+
+**Use another skill when:** five roles are enough (linkedin-sales-team), one person runs it with voice work and a queue (linkedin-sdr-team), or replies are the bottleneck (linkedin-inbox-team).
 
 ## Start by asking
 1. What does the product do, for whom, at what price, and who are the three to five best customers?
@@ -47,7 +49,7 @@ Cramming lead generation into a single assistant tends to flatten every message 
 - One true detail per lead: specific to them, recent, linkable, close to the problem. Sources in order: what they wrote, what they changed, what the company says, your CRM history (a past "not now" changes the message). No detail, the lead is parked with the reason.
 
 ### Note writer
-- A brief invite built around the researched detail, with no pitch, link or request, not opening with "I", and free of the usual networking clichés.
+- A brief invite of 200 characters at most, built around the researched detail, with no pitch, link or request, not opening with "I", and free of the usual networking clichés.
 
 ### First message and follow-ups
 - The opening message stays well under a hundred words: why they might care, plus one question about how they work or what's hard for them; leave out links, the pitch and any call request.
@@ -61,16 +63,36 @@ Cramming lead generation into a single assistant tends to flatten every message 
 - Each Monday: comments per post, new leads by tier, notes sent and accepted, messages and replies by category, calls booked and where they came from.
 - Places every figure within the spread of your own previous weeks (thirds), or uses team targets until five weeks exist. Booked calls settle the verdict; comments only hint. Calls out the shape of the problem (busy comments yet few top-tier leads, invites accepted yet little reply, replies yet few calls) and proposes two changes at most.
 
+## What you hand over
+- Each weekday: up to 50 people at 80 or more with score, contact status, one true detail and a note waiting for a yes. `examples/one-lead.md` follows one person through every step.
+- The parked list with reasons.
+- Every Monday: the numbers in thirds of your own weeks, the shape of the problem, two changes at most.
+
+## If something is missing
+- The list comes up short: send fewer. The bar stays at 80.
+- Free LinkedIn account: only a few personalised invites a month go through, so save notes for tier 1 and send the rest without one.
+- No booking link or no rule for who gets it: the booker stops and asks.
+- Under five weeks of history: rate against targets written down first (`--targets`).
+
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns).
+
 ```bash
-python3 growth-plays/skills/growth-plays/scripts/own_history.py rate --history past-weeks.csv --current this-week.csv
-python3 signal-engine/skills/signal-engine/scripts/draft_gate.py check note.txt --type linkedin --proof proof.md
-python3 signal-engine/skills/signal-engine/scripts/slop_check.py drafts/*.md
-python3 agent-teams/skills/agent-teams/scripts/schedule_check.py lint --jobs jobs.csv
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/draft_gate.py check examples/invite-note.txt --type note                                  # under 200 characters, no link
+python3 scripts/draft_gate.py check examples/first-message.txt --type linkedin --max-chars 600 --proof examples/proof.md
+python3 scripts/slop_check.py examples/first-message.txt
+python3 scripts/own_history.py rate --history examples/campaigns-history.csv --current examples/campaigns-now.csv   # exit 1: replies are fine, few are positive
 ```
 
 ## Never
 - Send a note, message, follow-up or booking link without a person's yes.
 - Lower the fit bar to hit a number, or guess an email address.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `references/tiers-and-messages.md`: what tier 1, 2 and 3 mean, one example per message, and what each kind of reply gets.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads first, and the starting schedule.
+- `examples/`: one lead through every step, two drafts and results. All made up.
+- `scripts/`: `draft_gate.py` (uses `slop_check.py`), `own_history.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

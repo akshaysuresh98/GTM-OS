@@ -22,23 +22,24 @@ Each role's rules, what it never does and where a person decides are in [skills/
 bash seo-ai-search-desk/examples/run-example.sh
 ```
 
-It checks the team's starting job list (`skills/seo-ai-search-desk/templates/jobs.csv`): a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review.
+It runs every check in the skill on made-up sample files, starting with the job list: a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review. `skills/seo-ai-search-desk/examples/` shows what a finished result looks like.
 
 ## Use it
 
 1. Fill `skills/seo-ai-search-desk/templates/context.md`, or point the team at a [company-brain](../company-brain/) folder.
 2. Edit the job list with your owners, approvers and times, and run the lint again.
 3. Set up one role at a time in the agent app you use, test it on about ten records by hand, then schedule it.
-4. Run the checks from the GTM-OS root:
+4. Run the checks from the skill's folder (`cd seo-ai-search-desk/skills/seo-ai-search-desk`). They work as written on the sample files; put your own export in their place:
 
 ```bash
-python3 growth-plays/skills/growth-plays/scripts/seo_checks.py robots --robots robots.txt
-python3 growth-plays/skills/growth-plays/scripts/seo_checks.py decay --pages pages.csv
-python3 growth-plays/skills/growth-plays/scripts/seo_checks.py ctr --pages pages.csv
-python3 growth-plays/skills/growth-plays/scripts/seo_checks.py cannibal --pairs pairs.csv
-python3 growth-plays/skills/growth-plays/scripts/seo_checks.py clusters --serps serps.csv
-python3 growth-plays/skills/growth-plays/scripts/seo_checks.py titles --crawl crawl.csv
-python3 signal-engine/skills/signal-engine/scripts/answer_share.py report runs.csv --us "Your Co" --competitors "A,B"
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/seo_checks.py robots --robots examples/robots.txt        # exit 1: the sample blocks an answer crawler
+python3 scripts/seo_checks.py decay --pages examples/seo-pages.csv        # exit 1: four pages are losing clicks
+python3 scripts/seo_checks.py ctr --pages examples/seo-pages.csv          # exit 1: two titles underperform
+python3 scripts/seo_checks.py cannibal --pairs examples/seo-pairs.csv     # exit 1: two pages compete for one query
+python3 scripts/seo_checks.py clusters --serps examples/seo-serps.csv
+python3 scripts/seo_checks.py titles --crawl examples/seo-crawl.csv       # exit 1: missing and duplicate titles
+python3 scripts/answer_share.py report examples/answer-runs.csv --us Tallowmere --competitors "Kestrel Spend,Arbolt" --previous examples/answer-runs-last-week.csv
 ```
 
 ## Disclaimer

@@ -24,20 +24,20 @@ Each role's rules, what it never does and where a person decides are in [skills/
 bash linkedin-sales-team/examples/run-example.sh
 ```
 
-It checks the team's starting job list (`skills/linkedin-sales-team/templates/jobs.csv`): a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review.
+It runs every check in the skill on made-up sample files, starting with the job list: a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review. `skills/linkedin-sales-team/examples/` shows what a finished result looks like.
 
 ## Use it
 
 1. Fill `skills/linkedin-sales-team/templates/context.md`, or point the team at a [company-brain](../company-brain/) folder.
 2. Edit the job list with your owners, approvers and times, and run the lint again.
 3. Set up one role at a time in the agent app you use, test it on about ten records by hand, then schedule it.
-4. Run the checks from the GTM-OS root:
+4. Run the checks from the skill's folder (`cd linkedin-sales-team/skills/linkedin-sales-team`). They work as written on the sample files; put your own export in their place:
 
 ```bash
-python3 linkedin-outbound/skills/linkedin-outbound/scripts/lead_tracker.py check --tracker leads.csv --never never.csv          # owners, never-contact, scores, angles, who is due
-python3 signal-engine/skills/signal-engine/scripts/draft_gate.py check draft.txt --type linkedin --proof proof.md       # every opener, follow-up and reply before review
-python3 signal-engine/skills/signal-engine/scripts/slop_check.py draft.txt                                              # stock phrases and machine-writing tells
-python3 agent-teams/skills/agent-teams/scripts/schedule_check.py lint --jobs jobs.csv                               # the team's schedule before anything runs on it
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/lead_tracker.py check --tracker examples/lead-tracker.csv --never examples/never-contact.csv --today 2026-12-21   # exit 1: the sample table has six problems to find
+python3 scripts/draft_gate.py check examples/opener.txt --type linkedin --proof examples/proof.md           # every opener, follow-up and reply before review
+python3 scripts/slop_check.py examples/opener.txt                                                    # stock phrases and machine-writing tells
 ```
 
 ## Disclaimer

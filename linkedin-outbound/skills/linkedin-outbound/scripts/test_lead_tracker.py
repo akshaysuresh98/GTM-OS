@@ -34,6 +34,21 @@ class LeadTable(unittest.TestCase):
             f.write_text("name,profile\nx,y\n")
             self.assertEqual(run("check", "--tracker", str(f)).returncode, 2)
 
+    def test_own_waits(self):
+        """--waits 3,4,7 is a day 3, 7 and 14 cadence: three follow-ups, each with its own gap."""
+        head = "name,company,profile,signal,signal_link,signal_date,score,status,last_message_date,follow_ups,angles_used\n"
+        rows = [f"Lead {n},Co {n},li/{n},commented,https://example.com/p,2026-12-01,80,sent,{d},{n},\n"
+                for n, d in ((0, "2026-12-18"), (1, "2026-12-18"), (2, "2026-12-14"), (3, "2026-12-14"))]
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "leads.csv"
+            f.write_text(head + "".join(rows))
+            r = run("check", "--tracker", str(f), "--today", "2026-12-21", "--waits", "3,4,7")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertRegex(r.stdout, r"Lead 0 .*follow-up 1 due")
+        self.assertNotRegex(r.stdout, r"Lead 1 .*due")          # 3 days quiet, the second wait is 4
+        self.assertRegex(r.stdout, r"Lead 2 .*follow-up 3 due")
+        self.assertRegex(r.stdout, r"Lead 3 .*park")
+
 
 if __name__ == "__main__":
     unittest.main()

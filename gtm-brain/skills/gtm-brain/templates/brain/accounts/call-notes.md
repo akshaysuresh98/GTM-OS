@@ -1,7 +1,10 @@
 # Call notes
 
-## Call (date, company, people)
+## Call (date, company, domain, people)
 [fill in]
 
-## What they said
+## What they said, in their words
+[fill in]
+
+## Agreed next step, owner, date
 [fill in]

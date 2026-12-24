@@ -1,15 +1,17 @@
 ---
 name: linkedin-inbox-team
-description: "Seven agents that run a LinkedIn inbox so nobody waits a day: a reply watcher, a sorter that gives each reply one label, a researcher who rereads the thread and profile, an objection handler, a qualifier by tier, a booker that sends one link only to people who fit, and quiet-thread follow-ups, with every reply waiting for a person's yes. Use when LinkedIn replies pile up or when outbound and content bring more conversations than a person can answer."
+description: "Use when LinkedIn replies pile up or wait too long: sorting each reply into one label, rereading the thread and profile, answering objections and questions, qualifying by tier, offering one booking link only to people who fit, and reviving quiet threads. For replies one at a time inside the LinkedIn SDR set use linkedin-sdr-reply-handler; to fill the inbox in the first place use linkedin-lead-gen-team or signal-dm-system."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # LinkedIn inbox team
 
 Seven agents make sure every reply gets an answer, and that only people who fit get the calendar. They draft; a person approves every message before it goes.
+
+**Use another skill when:** you have a handful of replies to answer now (linkedin-sdr-reply-handler) or nothing coming in yet (linkedin-lead-gen-team, signal-dm-system).
 
 ## Start by asking
 1. Who fits for a call: tiers 1, 2 and 3 for your ICP?
@@ -34,7 +36,7 @@ Seven agents make sure every reply gets an answer, and that only people who fit 
 - When the inbox can't be reached, it posts that in the team channel, since a quiet channel would be read as nobody replying.
 
 ### Sorter
-- One label per reply, read from the whole thread: interested, question, objection, not now, referral, not interested, unsubscribe, out of office.
+- One label per reply, read from the whole thread: interested, question, objection, not now, referral, not interested, unsubscribe, out of office. `references/labels-and-answers.md` has the tell, the next step and an example for each.
 - Pushback phrased as a question (asking the price while saying there's no budget) counts as pushback. A friendly agreement without a next step counts as interest, flagged as soft. An emoji reaction on its own gets treated as a question: ask for their view. Pointing us to a colleague is a referral, and the colleague's name is recorded. Asking us to stop sets a no-contact flag that every agent respects. Wanting a call never turns a question into interest.
 
 ### Researcher
@@ -51,11 +53,25 @@ Seven agents make sure every reply gets an answer, and that only people who fit 
 ### Quiet-thread follow-ups
 - Each morning, a fresh angle for threads gone quiet, shorter each time, never "just following up"; any reply stops them.
 
+## What you hand over
+- Every reply with its label, how long it has waited, and a draft for a yes, longest wait first. `examples/one-morning.md` is a finished one.
+- For each booking: tier, the reply behind it, and a short note for the rep.
+- A line in the channel when the inbox couldn't be read, so silence never looks like "no replies".
+
+## If something is missing
+- You can't see the whole thread: ask for it. Never answer from the last message alone.
+- Company or role unknown: no booking link. Ask one question, or hand it to the team.
+- The answer isn't in the context file: "let me check and come back to you today", and a note to whoever knows.
+- Two labels fit: pick the more careful one (objection over question, not now over interested).
+
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns).
+
 ```bash
-python3 signal-engine/skills/signal-engine/scripts/slop_check.py replies/*.md
-python3 signal-engine/skills/signal-engine/scripts/draft_gate.py check reply.txt --type reply --proof proof.md
-python3 growth-plays/skills/growth-plays/scripts/own_history.py rate --history past-weeks.csv --current this-week.csv
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/draft_gate.py check examples/reply-objection.txt --type reply --proof examples/proof.md
+python3 scripts/slop_check.py examples/reply-objection.txt
+python3 scripts/own_history.py rate --history examples/campaigns-history.csv --current examples/campaigns-now.csv   # exit 1: replies are fine, few are positive
 ```
 
 ## Never
@@ -63,4 +79,10 @@ python3 growth-plays/skills/growth-plays/scripts/own_history.py rate --history p
 - Tell someone a person wrote a message when that isn't true.
 - Write again to anyone who asked to stop.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `references/labels-and-answers.md`: the eight labels, what to do with each, and an example answer.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads first, and the starting schedule.
+- `examples/`: one morning's inbox, a reply and results. All made up.
+- `scripts/`: `draft_gate.py` (uses `slop_check.py`), `own_history.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

@@ -1,15 +1,17 @@
 ---
 name: abm-brain
-description: "A shared memory for account-based work across the whole target list: won and lost deals with reasons, each account's buying group and signals, every page sent and who viewed or passed it on, open questions from calls, positioning with sourced numbers, and a record of which signals led to meetings. Three agents read it to pick this week's accounts, write briefs and draft pages for a person to review. Use when a team wants account-based marketing beyond its top few accounts."
+description: "Use when a team doing account-based marketing needs one shared memory: tier rules, won and lost deals with reasons, buying groups, which account pages were sent and who opened or passed them on, call questions, sourced numbers for the calculator, and which signals led to meetings. Sets up the folder and the agents that read it. To run the steps (briefs, pages, touches, proposals) use abm-account-desk; for general sales memory use sales-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # ABM brain
 
 Research used to make account-based work expensive, so it was kept for a handful of accounts. Agents now handle that research, provided they keep what the team has already found out. This brain is that memory, shared by people and agents, and it learns which signals are worth acting on.
+
+**Use another skill when:** you want the steps rather than the memory (abm-account-desk). Which memory to pick: one team that sells, sales-brain; account pages for named accounts, abm-brain; several teams who need one record of every company, gtm-brain; an assistant for each teammate, team-os-brain; the company's facts, owners and rules for any agent, company-brain.
 
 ## Start by asking
 1. What deal size and headcount put an account in tier one, two or three?
@@ -27,7 +29,7 @@ Research used to make account-based work expensive, so it was kept for a handful
 
 ## Role rules
 ### Intent reader
-- Starts from the tier rules and the fit score, then keeps only accounts with a dated signal and its link.
+- Starts from the tier rules in `accounts/tiers.md`, then keeps only accounts with a dated signal and its link.
 - Reads `signals/signal-yield.csv` first and drops signals the team has stopped acting on.
 
 ### Brief writer
@@ -42,15 +44,28 @@ Research used to make account-based work expensive, so it was kept for a handful
 - Adds new deals, calls and page activity with dates; traces each new meeting to its starting signal; proposes signals to stop acting on.
 
 ## The brain
-`templates/brain/` holds the empty layout (made with the brain scaffold, kind `abm`). Fill the files that still carry the fill-in marker, starting with the ones a website can't teach you. Each fact gets a source and a date, and `upkeep.md` in that folder is the weekly pass.
+`templates/brain/` holds the layout. Copy it, then fill the files that still carry the fill-in marker, starting with the ones a website can't teach you. Each fact gets a source and a date, and `upkeep.md` in that folder is the weekly pass.
+
+## What you hand over
+- The filled brain folder, with what is still empty listed and an owner for each gap.
+- Every Monday: three to five accounts with a live reason, link and date, and the ones that were close. `examples/monday-intent-read.md` is a finished one.
+- Every Friday: proposed changes with their source, waiting for a yes.
+
+## If something is missing
+- Won and lost deals have no reasons: ask the owner of the last ten for one sentence each before anything else. It is the file a website can't replace.
+- Fewer than ten accounts acted on per signal: the yield check says "too few to judge". Keep the signal.
+- A fact has no source or date: it goes in marked "assumed", never as known.
+- Two files disagree: list both with dates and ask. Don't pick one.
 
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns). `--today` is there only because the sample dates are fixed, so leave it off for your own files.
+
 ```bash
-python3 company-brain/skills/company-brain/scripts/brain_scaffold.py make --kind abm --out ./abm-brain     # lay out the files
-python3 company-brain/skills/company-brain/scripts/brain_scaffold.py check --kind abm --dir ./abm-brain     # what is still empty
-python3 deal-desk/skills/deal-desk/scripts/account_engagement.py heat --events events.csv          # which accounts are warming
-python3 deal-desk/skills/deal-desk/scripts/account_engagement.py forwards --sent sent.csv --visits visits.csv
-python3 deal-desk/skills/deal-desk/scripts/account_engagement.py signals --acted abm-brain/signals/signal-yield.csv
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/brain_scaffold.py check --kind abm --dir templates/brain           # exit 1: lists what is still to fill in the empty layout
+python3 scripts/account_engagement.py heat --events examples/abm-events.csv --today 2026-12-21       # exit 1: two accounts are warm, one went cold
+python3 scripts/account_engagement.py forwards --sent examples/abm-sent.csv --visits examples/abm-visits.csv   # exit 1: a page was passed on
+python3 scripts/account_engagement.py signals --acted examples/signal-yield.csv                    # exit 1: one signal never led to a meeting
 ```
 
 ## Never
@@ -58,4 +73,10 @@ python3 deal-desk/skills/deal-desk/scripts/account_engagement.py signals --acted
 - Write a fact into the brain without its source and date, or overwrite a fact a person confirmed without saying so.
 - Put a calculator result on a page that isn't built from real customer results.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `templates/brain/`: the empty layout. Copy it to where your team keeps files, or lay out a new one with `scripts/brain_scaffold.py make --kind abm --out <new folder>`.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads first, and the starting schedule.
+- `examples/`: a Monday read, engagement exports and a signal record. All made up.
+- `scripts/`: `brain_scaffold.py`, `account_engagement.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

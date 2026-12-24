@@ -21,21 +21,21 @@ Each role's rules, what it never does and where a person decides are in [skills/
 bash abm-brain/examples/run-example.sh
 ```
 
-It checks the team's starting job list (`skills/abm-brain/templates/jobs.csv`): a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review.
+It runs every check in the skill on made-up sample files, starting with the job list: a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review. `skills/abm-brain/examples/` shows what a finished result looks like.
 
 ## Use it
 
 1. Fill `skills/abm-brain/templates/context.md`, or point the team at a [company-brain](../company-brain/) folder.
 2. Edit the job list with your owners, approvers and times, and run the lint again.
 3. Set up one role at a time in the agent app you use, test it on about ten records by hand, then schedule it.
-4. Run the checks from the GTM-OS root:
+4. Run the checks from the skill's folder (`cd abm-brain/skills/abm-brain`). They work as written on the sample files; put your own export in their place:
 
 ```bash
-python3 company-brain/skills/company-brain/scripts/brain_scaffold.py make --kind abm --out ./abm-brain     # lay out the files
-python3 company-brain/skills/company-brain/scripts/brain_scaffold.py check --kind abm --dir ./abm-brain     # what is still empty
-python3 deal-desk/skills/deal-desk/scripts/account_engagement.py heat --events events.csv          # which accounts are warming
-python3 deal-desk/skills/deal-desk/scripts/account_engagement.py forwards --sent sent.csv --visits visits.csv
-python3 deal-desk/skills/deal-desk/scripts/account_engagement.py signals --acted abm-brain/signals/signal-yield.csv
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/brain_scaffold.py check --kind abm --dir templates/brain           # exit 1: lists what is still to fill in the empty layout
+python3 scripts/account_engagement.py heat --events examples/abm-events.csv --today 2026-12-21       # exit 1: two accounts are warm, one went cold
+python3 scripts/account_engagement.py forwards --sent examples/abm-sent.csv --visits examples/abm-visits.csv   # exit 1: a page was passed on
+python3 scripts/account_engagement.py signals --acted examples/signal-yield.csv                    # exit 1: one signal never led to a meeting
 ```
 
 ## Disclaimer

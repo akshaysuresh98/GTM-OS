@@ -4,7 +4,9 @@ description: Configure and test the research and signal agents that profile each
 ---
 # Research and signals
 
-1. Run `python tools/render.py`. Use `TOOLKIT/build/prompts/research.md` and `signals.md`. They have your ICP filled in.
+`TOOLKIT` below is the `investor-outreach` folder of GTM-OS in the workspace. If it isn't there, start with the `investor-outreach` skill, which says how to get it. The approval and spending rules there apply here too.
+
+1. In `TOOLKIT`, run `python tools/render.py`. Use `TOOLKIT/build/prompts/research.md` and `signals.md`. They have your ICP filled in.
 2. Create two agent nodes with web search **on**. Wire each `{{field}}` from the trigger or an earlier node by name, never as a whole-blob input.
 3. Set the output schema to the fields listed at the top of each prompt. Make `fit` a select field: Strong / Possible / Poor.
    - **The rubric** (in `research.md`, filled from your ICP): Strong = documented early-stage deals in your core sector and active in your region. Possible = adjacent focus or relevant operator background. Poor = different sector, much later stage, or not active. Show the user the rubric and adjust it to their ICP before the first run.

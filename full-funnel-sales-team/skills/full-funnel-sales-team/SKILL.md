@@ -1,15 +1,17 @@
 ---
 name: full-funnel-sales-team
-description: "Twelve agents from first signal to booked call in four steps (find the accounts, find the people, write the outreach, run the pipeline): ICP, signals, lookalikes of best customers, buying group, verified contacts, research, email and LinkedIn writers, reply handling, follow-ups, meeting prep and a CRM keeper, all reading one sales brain and waiting for a person's yes. Use when a sales team wants a complete agent setup across email and LinkedIn with meeting prep and CRM hygiene."
+description: "Use when a sales team wants a complete set of agents across email and LinkedIn, from first signal to booked call: ICP, signals, lookalikes, buying group, verified contact data, research, email and LinkedIn writers, replies, follow-ups, meeting prep and CRM upkeep with duplicate merging. For a leaner nine-step version use icp-to-call-team; for a small team that also needs proposals and pipeline nudges use lean-gtm-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # Full funnel sales team
 
 A dozen agents grouped in four stages: choose accounts, choose contacts, draft outreach, manage the pipeline. All of them draw on a single sales memory and hand work over in one team channel; a teammate approves anything before it leaves.
+
+**Use another skill when:** you want fewer roles and no contact-data step (icp-to-call-team), the gaps are proposals, stalled deals and reporting (lean-gtm-team), or two people do all of it (two-person-gtm-stack).
 
 ## Start by asking
 1. What do you sell, who is your best customer in one sentence, and what proof may you use?
@@ -42,7 +44,7 @@ A dozen agents grouped in four stages: choose accounts, choose contacts, draft o
 - Tries contact sources one after another, checks each email, and labels it confirmed, accept-all domain or missing. Accept-all addresses are used only once the team agrees. Personal mobiles stay linked to the individual rather than the main office number. Addresses are never guessed from a naming pattern.
 
 ### LinkedIn writer
-- A short invite note giving one concrete reason to connect (something they posted, a common interest, the signal), with no pitch, link or request, and not a repeat of the email.
+- A short invite note, under 200 characters, giving one concrete reason to connect (something they posted, a common interest, the signal), with no pitch, link or request, and not a repeat of the email.
 - After they accept, wait a day or two, then send a few lines that build on that reason with one helpful idea and check whether the topic interests them; don't ask for a call.
 
 ### Meeting prep
@@ -53,18 +55,38 @@ A dozen agents grouped in four stages: choose accounts, choose contacts, draft o
 - Strong match: same email, domain or phone digits. Weak match needs two: a close first name, same last name, same company. Keep the record with most activity, then the oldest; take the newest non-empty value per field; keep every note. Every merge waits for a yes.
 
 ### The other roles
-- ICP agent, signal finder, buying-group mapper, researcher, email writer, follow-ups and reply handler follow the same rules as the ICP to call team: sourced signals with windows, one true linked detail per person, short first touches with one question and no meeting ask, follow-ups that add something new and stop after two, replies in the sender's tone with no unconfirmed promises.
+- ICP agent, signal finder, buying-group mapper, researcher, email writer, follow-ups and reply handler: their rules are in `references/other-roles.md`. In short: sourced signals with windows, one true linked detail per person, short first touches with one question and no meeting ask, follow-ups that add something new and stop after two, replies in the sender's tone with no unconfirmed promises.
+
+## What you hand over
+- Each day: leads at 80 or more, screened against the CRM, with a verified contact, one true detail and drafts waiting for a yes.
+- Half an hour before each call: the one-page prep. `examples/meeting-prep.md` is a finished one.
+- The merge list: pairs, which record survives and why, waiting for a yes.
+
+## If something is missing
+- No email found after every source: LinkedIn only, or leave the person out. Never build an address from a pattern.
+- An accept-all address: hold it until the team says those are allowed.
+- The CRM can't be read: ask for an export of customers, open deals and opt-outs, and hold all drafts until it's checked.
+- Nothing is known for a part of the prep page: write "not known", so the rep asks.
 
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns).
+
 ```bash
-python3 signal-engine/skills/signal-engine/scripts/draft_gate.py check draft.txt --type linkedin --proof proof.md
-python3 signal-engine/skills/signal-engine/scripts/slop_check.py drafts/*.md
-python3 growth-plays/skills/growth-plays/scripts/own_history.py rate --history past-campaigns.csv --current this-week.csv
-python3 agent-teams/skills/agent-teams/scripts/schedule_check.py lint --jobs jobs.csv
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/draft_gate.py check examples/first-email.txt --type first-email --proof examples/proof.md
+python3 scripts/draft_gate.py check examples/invite-note.txt --type note
+python3 scripts/slop_check.py examples/first-email.txt
+python3 scripts/own_history.py rate --history examples/campaigns-history.csv --current examples/campaigns-now.csv   # exit 1: replies are fine, few are positive
 ```
 
 ## Never
 - Send, connect or merge without a person's yes.
 - Guess an email, or name a customer as proof without their agreement.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `references/other-roles.md`: the rules for the ICP agent, signal finder, buying-group mapper, researcher, email writer, follow-ups and reply handler, with the signal windows and the fit score.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads first, and the starting schedule.
+- `examples/`: a meeting prep page, an email, an invite note and results. All made up.
+- `scripts/`: `draft_gate.py` (uses `slop_check.py`), `own_history.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

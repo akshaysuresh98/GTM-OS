@@ -1,9 +1,9 @@
 ---
 name: company-brain
-description: Build, maintain and use a company brain, the one shared GTM context every agent and team reads (ICP and who not to sell to, buyer words from calls, sourced proof, competitors, pricing and approvers, voice, rules from corrections, plays, decisions, memory), kept small, sourced and current. Use when setting up context for a company, before building agents, after calls or corrections, or when context feels stale or costly.
+description: "Build, maintain and use a company brain, the one shared GTM context every agent and team reads (ICP and who not to sell to, buyer words from calls, sourced proof, competitors, pricing and approvers, voice, rules from corrections, plays, decisions, memory), kept small, sourced and current. Use when setting up context for a company, before building agents, after calls or corrections, or when context feels stale or costly. For a ready layout for one kind of work use sales-brain, abm-brain, gtm-brain, team-os-brain, paid-ads-brain, sale-season-brain, brand-brain or product-visuals-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   part-of: gtm-os
 ---
 
@@ -94,4 +94,4 @@ Editing drafts in the brain is fine. Changing `approved-claims.md`, `exclusions.
 - `templates/`: context-file (frontmatter standard), ingest-note, brain-review, and `workspace/` (the starter brain that `scaffold.py` copies).
 - `scripts/scaffold.py`: create a new brain folder from `templates/workspace/`.
 - `scripts/brain.py`: `index` (write INDEX.md), `check` (health report), `pack` (rules plus task context under a token budget), `rule` (a correction into a rule), `review` (sourced, partial or empty per file, guesses, rules, readers). Run with `--help`.
-- `scripts/brain_scaffold.py`: lay out (`make`) or check (`check`) a brain for one kind of work: abm, sales, gtm, paid-ads, sale-season, brand, product-visuals, team-os. Each module named after one of these (for example [abm-brain](../../../abm-brain/)) ships the filled-in layout and the agents that read it.
+- `scripts/brain_scaffold.py`: lay out (`make`) or check (`check`) a brain for one kind of work: abm, sales, gtm, paid-ads, sale-season, brand, product-visuals, team-os. Each module named after one of these (for example `abm-brain`) ships the filled-in layout and the agents that read it.

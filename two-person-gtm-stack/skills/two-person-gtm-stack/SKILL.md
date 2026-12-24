@@ -1,15 +1,17 @@
 ---
 name: two-person-gtm-stack
-description: "How a two-person outbound team does the work of ten: a GTM engineer who runs signals, enrichment, scoring and sequences, and a content engineer who runs the content calendar, with each feeding the other (content warms accounts; repeat engagers go back to outbound as warm signals). Six routines: daily signal checks, account enrichment (champion, budget owner, checked emails), fit-times-intent scoring, a five-step sequence logged every Friday, a monthly content calendar and the warm hand-off. Use when a very small team runs outbound and content together."
+description: "Use when one or two people run outbound and content together and want a shared operating rhythm: daily signal checks, enrichment, fit-times-intent scoring, a five-step sequence, a Friday results log, a content calendar aimed at the same accounts, and handing warm engagers back to outbound. For bigger agent teams use lean-gtm-team or full-funnel-sales-team; for the signal and drafting engine alone use signal-engine."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # Two-person GTM stack
 
 Two roles, one loop: the GTM engineer finds and works accounts; the content engineer makes those accounts already know you; whoever engages twice comes back to outbound as a warm signal.
+
+**Use another skill when:** you want agents for proposals, pipeline and CRM too (lean-gtm-team), a twelve-role sales set-up (full-funnel-sales-team), or only signals and drafts (signal-engine).
 
 ## Start by asking
 1. Who plays each role?
@@ -25,19 +27,40 @@ Two roles, one loop: the GTM engineer finds and works accounts; the content engi
 
 ## Role rules
 ### GTM engineer
-- Signals daily with links and dates; enrichment with checked emails only; fit times intent decides order; the sequence's results logged every Friday.
+- Signals daily with links and dates; enrichment with checked emails only, naming the champion and the budget owner; fit times intent decides order (0 to 5 each, 15 or more is worked now); the five-step sequence in `references/routines.md`; its results logged every Friday.
 
 ### Content engineer
-- A monthly calendar aimed at the accounts being worked; anyone who engages twice goes back to the GTM engineer as a warm signal.
+- A monthly calendar aimed at the accounts being worked; anyone who engages twice in 30 days goes back to the GTM engineer as a warm signal, with what they said, the same day.
+
+## What you hand over
+- Each morning: the accounts worth working today, best first, with fit, intent, the reason and the drafts waiting for a yes.
+- Each Friday: one row in the log and one sentence on what to change. `examples/one-week.md` is a finished week.
+- Each month: a calendar where every post names the accounts it is for.
+
+## If something is missing
+- Only one person: they hold both roles. Do signals and sequences in the morning, content on two fixed days, and halve the account list.
+- No verified email: LinkedIn or phone only. A guessed address is never used.
+- Fewer than five weeks of history: rate against targets you write down first (`--targets`), not against a feeling.
+- Nobody can say who engaged with a post: hand back only people who commented or replied.
 
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns).
+
 ```bash
-python3 signal-engine/skills/signal-engine/scripts/draft_gate.py check draft.txt --type first-email --proof proof.md
-python3 agent-teams/skills/agent-teams/scripts/schedule_check.py lint --jobs jobs.csv
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/draft_gate.py check examples/step1-email.txt --type first-email --proof examples/proof.md
+python3 scripts/draft_gate.py check examples/step2-linkedin.txt --type linkedin --proof examples/proof.md
+python3 scripts/own_history.py rate --history examples/friday-log.csv --current examples/this-week.csv         # exit 1: replies are fine, few are positive
 ```
 
 ## Never
 - Send, publish, launch or change anything outside the brain without a person's yes on that exact item.
 - Write a fact into the brain without its source and date, or overwrite a fact a person confirmed without saying so.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `references/routines.md`: the six routines, the scoring scales, the five steps with timing, the log and the hand-off rule.
+- `templates/friday-log.csv`, `templates/context.md`, `templates/jobs.csv`: the log, what every role reads, and the starting schedule.
+- `examples/`: one week, two drafts and a log. All made up.
+- `scripts/`: `draft_gate.py` (uses `slop_check.py`), `own_history.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

@@ -1,15 +1,17 @@
 ---
 name: product-visuals-brain
-description: "The reference an image model gets before any prompt for a product worn or used: the brand and product details, a short list of poses, camera positions and lighting set-ups that suit the brand, long-running category ads broken down shot by shot, a prompt template and the checks every image passes before use. A prompt writer and an image checker read it. Use when AI product images look generic or don't match the real product."
+description: "Use when AI product images look generic or don't match the real product, or someone wants prompts for a product being worn or used: chooses pose, camera position, light and setting before prompting, fills a prompt template, and checks each image against the real product photo. Comes with starter sets of poses, angles and light. For colours, claims, tone and other brand rules use brand-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # Product visuals brain
 
 Weak AI product images usually come from a vague prompt that leaves pose, angle and light to chance. This brain decides them up front and checks the result against the real product before anything is published.
+
+**Use another skill when:** the question is brand rules rather than one product's images (brand-brain), or finding ad ideas (ad-brief-workflow).
 
 ## Start by asking
 1. Which products, materials and colours, and which photo is the source of truth?
@@ -24,18 +26,31 @@ Weak AI product images usually come from a vague prompt that leaves pose, angle 
 
 ## Role rules
 ### Prompt writer
-- Fills every slot of the template (product, wearer, pose, camera, light, setting, framing, what must stay true) and attaches the product photo and a photo of it in use.
+- Fills every slot of `rules/prompt-template.md` (product, wearer, pose, camera, light, setting, framing, what must stay true) and attaches the product photo and a photo of it in use. Changes one slot at a time between attempts.
 
 ### Image checker
 - Runs the checks in `rules/checks.md`; an image that changes the product's colour, cut, logo or texture is rejected, not retouched into a claim.
 
 ## The brain
-`templates/brain/` holds the empty layout (made with the brain scaffold, kind `product-visuals`). Fill the files that still carry the fill-in marker, starting with the ones a website can't teach you. Each fact gets a source and a date, and `upkeep.md` in that folder is the weekly pass.
+`templates/brain/` holds the layout. Copy it, then fill the files that still carry the fill-in marker, starting with the ones a website can't teach you. Poses, camera angles and light come with starter sets: keep what suits the brand and delete the rest. Each fact gets a source and a date, and `upkeep.md` in that folder is the weekly pass.
+
+## What you hand over
+- The filled brain: six to ten poses, two or three angles and lights the brand uses, and what is never done.
+- Per image: the filled prompt, the image, and the check result line by line. `examples/prompt-and-check.md` is a finished one.
+- Rejected images with the reason, so the prompt gets fixed instead of the picture.
+
+## If something is missing
+- No clean photo of the real product: stop and ask for one. A text description isn't enough to check against.
+- The image tool can't take a reference photo: use it for scenes without the product, and add the real product photo afterwards.
+- A detail can't be seen in the product photo (the back, the lining): don't show it.
+- The image shows a person: use a model the brand has agreed to, or an invented one that resembles nobody real.
 
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns).
+
 ```bash
-python3 company-brain/skills/company-brain/scripts/brain_scaffold.py make --kind product-visuals --out ./visuals-brain
-python3 company-brain/skills/company-brain/scripts/brain_scaffold.py check --kind product-visuals --dir ./visuals-brain
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/brain_scaffold.py check --kind product-visuals --dir templates/brain           # exit 1: lists what is still to fill in the empty layout
 ```
 
 ## Never
@@ -43,4 +58,10 @@ python3 company-brain/skills/company-brain/scripts/brain_scaffold.py check --kin
 - Write a fact into the brain without its source and date, or overwrite a fact a person confirmed without saying so.
 - Publish an image that shows the product differently from the real product photo.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `templates/brain/`: the empty layout. Copy it to where your team keeps files, or lay out a new one with `scripts/brain_scaffold.py make --kind product-visuals --out <new folder>`.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads first, and the starting schedule.
+- `examples/prompt-and-check.md`: a filled prompt, two attempts and their checks. Made up.
+- `scripts/`: `brain_scaffold.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists options.

@@ -1,0 +1,5 @@
+quote,who,source_type,link,date,type,theme
+"I spend Monday morning copying numbers into the board deck",ops lead A,call,call-12,2026-11-02,pain,monday reporting
+"Every Monday is spreadsheet day before the leadership sync",reviewer B,review,https://reviews.example/b,2026-11-10,pain,monday reporting
+"We tried a BI tool and nobody opened it",founder C,forum,https://forum.example/c,2026-11-15,failed solution,dashboards ignored
+"Can it work without our engineers?",cfo D,call,,2026-11-20,objection,needs engineers

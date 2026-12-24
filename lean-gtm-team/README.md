@@ -25,20 +25,20 @@ Each role's rules, what it never does and where a person decides are in [skills/
 bash lean-gtm-team/examples/run-example.sh
 ```
 
-It checks the team's starting job list (`skills/lean-gtm-team/templates/jobs.csv`): a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review.
+It runs every check in the skill on made-up sample files, starting with the job list: a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review. `skills/lean-gtm-team/examples/` shows what a finished result looks like.
 
 ## Use it
 
 1. Fill `skills/lean-gtm-team/templates/context.md`, or point the team at a [company-brain](../company-brain/) folder.
 2. Edit the job list with your owners, approvers and times, and run the lint again.
 3. Set up one role at a time in the agent app you use, test it on about ten records by hand, then schedule it.
-4. Run the checks from the GTM-OS root:
+4. Run the checks from the skill's folder (`cd lean-gtm-team/skills/lean-gtm-team`). They work as written on the sample files; put your own export in their place:
 
 ```bash
-python3 deal-desk/skills/deal-desk/scripts/deal_risk.py risk deals.csv                 # quiet and risky deals for the pipeline manager
-python3 deal-desk/skills/deal-desk/scripts/deal_risk.py brief deals.csv --target 250000 # the Monday report's starting point
-python3 signal-engine/skills/signal-engine/scripts/slop_check.py drafts/*.md                     # every email and post before it becomes a card
-python3 agent-teams/skills/agent-teams/scripts/schedule_check.py lint --jobs jobs.csv        # the team's schedule and approvers
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/deal_risk.py risk examples/open-deals.csv --today 2026-12-12                 # quiet and risky deals for the pipeline manager
+python3 scripts/deal_risk.py brief examples/open-deals.csv --target 150000 --today 2026-12-12   # the Monday report's starting point
+python3 scripts/slop_check.py examples/follow-up-email.md                                    # every email and post before it becomes a card
 ```
 
 ## Disclaimer

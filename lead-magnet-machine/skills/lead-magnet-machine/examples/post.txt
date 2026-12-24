@@ -1,0 +1,15 @@
+The renewal you miss is never the big one.
+
+It's the £400 a month tool someone set up in 2022, on a contract nobody filed, with a notice date that passed on a Sunday.
+
+Most teams track renewals in a calendar. That works until the person who keeps it leaves, and it only holds the contracts somebody remembered to add.
+
+What fixed it for the teams I work with was boring: pull the same few dates out of every contract, once, and let the sheet do the reminding.
+
+I put our set-up sheet together so you can copy it:
+- the dates worth pulling, and where they hide in the document
+- a tab that turns notice periods into reminder dates
+- the email we send suppliers when a date is missing
+- a one-page rule for who owns what
+
+It takes an afternoon for your first fifty contracts. Start with the ones nobody can find.

@@ -13,7 +13,7 @@
 | Bounce detection reads mailer-daemon messages | A provider that reports bounces another way (or silently drops mail) isn't caught | Watch the Dashboard bounce rate; mark `Bounced` by hand |
 | Threading needs reply-to-message support in your mail module | Without it, follow-ups arrive as separate emails with the same subject | Use Zoho's reply API or Gmail's `threadId`; otherwise accept separate emails |
 | Catch-all domains can't be verified | `catch-all` addresses may still bounce | Approve them with care; watch the bounce rate |
-| Free Make plan: 1,000 operations a month | Roughly 15 new sends a day plus follow-ups and reply checks | Lower the batch size or upgrade |
+| Free Make plan: 1,000 credits a month | Roughly 15 new sends a day plus follow-ups and reply checks | Lower the batch size or upgrade |
 | A same-name person can slip through | Early dedupe misses a different LinkedIn URL | Late dedupe on email |
 | A positive reply isn't a meeting | Reply and positive rates overstate real pipeline | Track `Meeting` yourself; the Dashboard shows the meeting rate |
 | The reply classifier can mislabel | An interested reply waits for you, or a neutral one is mislabelled | Only Positive + High confidence is written automatically; negatives are never written; uncertain replies stay `Replied` for you |

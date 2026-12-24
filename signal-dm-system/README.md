@@ -21,18 +21,20 @@ Each role's rules, what it never does and where a person decides are in [skills/
 bash signal-dm-system/examples/run-example.sh
 ```
 
-It checks the team's starting job list (`skills/signal-dm-system/templates/jobs.csv`): a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review.
+It runs every check in the skill on made-up sample files, starting with the job list: a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review. `skills/signal-dm-system/examples/` shows what a finished result looks like.
 
 ## Use it
 
 1. Fill `skills/signal-dm-system/templates/context.md`, or point the team at a [company-brain](../company-brain/) folder.
 2. Edit the job list with your owners, approvers and times, and run the lint again.
 3. Set up one role at a time in the agent app you use, test it on about ten records by hand, then schedule it.
-4. Run the checks from the GTM-OS root:
+4. Run the checks from the skill's folder (`cd signal-dm-system/skills/signal-dm-system`). They work as written on the sample files; put your own export in their place:
 
 ```bash
-python3 linkedin-outbound/skills/linkedin-outbound/scripts/lead_tracker.py check --tracker leads.csv --never never.csv
-python3 signal-engine/skills/signal-engine/scripts/draft_gate.py check dm.txt --type linkedin --proof proof.md
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/lead_tracker.py check --tracker examples/leads.csv --never examples/never.csv --waits 3,4,7 --today 2026-12-21   # who is due on day 3, 7 and 14; reused angles; never-contact
+python3 scripts/draft_gate.py check examples/dm.txt --type linkedin --proof examples/proof.md      # length, one question, no link, no unsourced figure
+python3 scripts/draft_gate.py check examples/invite-note.txt --type note                           # an invite note: under 200 characters
 ```
 
 ## Disclaimer

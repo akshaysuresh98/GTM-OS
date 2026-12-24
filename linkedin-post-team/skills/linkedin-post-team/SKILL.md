@@ -1,15 +1,17 @@
 ---
 name: linkedin-post-team
-description: "Seven agents that write LinkedIn posts the way a newsroom would: a researcher that finds posts far above their author's usual, a breakdown agent that labels every line of a winner, an opening writer with named frameworks, a ghostwriter in the author's voice, an editor with an AI-tells checklist, a designer and an analyst that ranks posts by booked calls, with a swipe file, opening bank and post tracker. Use when someone wants posts that book calls rather than collect impressions."
+description: "Use when someone wants LinkedIn posts that bring calls rather than impressions: finding posts far above their author's usual, breaking a winner down line by line, writing openings with named frameworks, ghostwriting in the author's voice, editing out machine-writing tells, briefing the visual, and ranking posts by booked calls with a swipe file and tracker. For a simple weekly posting rhythm use linkedin-content-team; to turn commenters into leads use lead-magnet-machine."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # LinkedIn post team
 
 Seven agents pass a post from research to the analyst, and the author checks and approves each step. Posts are judged by the calls they book, then leads, then comments.
+
+**Use another skill when:** you want a lighter weekly rhythm with comment handling (linkedin-content-team), or giveaways and commenter tiers are the point (lead-magnet-machine).
 
 ## Start by asking
 1. Whose voice: paste their best posts, their words, the words they never use, and their own numbers.
@@ -37,7 +39,7 @@ Seven agents pass a post from research to the analyst, and the author checks and
 - Fills the swipe file: opening framework, visual format, promise, the reason it works said simply (an insight or a hot topic it rides), and the shape (characters, lines, list markers). Lists questions and objections that repeat in the comments, word for word. Never reuses the author's personal numbers.
 
 ### Opening writer
-- Labels every opening with a framework (proof by proximity, teach the workflow, giving away your system, a solo result, new tool new job, a reluctant secret, calling out the problem, or a classic direct-response one) and builds from buyer words in the opening bank, each with its source.
+- Writes ten, keeps three. Labels every opening with a framework from `references/openings.md` (proof by proximity, teach the workflow, giving away your system, a solo result, new tool new job, a reluctant secret, calling out the problem, or a classic direct-response one) and builds from buyer words in the opening bank, each with its source.
 
 ### Ghostwriter
 - Roughly a screen of text over a couple of dozen short lines, mostly brief sentences with one thought each, addressed to the reader directly; mention the tool once, only after the method is clear. Back every insight with a real source, keep every item on topic, and avoid repeating a charged word. Put the trigger word on the image and make sure the DM automation isn't already using it.
@@ -52,18 +54,36 @@ Seven agents pass a post from research to the analyst, and the author checks and
 ### Analyst
 - Updates the tracker for the past month (views, comments, reactions, leads, replies, and calls traced back through the giveaway link). Repeat what produced calls, keep what produced leads but not calls with a fresh hook, drop what produced few leads, quoting the figure each time. Notes which structures and images performed and which buyer phrases recurred. Leaves posts and DM automations untouched.
 
-## Checks
-```bash
-python3 growth-plays/skills/growth-plays/scripts/content_numbers.py outliers --items niche-posts.csv --x 3 --days 14 --min-accounts 1
-python3 signal-engine/skills/signal-engine/scripts/slop_check.py draft.md
-python3 growth-plays/skills/growth-plays/scripts/content_numbers.py calls --items post-tracker.csv
-```
+## What you hand over
+- Per post: the breakdown it learned from, ten openings with their framework, the draft, the editor's changes and the visual brief, each waiting for a yes. `examples/breakdown-and-openings.md` is a finished one.
+- The swipe file, opening bank and tracker, up to date.
+- Weekly: repeat, new hook, or drop, with the number behind each.
 
-## Files
-- `templates/opening-bank.csv`, `templates/swipe-file.csv`, `templates/post-tracker.csv`: the shared tables.
+## If something is missing
+- The author's usual isn't known: take the median comments of their last ten posts. Fewer than five posts, skip them.
+- Calls can't be traced to a post: ask callers what they read, and rank on leads until links carry a name.
+- An opening has no buyer words behind it: label it "ours, untested".
+- The editor's change would alter a fact or the chosen opening: ask, don't change it.
+
+## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns). `--today` is there only because the sample dates are fixed, so leave it off for your own files.
+
+```bash
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/content_numbers.py outliers --items examples/niche-posts.csv --x 3 --days 14 --min-accounts 1 --today 2026-12-21
+python3 scripts/slop_check.py examples/draft.md
+python3 scripts/content_numbers.py calls --items examples/post-tracker.csv
+```
 
 ## Never
 - Post, or change a DM automation, without the author's yes.
 - Paraphrase a quoted post or comment, or present another author's numbers as ours.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `references/openings.md`: eight opening frameworks with the shape, an example and when each one fails.
+- `templates/opening-bank.csv`, `templates/swipe-file.csv`, `templates/post-tracker.csv`: the shared tables.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads first, and the starting schedule.
+- `examples/`: a breakdown with openings, a draft, niche posts and a tracker. All made up.
+- `scripts/`: `content_numbers.py`, `slop_check.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

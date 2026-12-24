@@ -25,23 +25,24 @@ Each role's rules, what it never does and where a person decides are in [skills/
 bash marketing-lead-team/examples/run-example.sh
 ```
 
-It checks the team's starting job list (`skills/marketing-lead-team/templates/jobs.csv`): a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review.
+It runs every check in the skill on made-up sample files, starting with the job list: a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review. `skills/marketing-lead-team/examples/` shows what a finished result looks like.
 
 ## Use it
 
 1. Fill `skills/marketing-lead-team/templates/context.md`, or point the team at a [company-brain](../company-brain/) folder.
 2. Edit the job list with your owners, approvers and times, and run the lint again.
 3. Set up one role at a time in the agent app you use, test it on about ten records by hand, then schedule it.
-4. Run the checks from the GTM-OS root:
+4. Run the checks from the skill's folder (`cd marketing-lead-team/skills/marketing-lead-team`). They work as written on the sample files; put your own export in their place:
 
 ```bash
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py verdict --results results.csv --target-cpa 40 --spend-gate 80   # paid ads desk
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py funnel --ads funnel.csv                                         # where the funnel breaks
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py memo --results results.csv --target-cpa 40 --spend-gate 80 --plan 9000 --spend-to-date 9800
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py guard --mer 3.1 --mer-floor 3.0 --cac 52 --cac-target 55       # Thursday check, before any push
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py pages --pages pages.csv                                        # landing pages desk
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py fading --weekly weekly.csv                                     # angles to replace
-python3 signal-engine/skills/signal-engine/scripts/slop_check.py draft.md                                                         # any copy before review
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/ad_decision.py verdict --results examples/ads-results.csv --target-cpa 40 --spend-gate 80      # paid ads desk
+python3 scripts/ad_decision.py funnel --ads examples/ads-funnel.csv                                         # where the funnel breaks
+python3 scripts/ad_decision.py memo --results examples/ads-results.csv --target-cpa 40 --spend-gate 80 --plan 600 --spend-to-date 730
+python3 scripts/ad_decision.py guard --mer 3.1 --mer-floor 3.0 --cac 52 --cac-target 55       # Thursday check, before any push
+python3 scripts/ad_decision.py pages --pages examples/lp-pages.csv                           # exit 1: the sample pages don't match their stage
+python3 scripts/ad_decision.py fading --weekly examples/ads-weekly.csv     # exit 1: one angle is wearing out
+python3 scripts/slop_check.py examples/monday-review.md                                      # any copy before review
 ```
 
 ## Disclaimer

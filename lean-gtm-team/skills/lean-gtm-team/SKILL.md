@@ -1,15 +1,17 @@
 ---
 name: lean-gtm-team
-description: "Seven working agents plus a coordinating chief of staff for a small B2B team (prospecting, founder content, call follow-up, proposals, pipeline nudges, competitor notes, CRM upkeep). Each piece of work becomes a card on a single review board, and only cards a person marks approved reach a buyer or the CRM. Use when a small B2B team wants a full GTM team of agents on a schedule, a nightly CRM check, a Monday pipeline report or same-day proposals."
+description: "Use when a small B2B team wants agents to cover most of its go-to-market with one review board: prospecting, founder posts, call notes and follow-ups, same-day proposals, nudges on stalled deals, weekly competitor notes, a nightly CRM check and a Monday pipeline report, coordinated by a chief of staff. For outbound alone use icp-to-call-team; for two people running outbound and content use two-person-gtm-stack; for an assistant per teammate use team-os-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # Lean GTM team
 
 A small B2B team rarely has people for every go-to-market job, so seven agents cover them and a coordinating agent keeps them on a timetable. Their output arrives as cards on a single board split into waiting and approved; nothing leaves the board or touches the CRM until it is approved.
+
+**Use another skill when:** the gap is only new meetings (icp-to-call-team), marketing channels and spend (marketing-lead-team), or each teammate should have their own assistant (team-os-brain).
 
 ## Start by asking
 1. What is the product, who buys it, what does it cost, and who are the main competitors?
@@ -33,7 +35,7 @@ A small B2B team rarely has people for every go-to-market job, so seven agents c
 ### Chief of staff
 - Starts each agent when its schedule says, and the sales assistant after every call.
 - Inspects work before it reaches the board: is the source named, are the approval rules met, is anything blank? Returns it to the agent with the gap named and never patches the gap itself.
-- Each card holds one job: which agent made it, the account or deal, the kind of work, the draft and where its facts came from.
+- Each card holds one job, on `templates/card.md`: which agent made it, the account or deal, the kind of work, the draft and where its facts came from.
 - Keeps any account to a single agent at a time. Two failures on one job in a row halt that agent until a person looks.
 - Morning summary: what ran, what waits for approval by type, what was sent back and why, what is blocked on what.
 
@@ -67,16 +69,36 @@ A small B2B team rarely has people for every go-to-market job, so seven agents c
 - Overnight it looks for likely duplicate records (a shared email, domain or phone counts as strong; similar first names with the same surname and company count as weak, and two weak hints are needed), deals lacking a value, owner or expected close, and open deals whose close date has passed. For every pair it suggests which record survives (most activity, otherwise the older one) and what moves across, never letting an empty value replace a filled one. One person showing at two employers means they moved jobs; it is not a duplicate.
 - Monday: total and weighted pipeline, stages, stuck deals, the forecast for this month, next month and the quarter, and five to eight actions. With no probabilities in the CRM, use stage defaults and say so.
 
+## What you hand over
+- The board: one card per piece of work, waiting or approved, each with its source. `examples/board-and-report.md` shows a day's cards and a Monday report.
+- Each morning: what ran, what waits by type, what was sent back and why.
+- Each Monday: pipeline, stuck deals, forecast and five to eight actions.
+- Each night: proposed CRM fixes, never applied without a yes.
+
+## If something is missing
+- No call recording: ask the rep for three lines after the call. A follow-up isn't drafted from the calendar title.
+- No price list: the proposal goes on the board without a price, marked as a question.
+- No probabilities per stage in the CRM: use stage defaults and say so on the report.
+- Cards wait more than two days: tell the approver the count and the oldest, and stop making new cards of that type.
+
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns). `--today` is there only because the sample dates are fixed, so leave it off for your own files.
+
 ```bash
-python3 deal-desk/skills/deal-desk/scripts/deal_risk.py risk deals.csv                 # quiet and risky deals for the pipeline manager
-python3 deal-desk/skills/deal-desk/scripts/deal_risk.py brief deals.csv --target 250000 # the Monday report's starting point
-python3 signal-engine/skills/signal-engine/scripts/slop_check.py drafts/*.md                     # every email and post before it becomes a card
-python3 agent-teams/skills/agent-teams/scripts/schedule_check.py lint --jobs jobs.csv        # the team's schedule and approvers
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/deal_risk.py risk examples/open-deals.csv --today 2026-12-12                 # quiet and risky deals for the pipeline manager
+python3 scripts/deal_risk.py brief examples/open-deals.csv --target 150000 --today 2026-12-12   # the Monday report's starting point
+python3 scripts/slop_check.py examples/follow-up-email.md                                    # every email and post before it becomes a card
 ```
 
 ## Never
 - Let any email, post, proposal or CRM write happen before its card is approved.
 - Invent a signal, number, price or customer name; a card with no source goes back.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `templates/card.md`: one card on the board.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads first, and the starting schedule.
+- `examples/`: a day's cards, a Monday report, a follow-up email and a deal export. All made up.
+- `scripts/`: `deal_risk.py`, `slop_check.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

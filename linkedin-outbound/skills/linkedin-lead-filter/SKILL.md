@@ -1,9 +1,9 @@
 ---
 name: linkedin-lead-filter
-description: Clean, deduplicate, qualify and prioritise LinkedIn prospects using a documented ICP rubric and sourced buying signals. Use for prospect CSV intake and lead scoring.
+description: "Use when a list of LinkedIn prospects (a Sales Navigator, CRM or data-provider export) needs cleaning, deduplicating, screening against customers and opt-outs, scoring for company fit, role fit and dated buying signals, and ranking for review. It prepares the queue; to write the messages use linkedin-draft-outreach, and to run the whole motion use linkedin-sdr-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -17,8 +17,8 @@ Turn an authorised prospect export into a transparent, prioritised review queue.
 2. Normalise names, domains, titles, locations and profile URLs. Deduplicate on stable identifiers.
 3. Apply hard suppression first: opt-outs, excluded accounts, customers where excluded, competitors, conflicting active opportunities, duplicate people and contacts inside the agreed cooldown.
 4. Score **company ICP fit** and **persona fit** separately using the campaign's documented rubric. Never invent a scoring criterion.
-5. Research buying signals using `linkedin-sdr-team/references/buying-signals.md`. Each signal needs a source URL, event date, evidence confidence and factual summary.
-6. Use `linkedin-sdr-team/scripts/signal_score.py` for freshness-adjusted signal scoring. Do not confuse signal strength with ICP fit or buying intent.
+5. Research buying signals using `references/buying-signals.md`. Each signal needs a source URL, event date, evidence confidence and factual summary.
+6. Use `scripts/signal_score.py` for freshness-adjusted signal scoring. Do not confuse signal strength with ICP fit or buying intent.
 7. Rank qualified leads only after the campaign owner approves dimension weights. Explain exclusions and low-confidence records.
 8. Sample-check the top, middle and bottom of the ranked list against original evidence.
 
@@ -28,11 +28,38 @@ Preserve original columns and add: `fit_score`, `persona_score`, `signal_score_0
 
 ## Scoring guidance
 
+If the campaign has no rubric yet, propose this one, have the campaign owner approve it, and keep it fixed for the batch:
+
+| Company fit | Points | Persona fit | Points |
+|---|---:|---|---:|
+| Industry on the ICP list | 30 | Owns the problem (title answers for it) | 50 |
+| Size and stage in range | 25 | Reports to the owner, or leads the team that has it | 25 |
+| Country you can sell to | 20 | Function matches | 25 |
+| Business model matches | 15 | Seniority you can start a conversation with | 25 |
+| No disqualifier found | 10 | Title confirmed on a source in the last 12 months | 0, or hold the record if not |
+
+Count one of the first two persona rows, never both, so the most a person can score is 100. An unknown is 0 with a note, never a guess.
+
+
 - Company fit: documented industry, size, stage, geography and business-model criteria.
 - Persona fit: role, seniority, function, buying-group relevance.
 - Signal score: evidence-backed, freshness-adjusted events only.
 - Confidence: high / medium / low, with low-confidence signals excluded from personalisation.
 - Missing evidence is not a positive signal. Do not award points for guessed intent.
+
+## Run the signal score
+
+```bash
+python3 scripts/signal_score.py examples/signal-evidence.csv --as-of 2026-12-21 --out /dev/null   # give --out a real file; leave --as-of off for today
+```
+
+It keeps the strongest signal of each type, fades it by age, ignores rows with no link, no date or low confidence, and returns 0 to 100 per prospect. `examples/filtered-queue.md` shows a finished queue with its exclusions.
+
+## If something is missing
+
+- No customer, open-deal or opt-out list: rank nothing for outreach. Return the cleaned list marked "not screened" and ask for it.
+- Two rows could be the same person (same name and company, different links): put both in a review list. Don't merge on a guess.
+- No signal found: the record stays, ranked on fit alone, with "no signal" in the reason.
 
 ## Guardrails
 

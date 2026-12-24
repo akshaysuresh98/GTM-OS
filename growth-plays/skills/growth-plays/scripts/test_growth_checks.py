@@ -114,6 +114,7 @@ class SeoChecks(unittest.TestCase):
         self.assertRegex(r.stdout, r"winter-buying: .*seasonal: likely")
         r = run("seo_checks.py", "robots", "--robots", str(D / "robots.txt"))
         self.assertRegex(r.stdout, r"PerplexityBot .*BLOCKED")
+        self.assertRegex(r.stdout, r"ChatGPT-User +user ")   # fetches for a person; may ignore robots.txt
 
     def test_cannibal_clusters_titles(self):
         self.assertIn('QUERY "spend cube": 2 pages', run("seo_checks.py", "cannibal", "--pairs", str(D / "seo-pairs.csv")).stdout)

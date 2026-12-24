@@ -14,4 +14,4 @@ mkdir -p .claude/skills && cp -r awareness-funnel-map/skills/* .claude/skills/  
 cp -r awareness-funnel-map/skills/* ~/.claude/skills/                                 # every project
 ```
 
-Other agents that read `SKILL.md` folders can load the same folder. The checks it runs live in [growth-plays](../../growth-plays/), [agent-teams](../../agent-teams/), [signal-engine](../../signal-engine/) and [deal-desk](../../deal-desk/), so install those too.
+Other agents that read `SKILL.md` folders can load the same folder. The skill carries its own checks and sample files, so this one folder is all you need.

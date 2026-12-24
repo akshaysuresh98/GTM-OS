@@ -41,3 +41,20 @@ Do not enable live sends, CRM writes, scheduled jobs, external integrations or p
 | Skill headers | 36 `SKILL.md` headers (35 generated modules and `linkedin-sdr-team`) and one template header had an unquoted colon in the description, so a YAML parser rejected them. Claude Code still loads such a skill but with no description, so it would not trigger; claude.ai uploads refuse it. | Descriptions are quoted. A new CI step, `.github/scripts/frontmatter_check.py`, fails on any header a skill loader would reject. |
 | Signal Engine | An unused variable in `draft_gate.py` and an unused import in its tests. | Removed; tests still pass. |
 | Everything else | All ten Python test suites, all module examples, compile, and source-library validation pass. No outside source names, private-only skills or private workflows are present. | None needed. |
+
+## Skills audit, 2026-12-24
+
+**Scope:** 57 skills, every one except the job search CRM. Each was read in full, installed alone in an empty folder, and had every command it prints run there.
+
+| Area | Finding | Change |
+|---|---|---|
+| Installed alone | 38 of the 50 skills that are meant to work alone failed: their commands or links pointed at files in another module. | Each skill carries its own copy of the checks and references it uses. `.github/shared-files.json` lists the copies, `sync_shared.py` keeps them equal to the original, and `standalone_check.py` installs each skill alone and runs its commands. Both run in CI. |
+| Promises | About a dozen skills promised something they did not contain, such as score weights, signal windows, an offer file or the eight opening questions. | The missing part was written, and each of the 35 generated modules has a finished, made-up example. |
+| Their own checks | Some advice failed the module's own checks: a day 3, 7 and 14 follow-up rhythm, first messages of 75 to 100 words against a 300-character limit, and invite notes against a rule for exactly one question. | `lead_tracker.py` takes `--waits`, `draft_gate.py` has a `note` type, and the advice matches the checks. |
+| Neighbours | Several skills answered to the same request. | Descriptions say when to use the skill, and each generated module has a "Use another skill when" section. The README has a chooser table. |
+| Missing data | Most skills did not say what to do without a tool or a number. | Each generated module has an "If something is missing" section. |
+| Facts | Out of date or wrong: how long the Meta Ad Library keeps ended ads, FAQ rich results in Google Search, what Google-Extended controls, which AI fetchers follow robots.txt, and the Make API limits per plan. | Corrected against each company's own pages in December 2026. |
+
+Five skills needed nothing: deal-desk, campaign-dashboard, source-library, linkedin-sdr-onboard and the investor-outreach entry skill.
+
+**Not tested:** a live agent working through each skill from start to finish, and any connected LinkedIn, ad, search or email account. LinkedIn's own help pages could not be read, so the invite note limit comes from a third-party help page and the skills say to check it.

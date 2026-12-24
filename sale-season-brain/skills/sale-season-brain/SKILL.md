@@ -1,15 +1,17 @@
 ---
 name: sale-season-brain
-description: "One playbook for a big sale season that ads, email, site, offer and support all work from: the sale kept in its own campaign while evergreen ads keep their share, day-one ads, a rule for giving winners their own ad sets, budget pacing, the deepest discounts kept for email, the same offer and stock wording everywhere, how prospecting ads switch after the sale, and guardrails checked before each push. Use when a store prepares its biggest sale of the year."
+description: "Use when a store plans its biggest sale (Black Friday, a launch week, a seasonal sale) and ads, email, site and support must agree: one playbook with starting rules for campaigns, day-one ads, winners, budget steps, email-only discounts, offer wording, guardrails and ending the sale. For agents that research and build the sale ads use sale-season-ad-team; outside a sale use ecom-growth-desk."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # Sale season brain
 
 Big sales go wrong between teams: ads advertise an offer the website doesn't carry, the inbox and the ad account undercut each other on discounts, a winning ad is switched off by a stock-out. Every team reads the same file before acting.
+
+**Use another skill when:** you need the ads researched and built (sale-season-ad-team), or it's an ordinary week (ecom-growth-desk, paid-ads-brain).
 
 ## Start by asking
 1. Sale dates, and how much spend stays on evergreen campaigns?
@@ -26,18 +28,33 @@ Big sales go wrong between teams: ads advertise an offer the website doesn't car
 ## Role rules
 ### Media buyer agent
 - Checks the guardrails before every push; a failed check holds the push.
-- Moves a picking-up ad into its own ad set (moving and still ads apart) only on a yes.
+- Moves a picking-up ad into its own ad set (moving and still ads apart) by the rule in `winners/winners.md`, only on a yes.
 
 ### Offer agent
 - Keeps one wording for offer, guarantee and stock across ads, site, email and support; flags any product under its stock minimum before it is pushed.
 
 ## The brain
-`templates/brain/` holds the empty layout (made with the brain scaffold, kind `sale-season`). Fill the files that still carry the fill-in marker, starting with the ones a website can't teach you. Each fact gets a source and a date, and `upkeep.md` in that folder is the weekly pass.
+`templates/brain/` holds the layout. Copy it, then fill the files that still carry the fill-in marker, starting with the ones a website can't teach you. Most files come with starting rules; change them to fit last season's numbers and write down why. Each fact gets a source and a date, and `upkeep.md` in that folder is the weekly pass.
+
+## What you hand over
+- The filled playbook, agreed by whoever runs ads, email, site and support, before the first budget step.
+- Each day of the season: the guard result, the proposed moves and one line per team. `examples/sale-day.md` is a finished one.
+- The day after: what still names the sale, and three lessons for next season.
+
+## If something is missing
+- No numbers from last season: use this quarter's evergreen return as the floor, start smaller, and say the floor is a guess.
+- Stock isn't updated daily: treat any product you can't confirm as under its minimum. It isn't pushed.
+- Two teams show different offer wording: hold the push until one wording is on file and live everywhere.
+- Nobody named to approve on a weekend: name them now. A sale without an approver runs at yesterday's budget.
 
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns).
+
 ```bash
-python3 company-brain/skills/company-brain/scripts/brain_scaffold.py make --kind sale-season --out ./sale-brain
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py guard --mer 3.1 --mer-floor 3.0 --cac 52 --cac-target 55 --stock 900 --stock-min 250
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/brain_scaffold.py check --kind sale-season --dir templates/brain           # exit 1: lists what is still to fill in the empty layout
+python3 scripts/ad_decision.py guard --mer 3.1 --mer-floor 3.0 --cac 52 --cac-target 55 --stock 900 --stock-min 250
+python3 scripts/ad_decision.py guard --mer 2.8 --mer-floor 3.0 --cac 52 --cac-target 55 --stock 180 --stock-min 250   # exit 1: two guardrails fail, so the push waits
 ```
 
 ## Never
@@ -45,4 +62,10 @@ python3 growth-plays/skills/growth-plays/scripts/ad_decision.py guard --mer 3.1 
 - Write a fact into the brain without its source and date, or overwrite a fact a person confirmed without saying so.
 - Push spend while any guardrail fails.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `templates/brain/`: the empty layout. Copy it to where your team keeps files, or lay out a new one with `scripts/brain_scaffold.py make --kind sale-season --out <new folder>`.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads first, and the starting schedule.
+- `examples/sale-day.md`: one day of the season, from the guard to each team's line. Made up.
+- `scripts/`: `brain_scaffold.py`, `ad_decision.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists options.

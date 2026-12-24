@@ -4,6 +4,8 @@ description: Build, test and operate the weekday sender that emails approved row
 ---
 # Send and stop on reply
 
+`TOOLKIT` below is the `investor-outreach` folder of GTM-OS in the workspace. If it isn't there, start with the `investor-outreach` skill, which says how to get it. The approval and spending rules there apply here too.
+
 The contract: `TOOLKIT/docs/sheet.md`, section "What the sender picks each run".
 
 ## Build (Make)
@@ -20,7 +22,7 @@ One scenario, weekdays at `send.local_time` in the recipients' timezone. Convert
 - Put a **"recipient exists"** filter before every send module. Otherwise an empty search still passes one empty bundle, and the send fails with "Empty recipients".
 - Write timestamps as `formatDate(now; "YYYY-MM-DD HH:mm")`.
 - Zoho "Make an API call": use `/accounts/{id}/messages/view`, with no `/api/` prefix.
-- Make's API allows about 30 calls a minute. On "Too Many Requests", wait about 60s and retry once.
+- Make's API limit depends on the plan: 60 calls a minute on Core, 120 on Pro, 240 on Teams, 1,000 on Enterprise (checked December 2026). On "Too Many Requests" (429), wait about 60s and retry once.
 
 ## Before the first real send
 

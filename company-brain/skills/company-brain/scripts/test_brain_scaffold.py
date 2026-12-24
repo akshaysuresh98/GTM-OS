@@ -20,6 +20,19 @@ class Scaffold(unittest.TestCase):
                 self.assertNotIn("MISSING", r.stdout)
             self.assertEqual(run("make", "--kind", "abm", "--out", f"{d}/abm").returncode, 2)
 
+    def test_shipped_layouts_match(self):
+        """The empty brain each module ships is exactly what `make` writes for its kind."""
+        root = S.parents[4]
+        shipped = {k: root / f"{k}-brain/skills/{k}-brain/templates/brain" for k in KINDS}
+        with tempfile.TemporaryDirectory() as d:
+            for k, folder in shipped.items():
+                if not folder.is_dir():
+                    continue  # the skill was installed on its own
+                run("make", "--kind", k, "--out", f"{d}/{k}")
+                made = {p.relative_to(f"{d}/{k}"): p.read_text() for p in Path(f"{d}/{k}").rglob("*") if p.is_file()}
+                here = {p.relative_to(folder): p.read_text() for p in folder.rglob("*") if p.is_file()}
+                self.assertEqual(here, made, f"{k}: run brain_scaffold.py make --kind {k} --out {folder} --force")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,3 @@
+campaign,ad_set,ad_name,concept,hypothesis,variable,format,feed_ratio,story_ratio,enhancements,multi_advertiser,utm,start_time,floor
+TEST-Q1,AS1,TEST-Q1_AS1_hours_v1,six hours,ops leads buy time back,hook,video,4:5,9:16,off,off,utm_source=meta,2026-12-23T00:00:00+05:30,40
+TEST-Q1,AS2,TEST-Q1_AS2_board_v1,board report,finance feels board pressure,hook,video,4:5,9:16,off,off,utm_source=meta,2026-12-23T00:00:00+05:30,40

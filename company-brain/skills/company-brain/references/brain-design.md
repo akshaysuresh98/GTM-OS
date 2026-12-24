@@ -52,7 +52,7 @@ When several agents and people work from one brain, a few files carry the day-to
 - `memory/latest.md` and `memory/feed.md`: what is happening now, and one line per team event (the morning brief reads the last day of the feed).
 - `decisions/`: each decision with its reason and source, so no agent reopens it as new.
 - `context/refusals.md`: drafts people rejected or rewrote, in their words; a reason that repeats three times becomes a rule.
-- Deals stay in the CRM (or the sheet that stands in for it). Agents read a daily export, such as the one [deal-desk](../../../../deal-desk/) uses, and never keep their own copy.
+- Deals stay in the CRM (or the sheet that stands in for it). Agents read a daily export, such as the one `deal-desk` uses, and never keep their own copy.
 
 **One name per company everywhere.** Every file uses the same company name and domain, so an agent can walk from a signal to a person to a past call without guessing.
 
@@ -62,7 +62,7 @@ When several agents and people work from one brain, a few files carry the day-to
 
 **After every call.** Update the deal, record any decision with its reason and the call link, add one feed line, and quote the buyer exactly.
 
-The team shapes that use these files are in [agent-teams](../../../../agent-teams/).
+The team shapes that use these files are in `agent-teams`.
 
 ## Staying accurate
 - Owners and review dates on every file; `brain.py check` and `brain.py review` weekly. The review is the brain's dashboard: each file sourced, partial or empty; guesses (rows with no source), which should be zero before agents run unattended; active rules; teams and agents reading, and any live agent that skips the rules or has not read the brain lately.

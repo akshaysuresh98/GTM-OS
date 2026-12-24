@@ -1,15 +1,17 @@
 ---
 name: lead-magnet-machine
-description: "An inbound LinkedIn system in six steps: learn the business once (who buys, how you're positioned, who you compete with, why deals were won or lost), watch what buyers already engage with, turn standout posts into reusable building blocks (an insight or a timely topic, each with its evidence), write the post and the giveaway from one building block, brief a visual that shows the giveaway's depth with the trigger word on it, then tier every commenter and send the resource, replies, meeting prep and follow-ups. Use when a team wants a steady flow of inbound leads from LinkedIn giveaways."
+description: "Use when a team wants inbound leads from LinkedIn giveaway posts: comment-a-keyword posts, choosing or building the giveaway, turning standout posts into reusable ideas, briefing the visual, sorting commenters into tiers, or drafting the DMs and follow-ups after a post. For weekly posting without giveaways use linkedin-content-team or linkedin-post-team; for cold LinkedIn DMs use signal-dm-system."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # Lead magnet machine
 
 Posts that bring leads are built, not improvised: from what buyers already read, from a real insight or a timely topic with its evidence, and from a giveaway worth asking for. Commenters are tiered before anyone gets a message.
+
+**Use another skill when:** most posts give nothing away and the goal is steady posting (linkedin-content-team) or posts judged by booked calls (linkedin-post-team), or you're writing to people who never commented (signal-dm-system).
 
 ## Start by asking
 1. Who is the ICP, and who are the competitors?
@@ -28,25 +30,40 @@ Posts that bring leads are built, not improvised: from what buyers already read,
 
 ## Role rules
 ### Business model
-- ICP, positioning and competitors from the site and the CRM, corrected by a person.
+- ICP, positioning, competitors, and why deals were won and lost, from the site and the CRM, one line each with its source, corrected by a person before anything else runs.
 
 ### Scanner
-- Posts far above their author's usual comment count, on your topics, read by people like your buyers.
+- Posts at three times their author's usual comment count or more, from the last month, on your topics, read by people like your buyers. Skips giveaways you couldn't match and stories that aren't yours to tell.
 
 ### Content analyst
-- Each standout post becomes a building block: the insight or timely topic, its evidence, and the shape that made it work.
+- Each standout post becomes a building block on the card in `references/building-blocks.md`: the insight or timely topic, its evidence, and the shape that made it work. No evidence, no block.
 
 ### Writer and visual
-- One building block per post; the giveaway is built first; the visual shows its depth and carries the trigger word.
+- One building block per post; the giveaway is built first and passes the giveaway test; the visual shows its depth and carries the trigger word, which the post's text never asks for.
 
 ### Commenter desk
-- Tiers each commenter by role and company; tier one and two get the resource and one question; meeting prep and follow-ups for those who reply.
+- Tiers each commenter by role and company with the written rule; everyone who asked gets the resource; tier one and two also get one question. Two follow-ups at most, a day apart, stopped by any reply. The booking link goes only to people who fit and have shown interest. A prep note for each call.
+
+## What you hand over
+- Per post: the building block it came from, the finished giveaway, the post, the visual brief with its trigger word, and the DM for each tier. `examples/one-post.md` is a finished set.
+- After the post: the commenter table with tier and reason, tier one first, and drafts waiting for a yes.
+- A half-page prep note for each call booked from the post.
+
+## If something is missing
+- Nothing real to give away yet: build the giveaway first. Don't write the post around something that doesn't exist.
+- A commenter's role or company isn't public: tier three, resource only. Don't guess them up a tier.
+- The insight has no source: turn it into the author's own experience if that is true, or drop it.
+- Messages to non-connections are closed: reply under the comment and invite them to connect; don't send the same reply to everyone.
 
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns). `--today` is there only because the sample dates are fixed, so leave it off for your own files.
+
 ```bash
-python3 growth-plays/skills/growth-plays/scripts/content_numbers.py outliers --items posts.csv
-python3 signal-engine/skills/signal-engine/scripts/draft_gate.py check dm.txt --type linkedin --proof proof.md
-python3 signal-engine/skills/signal-engine/scripts/slop_check.py post.txt
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/content_numbers.py outliers --items examples/niche-posts.csv --x 3 --days 30 --min-accounts 1 --today 2026-12-21   # posts far above their author's usual
+python3 scripts/draft_gate.py check examples/post.txt --type post --proof examples/proof.md
+python3 scripts/draft_gate.py check examples/dm-tier1.txt --type reply --proof examples/proof.md
+python3 scripts/slop_check.py examples/post.txt
 ```
 
 ## Never
@@ -54,4 +71,10 @@ python3 signal-engine/skills/signal-engine/scripts/slop_check.py post.txt
 - Write a fact into the brain without its source and date, or overwrite a fact a person confirmed without saying so.
 - Reuse another author's personal numbers or story.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `references/building-blocks.md`: the building-block card, the giveaway test, the post shape, the visual brief, the tiers and the messages.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads, and the starting schedule.
+- `examples/`: niche posts and one giveaway post from building block to call prep. All made up.
+- `scripts/`: `content_numbers.py`, `draft_gate.py` (uses `slop_check.py`), `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

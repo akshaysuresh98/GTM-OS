@@ -1,6 +1,6 @@
 # Seven growth plays
 
-Each play follows the same one-page shape: when to pick it, what starts it, who it reaches and who it never reaches, the steps, where a person decides, what to measure, the guardrails and when to stop. Give every play a `play_id` and keep it on every record it touches, so its results can be read apart from everything else (see [campaign-dashboard](../../../../campaign-dashboard/)). Build every play on a shared [company-brain](../../../../company-brain/).
+Each play follows the same one-page shape: when to pick it, what starts it, who it reaches and who it never reaches, the steps, where a person decides, what to measure, the guardrails and when to stop. Give every play a `play_id` and keep it on every record it touches, so its results can be read apart from everything else (see `campaign-dashboard`). Build every play on a shared `company-brain`.
 
 ## 1. Lead magnet loop with commenter tiers (`play_id` GP1)
 - **Pick it when** the founder or team posts on LinkedIn and wants conversations, not only reach.
@@ -36,7 +36,7 @@ Each play follows the same one-page shape: when to pick it, what starts it, who 
 - **Pick it when** AI assistants cite videos for your buyers' questions and you can film.
 - **Starts with** a question list built once, one video per top question, and a weekly citation check.
 - **Reaches** buyer questions from calls, tickets, search terms and forums, each with its source (unsourced ones marked as guesses). Drop questions the product can't answer honestly.
-- **Steps:** one video per question: the title is the question, a one-sentence answer in the first minute, four to six parts. Script only claims the company supplied. Fix the auto-captions (product and people names), add chapters and a plain description with page links. List channels already cited for competitors and draft short pitches for a person to send. Each week, ask each assistant every question three times in a fresh chat and log who is named ([signal-engine](../../../../signal-engine/)'s `answer_share.py`).
+- **Steps:** one video per question: the title is the question, a one-sentence answer in the first minute, four to six parts. Script only claims the company supplied. Fix the auto-captions (product and people names), add chapters and a plain description with page links. List channels already cited for competitors and draft short pitches for a person to send. Each week, ask each assistant every question three times in a fresh chat and log who is named (`signal-engine`'s `answer_share.py`).
 - **A person** approves the plan before filming, publishes and sends pitches.
 - **Measure** share of answers that name you per question and assistant, week on week.
 - **Guardrails:** follow the assistants' terms on automated use; no invented claims.

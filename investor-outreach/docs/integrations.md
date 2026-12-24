@@ -5,7 +5,7 @@
 | Google Sheets | Queue, approval, status | Google account | Free | **Yes** (or any shared table: Airtable, Excel Online) |
 | Email provider with API | Sending, reply check | Zoho Mail / Gmail / Outlook | Zoho Mail has a free tier; custom domain recommended | **Yes** |
 | Clay | Search, enrichment waterfall, agents, history store (Audiences; optional) | Clay account | Paid, credit-based. Roughly 10–12 credits per fully researched record in testing; measure your own on the first 10-row run. Search may be capped at 50 results per search. Runs are sized by `tools/run_size.py`. | Optional |
-| Make | Weekday scheduler, router, sending | Make account | Free plan: 2 active scenarios, 1,000 operations a month. Enough for about 15 sends a day. | Optional |
+| Make | Weekday scheduler, router, sending | Make account | Free plan: 2 active scenarios, 1,000 credits a month (most steps use one, AI steps can use more). Enough for about 15 sends a day. | Optional |
 | CRM (optional) | Interested investors from positive replies | HubSpot / Attio / Pipedrive | HubSpot has a free CRM tier | Optional |
 | AI model for replies (optional) | Classify replies | Make AI Tools, Anthropic or OpenAI | Usage-based, cents per reply | Optional |
 | AI coding agent (e.g. Claude Code) | Builds and maintains everything through CLIs and APIs | Subscription | Paid | Optional |

@@ -1,15 +1,15 @@
 ---
 name: signal-engine
-description: A daily, draft-only GTM team of eight agent roles that finds accounts with fresh buying signals, researches them, writes and scores a first email and LinkedIn message, turns sales calls into LinkedIn posts, checks which companies AI assistants name for your buyers' questions, and drafts every follow-up. A person approves and sends everything. Use when the user wants signal-based outbound, a LinkedIn lead play, to be named or cited by ChatGPT and other AI assistants, an AI SDR or agent team for outbound, or a daily prospecting routine.
+description: "A daily, draft-only GTM team of eight agent roles that finds accounts with fresh buying signals, researches them, writes and scores a first email and LinkedIn message, turns sales calls into LinkedIn posts, checks which companies AI assistants name for your buyers' questions, and drafts every follow-up. A person approves and sends everything. Use when the user wants signal-based outbound, a LinkedIn lead play, to be named or cited by ChatGPT and other AI assistants, an AI SDR or agent team for outbound, or a daily prospecting routine. For LinkedIn DMs sent by one person use signal-dm-system; for a named team of outbound agents use signal-outbound-team or icp-to-call-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   part-of: gtm-os
 ---
 
 # Signal engine
 
-Eight agent roles share one board and hand work to each other: find, research, write, clean, score, post ideas, AI answer checks and follow-ups. They draft; a person decides and sends. The method follows Will Leatherman's public guide "The Claude GTM Engine" (see the module README for the credit and link), rewritten here with extra checks so it is safer to run and possible to measure.
+Eight agent roles share one board and hand work to each other: find, research, write, clean, score, post ideas, AI answer checks and follow-ups. They draft; a person decides and sends. Credits are in the module's README.
 
 ## When this is the right play
 Pick it when the client's goals include **leads from LinkedIn**, **being named by AI assistants** (ChatGPT, Perplexity, Gemini, Claude) or **signal-based outbound** to a defined list of accounts. It needs: an ICP, a list of approved proof with sources, a voice sample, and a named person who approves every draft. Without proof or an approver, fix that first.
@@ -26,7 +26,7 @@ Ask in one short message, only what you can't find yourself:
 2. **House rules.** Copy `references/house-rules.md` next to the context files. Every role reads it first.
 3. **Board.** Build the three tables in `references/board-setup.md` (Accounts, Drafts, Pipeline), each with a `play_id` field.
 4. **Roles.** `references/agents.md` gives each role's inputs, steps, limits and output line. Turn each into a skill or a prompt for your agent app.
-5. **Schedule.** `../../automations/README.md` has the four runs and their prompts. Run them in the approver's time zone, and move the morning run so drafts are ready before they start work.
+5. **Schedule.** Four runs: weekday mornings (find to score), weekday follow-ups, Monday posts, Wednesday AI answers. The module's `automations/` folder (next to `skills/` in GTM-OS) has their prompts and shell scripts; without it, turn each role in `references/agents.md` into a scheduled task. Run them in the approver's time zone, and move the morning run so drafts are ready before they start work.
 
 ## The daily flow
 1. **Find** (07:00): candidates with a dated, linked signal: funding in the last 60 days, a new leader in the last 90, a live job ad in your category. Then screen them:

@@ -11,7 +11,8 @@ as input, then decides: ready, rewrite, or needs a person.
       --judge '{"trigger":18,"fit":16,"voice":12,"ask":14,"proof":9}' --rewrites 0
   python3 draft_gate.py calibrate gate-vs-human.csv --threshold 80
 
-Types: first-email, follow-up, reply, linkedin, post. Limits can be changed
+Types: first-email, follow-up, reply, note (a LinkedIn invite note: 200 characters,
+no question needed), linkedin (a LinkedIn message), post. Limits can be changed
 with --max-words or --max-chars.
 
 Exit codes for `score`: 0 ready, 1 rewrite, 2 needs a person. For `check`:
@@ -43,6 +44,7 @@ LIMITS = {  # words for email types, characters for LinkedIn
     "first-email": {"words": 90, "questions": 1, "links": False},
     "follow-up": {"words": 60, "questions": 1, "links": False},
     "reply": {"words": 120, "questions": 1, "links": True},
+    "note": {"chars": 200, "questions": None, "links": False},
     "linkedin": {"chars": 300, "questions": 1, "links": False},
     "post": {"chars": 1300, "questions": None, "links": True},
 }
@@ -110,7 +112,7 @@ def check(text, kind, proof_text=None, max_words=None, max_chars=None):
     for b, label in BANNED:
         if re.search(b, low):
             add("banned-phrase", f'"{label}"')
-    if lines and kind in ("first-email", "linkedin") and SELF_OPENER.search(lines[0]):
+    if lines and kind in ("first-email", "linkedin", "note") and SELF_OPENER.search(lines[0]):
         add("opener", "line 1 is about the sender; open with what changed at the account")
     if proof_text is not None:
         allowed = {norm_fig(m.group(0)) for m in FIGURE.finditer(proof_text)}

@@ -64,11 +64,13 @@ Use these as an initial rubric and tune them to the offer. They are not universa
 
 | Weight | Meaning | Signal examples |
 |---:|---|---|
-| 5 | Explicit category-level buying activity | RFP, vendor evaluation, approved budget |
-| 4 | Strong, timely operational trigger | Relevant hiring, new leader, migration, product launch, expansion |
-| 3 | Relevant strategic priority | New segment, GTM investment, public problem, transformation initiative |
-| 2 | Contextual or indirect trigger | Event participation, partnership, case study, growth |
-| 1 | Weak context; research only | Broad headcount growth or general market activity |
+| 5 | Explicit buying activity in the category | RFP or tender, vendor evaluation, approved budget, competitive displacement, request for recommendations |
+| 4 | Strong, timely trigger | New funding, geographic expansion, acquisition, relevant role opened, leadership appointment, team build-out, product launch, technology migration, legacy platform retirement, transformation initiative, go-to-market hiring, repeated problem discussion, public deadline |
+| 3 | Relevant priority | New office, new business unit, restructuring, repositioning, new segment, pricing change, executive post |
+| 2 | Indirect trigger | Headcount growth, leadership departure, integration or partnership, case study, demand generation push |
+| 1 | Weak context | Event participation |
+
+`scripts/signal_score.py` uses these weights. A score of 100 means three fresh signals of weight 5.
 
 ## Freshness decay
 

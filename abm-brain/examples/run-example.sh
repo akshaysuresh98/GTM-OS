@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# Checks this team's starting job list: named owners, approvers where needed, caps on paid jobs,
-# output that waits for review and sound hand-offs. Python 3, standard library only, no network.
-set -euo pipefail
-HERE="$(cd "$(dirname "$0")" && pwd)"
-ROOT="$HERE/../.."
-python3 "$ROOT/agent-teams/skills/agent-teams/scripts/schedule_check.py" lint --jobs "$HERE/../skills/abm-brain/templates/jobs.csv"
+# Runs every check in the skill on made-up sample files. Python 3, standard library only, no network;
+# nothing is sent or changed. Some samples are meant to be flagged; those lines say so.
+set -uo pipefail
+cd "$(dirname "$0")/../skills/abm-brain" || exit 1
+run() { want="$1"; shift; echo; echo "--- $*"; "$@"; got=$?; [ "$got" -eq "$want" ] || { echo "exit $got, expected $want"; exit 1; }; }
+run 0 python3 scripts/schedule_check.py lint --jobs templates/jobs.csv
+run 1 python3 scripts/brain_scaffold.py check --kind abm --dir templates/brain
+run 1 python3 scripts/account_engagement.py heat --events examples/abm-events.csv --today 2026-12-21
+run 1 python3 scripts/account_engagement.py forwards --sent examples/abm-sent.csv --visits examples/abm-visits.csv
+run 1 python3 scripts/account_engagement.py signals --acted examples/signal-yield.csv

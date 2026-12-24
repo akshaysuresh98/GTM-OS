@@ -3,7 +3,7 @@ name: agent-teams
 description: Design and run a team of AI agents that one company shares (chief of staff, outbound signal, LinkedIn content, inbox and replies, account-based, sales assistant, paid social, creators, two-person), with scheduled jobs that each have a named owner and approver, a spending cap, output that waits for review, a run log and a morning report of missed, failed, over-budget or broken hand-off jobs. Use when setting up proactive or scheduled agents for a team, choosing a team shape, or checking a job list before it goes live.
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   part-of: gtm-os
 ---
 
@@ -15,7 +15,7 @@ A team of agents is only as safe as its worst scheduled job. A job that nobody o
 1. What job does the team need done first, this week? (Lead with that job; build the rest later.)
 2. Which tools are connected, and is there a CRM? (No CRM: use Google Sheets, Excel or Notion as the record.)
 3. Who owns each job, and who approves anything that writes, sends or spends?
-4. Is there a shared brain yet? If not, set one up first with [company-brain](../../../company-brain/).
+4. Is there a shared brain yet? If not, set one up first with `company-brain`.
 
 ## Steps
 1. **Pick a shape** from `references/team-shapes.md`. One team at a time.

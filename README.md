@@ -2,6 +2,28 @@
 
 Reusable GTM Engineering systems: the operating models, AI agent prompts, code and step-by-step guides behind real go-to-market builds. Each one is free of personal and company data, so you can adapt it for your own start-up.
 
+## Which one do I need?
+
+Each skill also says, near the top, when to pick a neighbour instead.
+
+| You want to | Start with | Then, or instead |
+|---|---|---|
+| Give every agent the same facts about the business | [company-brain](company-brain/) | [team-memory-onboarding](team-memory-onboarding/) to teach it from a website; [sales-brain](sales-brain/), [abm-brain](abm-brain/), [gtm-brain](gtm-brain/) or [team-os-brain](team-os-brain/) for a ready layout |
+| Send a few good LinkedIn DMs yourself | [signal-dm-system](signal-dm-system/) | [linkedin-outbound](linkedin-outbound/) for a daily queue with voice work and retrospectives |
+| Set up agents for LinkedIn | [linkedin-sales-team](linkedin-sales-team/) (five roles) | [linkedin-lead-gen-team](linkedin-lead-gen-team/) (twelve); [linkedin-inbox-team](linkedin-inbox-team/) when replies pile up |
+| Set up agents for email and LinkedIn | [icp-to-call-team](icp-to-call-team/) | [signal-outbound-team](signal-outbound-team/), [full-funnel-sales-team](full-funnel-sales-team/), or [signal-engine](signal-engine/) for a daily run with a scored draft gate |
+| Write outbound: emails, calls, asks, replies | [outbound-writing-desk](outbound-writing-desk/) | |
+| Post on LinkedIn | [linkedin-content-team](linkedin-content-team/) | [linkedin-post-team](linkedin-post-team/) to rank posts by calls; [lead-magnet-machine](lead-magnet-machine/) for giveaways |
+| Move deals from first call to signature | [deal-desk](deal-desk/) | [sales-cycle-desk](sales-cycle-desk/) for every step; [abm-account-desk](abm-account-desk/) for account pages |
+| Run paid ads | [paid-social-team](paid-social-team/) | [ad-brief-workflow](ad-brief-workflow/) for briefs only; [awareness-funnel-map](awareness-funnel-map/) for gaps; [paid-ads-brain](paid-ads-brain/) to remember what lost |
+| Run an online store's growth | [ecom-growth-desk](ecom-growth-desk/) | [sale-season-brain](sale-season-brain/) and [sale-season-ad-team](sale-season-ad-team/) for a big sale |
+| Work with creators | [creator-program-method](creator-program-method/) | [ugc-team](ugc-team/) for testing formats; [creator-ads-library-method](creator-ads-library-method/) to study a competitor |
+| Be found in search and AI answers | [seo-ai-search-desk](seo-ai-search-desk/) | [video-ai-search](video-ai-search/) for video |
+| Cover the whole go-to-market with a small team | [lean-gtm-team](lean-gtm-team/) | [two-person-gtm-stack](two-person-gtm-stack/), [marketing-lead-team](marketing-lead-team/) |
+| Put agents on a schedule safely | [agent-teams](agent-teams/) | |
+| See whether campaigns work | [campaign-dashboard](campaign-dashboard/) | |
+| Raise money, or find a job | [investor-outreach](investor-outreach/), [job-search-crm](job-search-crm/) | |
+
 ## Modules
 
 | Module | What it does | Default stack | Start here |
@@ -59,6 +81,8 @@ Reusable GTM Engineering systems: the operating models, AI agent prompts, code a
 - **A manual fallback for every paid tool.**
 - **Human approval gates** protect consequential actions. Some modules can run an already-approved sequence or a narrowly gated CRM update automatically; check each module's exact approval and stop rules before enabling it.
 - **No real contact data, IDs or credentials** in this repo; job-search records live in the user's private Supabase project.
+- **Each skill stands on its own.** Copy one skill folder and its checks, references and sample files come with it. The two exceptions say so in their text: the investor-outreach skills drive the toolkit folder beside them, and linkedin-sdr-team directs the other LinkedIn skills.
+- **A finished example** in the newer skills shows what a good result looks like. Every company and person in the examples is made up.
 - **Agent Skills** in each module's `skills/` folder, designed for Claude Code and other compatible agents; each module documents its supported workflow.
 
 ## Disclaimer

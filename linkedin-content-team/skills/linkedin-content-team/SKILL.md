@@ -1,15 +1,17 @@
 ---
 name: linkedin-content-team
-description: "Six agents for weekly LinkedIn posting: an idea finder that starts from posts far above their author's usual, an opening-line writer (ten written, three kept), a post writer that rotates formats in the author's voice, a giveaway builder, a visual designer and an inbox agent that answers every comment but sends the booking link only to people who fit. Use when a founder or team wants a steady LinkedIn content system with lead magnets."
+description: "Use when a founder or team wants to post on LinkedIn every week with help from agents: finding ideas from posts that beat their author's usual, writing and choosing opening lines, drafting in the author's voice with rotating formats, building an occasional giveaway, briefing the visual, and answering comments. For posts broken down line by line and ranked by booked calls use linkedin-post-team; for a giveaway-led lead system use lead-magnet-machine."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # LinkedIn content team
 
 Posting every week is many small jobs: the idea, the opening, the format, the resource, the visual and the replies. Six agents each take one, hand work to the next in one chat, and a person approves every step that goes public.
+
+**Use another skill when:** posts are judged by booked calls and you want a swipe file and tracker (linkedin-post-team), or every post gives something away and commenters become leads (lead-magnet-machine).
 
 ## Start by asking
 1. Whose account is it, and what do they want posts to produce (calls, leads, hires)?
@@ -55,11 +57,25 @@ Posting every week is many small jobs: the idea, the opening, the format, the re
 - DMs carry the resource and one question; one follow-up at most.
 - When someone answers: reply to what they said, check them against who fits, and only then offer the booking link. People who don't fit get help and no link.
 
+## What you hand over
+- Monday: five ideas with links, one from the author's own posts.
+- Per post: three openings to pick from, the draft with sources under it, and the visual brief, each waiting for a yes. `examples/one-post.md` is a finished one.
+- After it's live: comments sorted, with drafts, and Friday's list of questions people asked.
+
+## If something is missing
+- No voice file: ask for three posts the author is happy with. Write one draft, take the corrections, then write the next.
+- A fact in the draft has no source: cut it or ask. The author's name is on it.
+- Nothing in the niche beat its usual this week: use a question from the author's own comments or calls.
+- The author hasn't approved by the posting time: the post waits. It is never published to keep a calendar.
+
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns). `--today` is there only because the sample dates are fixed, so leave it off for your own files.
+
 ```bash
-python3 growth-plays/skills/growth-plays/scripts/content_numbers.py outliers --items niche-posts.csv --x 3 --days 7 --min-accounts 1
-python3 growth-plays/skills/growth-plays/scripts/content_numbers.py calls --items my-posts.csv
-python3 signal-engine/skills/signal-engine/scripts/slop_check.py draft.md
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/content_numbers.py outliers --items examples/niche-posts.csv --x 3 --days 30 --min-accounts 1 --today 2026-12-21
+python3 scripts/content_numbers.py calls --items examples/my-posts.csv
+python3 scripts/slop_check.py examples/draft.md
 ```
 
 ## Never
@@ -67,4 +83,9 @@ python3 signal-engine/skills/signal-engine/scripts/slop_check.py draft.md
 - Use someone else's personal numbers as the author's own.
 - Ask for the keyword in the post's text.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `templates/context.md`, `templates/jobs.csv`: what every role reads first, and the starting schedule.
+- `examples/`: one post from idea to comments, niche posts and past posts. All made up.
+- `scripts/`: `content_numbers.py`, `slop_check.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

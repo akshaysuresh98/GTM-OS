@@ -31,6 +31,9 @@ what needs a person's decision. Nothing here edits a page, a redirect or robots.
       For each AI crawler name in the list below, whether robots.txt lets it fetch --path,
       and which group of rules decided. Separates bots that answer users from bots that
       gather training data, because blocking the first kind removes you from AI answers.
+      A "user" bot fetches a page because a person asked for it, and OpenAI and Perplexity say
+      theirs may ignore robots.txt, so a block there may do nothing. Google-Extended covers
+      Gemini, not Google Search, AI Overviews or AI Mode.
       Crawler names change: check each vendor's current list before acting. A CDN or
       firewall can still block a bot robots.txt allows, so test with a live fetch too.
 
@@ -39,9 +42,9 @@ Exit codes: 0 nothing flagged, 1 something flagged, 2 bad input. Standard librar
 import argparse, csv, sys
 from collections import defaultdict
 
-AI_BOTS = [("GPTBot", "training"), ("OAI-SearchBot", "answers"), ("ChatGPT-User", "answers"),
-           ("ClaudeBot", "training"), ("Claude-SearchBot", "answers"), ("Claude-User", "answers"),
-           ("PerplexityBot", "answers"), ("Perplexity-User", "answers"),
+AI_BOTS = [("GPTBot", "training"), ("OAI-SearchBot", "answers"), ("ChatGPT-User", "user"),
+           ("ClaudeBot", "training"), ("Claude-SearchBot", "answers"), ("Claude-User", "user"),
+           ("PerplexityBot", "answers"), ("Perplexity-User", "user"),
            ("Google-Extended", "training"), ("Bingbot", "answers"), ("CCBot", "training")]
 
 
@@ -217,7 +220,7 @@ def robots(a):
     blocked_answers = 0
     for bot, kind in AI_BOTS:
         ok, why = allowed(bot)
-        if not ok and kind == "answers":
+        if not ok and kind != "training":
             blocked_answers += 1
         print(f"  {bot:18} {kind:9} {'allowed' if ok else 'BLOCKED'} ({why})")
     print("Keeping training crawlers out is your call; keeping answer crawlers out means AI answers can't cite you. Edit robots.txt only on a yes.")

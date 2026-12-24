@@ -24,20 +24,20 @@ Each role's rules, what it never does and where a person decides are in [skills/
 bash signal-outbound-team/examples/run-example.sh
 ```
 
-It checks the team's starting job list (`skills/signal-outbound-team/templates/jobs.csv`): a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review.
+It runs every check in the skill on made-up sample files, starting with the job list: a named owner for every job, an approver for anything that writes, sends or spends, a cap on paid jobs and output that waits for review. `skills/signal-outbound-team/examples/` shows what a finished result looks like.
 
 ## Use it
 
 1. Fill `skills/signal-outbound-team/templates/context.md`, or point the team at a [company-brain](../company-brain/) folder.
 2. Edit the job list with your owners, approvers and times, and run the lint again.
 3. Set up one role at a time in the agent app you use, test it on about ten records by hand, then schedule it.
-4. Run the checks from the GTM-OS root:
+4. Run the checks from the skill's folder (`cd signal-outbound-team/skills/signal-outbound-team`). They work as written on the sample files; put your own export in their place:
 
 ```bash
-python3 signal-engine/skills/signal-engine/scripts/draft_gate.py check dm.txt --type linkedin --proof proof.md
-python3 signal-engine/skills/signal-engine/scripts/slop_check.py drafts/*.md
-python3 growth-plays/skills/growth-plays/scripts/own_history.py rate --history past-weeks.csv --current this-week.csv
-python3 agent-teams/skills/agent-teams/scripts/schedule_check.py lint --jobs jobs.csv
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/draft_gate.py check examples/first-message.txt --type linkedin --max-chars 600 --proof examples/proof.md   # up to about 75 words
+python3 scripts/slop_check.py examples/first-message.txt
+python3 scripts/own_history.py rate --history examples/campaigns-history.csv --current examples/campaigns-now.csv   # exit 1: replies are fine, few are positive
 ```
 
 ## Disclaimer

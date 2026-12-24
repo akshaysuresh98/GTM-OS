@@ -1,15 +1,17 @@
 ---
 name: gtm-brain
-description: "One memory for the whole go-to-market, where every file uses one company name and domain, so a single account's signals, people and earlier calls connect: companies with owner and stage, call notes, signals, people (champions, buyers, blockers), value proposition, competitors, company and personal preferences, lessons and which skills get used. An outreach agent and an ops agent read it. Use when several teams and agents need the same context."
+description: "Use when marketing, sales, success and their agents each keep their own notes and need one record: every company under one name and domain, with its owner, stage, signals, people and calls joined, plus the value proposition, competitors, preferences and lessons. Use for 'what do we know about this company' and for setting up that memory. For one sales team use sales-brain; for the company's own facts and rules use company-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # GTM brain
 
 A folder of notes only becomes a brain when the pieces are joined, each agent knows which files to read before it acts, and someone keeps it current. This one is built around those three things.
+
+**Use another skill when:** Which memory to pick: one team that sells, sales-brain; account pages for named accounts, abm-brain; several teams who need one record of every company, gtm-brain; an assistant for each teammate, team-os-brain; the company's facts, owners and rules for any agent, company-brain.
 
 ## Start by asking
 1. Which system is the source of truth for companies and owners?
@@ -31,19 +33,38 @@ A folder of notes only becomes a brain when the pieces are joined, each agent kn
 - Answers where a deal stands from the files, naming the file and date behind each fact; says plainly when the brain doesn't know.
 
 ### Upkeep
-- Checks every file uses the same company name and domain; adds lessons with the evidence; logs which skills were used and for what.
+- Checks every file uses the same company name and domain as `accounts/companies.csv`; adds lessons with the evidence; logs which skills were used and for what.
 
 ## The brain
-`templates/brain/` holds the empty layout (made with the brain scaffold, kind `gtm`). Fill the files that still carry the fill-in marker, starting with the ones a website can't teach you. Each fact gets a source and a date, and `upkeep.md` in that folder is the weekly pass.
+`templates/brain/` holds the layout. Copy it, then fill the files that still carry the fill-in marker, starting with the ones a website can't teach you. Each fact gets a source and a date, and `upkeep.md` in that folder is the weekly pass.
+
+## What you hand over
+- The filled brain folder, with one spelling and one domain per company everywhere.
+- Answers to "where does this stand" with the file and date behind each fact, and what nobody knows. `examples/what-we-know.md` is a finished one.
+- Every Friday: name clashes, unlinked rows, old facts and new lessons, waiting for a yes.
+
+## If something is missing
+- No domain for a company: find it on the company's own site before adding a row. No row without one.
+- Two spellings of one company: keep the one on the CRM record, list the other as "also written", and fix the files that use it.
+- The brain doesn't hold the answer: say "not in the brain" and name who would know.
+- The CRM and the brain disagree on owner or stage: the CRM wins. Fix the file.
 
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns).
+
 ```bash
-python3 company-brain/skills/company-brain/scripts/brain_scaffold.py make --kind gtm --out ./gtm-brain
-python3 company-brain/skills/company-brain/scripts/brain_scaffold.py check --kind gtm --dir ./gtm-brain
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/brain_scaffold.py check --kind gtm --dir templates/brain           # exit 1: lists what is still to fill in the empty layout
 ```
 
 ## Never
 - Send, publish, launch or change anything outside the brain without a person's yes on that exact item.
 - Write a fact into the brain without its source and date, or overwrite a fact a person confirmed without saying so.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `templates/brain/`: the empty layout. Copy it to where your team keeps files, or lay out a new one with `scripts/brain_scaffold.py make --kind gtm --out <new folder>`.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads first, and the starting schedule.
+- `examples/what-we-know.md`: an answer built from several files, and the outreach draft that followed. Made up.
+- `scripts/`: `brain_scaffold.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists options.

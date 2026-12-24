@@ -1,15 +1,17 @@
 ---
 name: marketing-lead-team
-description: "One lead agent steers seven working desks (ads, creative, content, email, pages, positioning, reporting). It writes a start-of-week review, checks money mid-week, briefs each desk and records every decision; a person approves spend, brand and anything that goes out. Use when setting up an agent-run marketing function, a weekly marketing review, desk briefs or a budget check."
+description: "Use when setting up an agent-run marketing function with one lead over ads, creative, content, email, pages, positioning and reporting desks, or when asked for a weekly marketing review, desk briefs, a mid-week budget check, or a decision log. For the paid social desk alone in more depth use paid-social-team; for an online store run on margin use ecom-growth-desk; for sales work use lean-gtm-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # Marketing lead team
 
 A lead agent sets the plan and reads back the results; seven desks carry it out. The lead suggests and records, a person approves. Money, brand and anything sent out need that approval. All desks work from one shared context file, which keeps ads, posts, emails and pages consistent.
+
+**Use another skill when:** paid social is the only live channel (paid-social-team), you run a store and margin decides (ecom-growth-desk), or the work is sales rather than marketing (lean-gtm-team).
 
 ## Start by asking
 1. What is the business result that pays the bills (sale, signup, booked call), and its target cost?
@@ -34,7 +36,7 @@ A lead agent sets the plan and reads back the results; seven desks carry it out.
 - Start-of-week review, built from identical exports every time so that any shift reflects the business and not the method: results versus target, the three numbers costing most, each desk's output, how last week's calls played out, and the new suggestions with the figure each should move.
 - Thursday budget check: spend against plan, cost per result against target, blended return against its floor. Nothing new is pushed while a check fails.
 - One brief per desk after the review: what to do, why, the number it should move, and what needs a yes first.
-- After every yes or no, one line in the decision log: date, decision, reason, numbers, who decided, when to look again. Read the log before proposing, and never bring a decision back without a new reason.
+- After every yes or no, one line in the decision log (`templates/decision-log.csv`): date, decision, reason, numbers, who decided, when to look again. Read the log before proposing, and never bring a decision back without a new reason.
 
 ### Paid ads desk
 - Full days only; allow for late conversions on the last day or two.
@@ -70,15 +72,29 @@ A lead agent sets the plan and reads back the results; seven desks carry it out.
 - Cost per result comes from the system of record (payments, store, CRM), not the ad platform's own count.
 - Writes into the finance sheet's input columns only, never over a formula.
 
+## What you hand over
+- Monday: the review, results against target, the three costliest numbers, how last week's decisions turned out, and one brief per desk. `examples/monday-review.md` is a finished one.
+- Thursday: the budget check, pass or hold.
+- After every yes or no: one line in the decision log.
+
+## If something is missing
+- No target cost or no floor: the review reports numbers without verdicts, and asks for both first.
+- A desk has no data this week: write "no data" and why. Don't carry last week's number over.
+- The context file is missing or old: the positioning desk goes first; no other desk starts new work.
+- The platform and the store disagree: use the store, and show the gap.
+
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns).
+
 ```bash
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py verdict --results results.csv --target-cpa 40 --spend-gate 80   # paid ads desk
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py funnel --ads funnel.csv                                         # where the funnel breaks
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py memo --results results.csv --target-cpa 40 --spend-gate 80 --plan 9000 --spend-to-date 9800
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py guard --mer 3.1 --mer-floor 3.0 --cac 52 --cac-target 55       # Thursday check, before any push
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py pages --pages pages.csv                                        # landing pages desk
-python3 growth-plays/skills/growth-plays/scripts/ad_decision.py fading --weekly weekly.csv                                     # angles to replace
-python3 signal-engine/skills/signal-engine/scripts/slop_check.py draft.md                                                         # any copy before review
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/ad_decision.py verdict --results examples/ads-results.csv --target-cpa 40 --spend-gate 80      # paid ads desk
+python3 scripts/ad_decision.py funnel --ads examples/ads-funnel.csv                                         # where the funnel breaks
+python3 scripts/ad_decision.py memo --results examples/ads-results.csv --target-cpa 40 --spend-gate 80 --plan 600 --spend-to-date 730
+python3 scripts/ad_decision.py guard --mer 3.1 --mer-floor 3.0 --cac 52 --cac-target 55       # Thursday check, before any push
+python3 scripts/ad_decision.py pages --pages examples/lp-pages.csv                           # exit 1: the sample pages don't match their stage
+python3 scripts/ad_decision.py fading --weekly examples/ads-weekly.csv     # exit 1: one angle is wearing out
+python3 scripts/slop_check.py examples/monday-review.md                                      # any copy before review
 ```
 
 ## Never
@@ -86,4 +102,10 @@ python3 signal-engine/skills/signal-engine/scripts/slop_check.py draft.md       
 - Use a claim, number or customer name that isn't in the shared context file.
 - Let a desk work from something that contradicts the context file; ask the positioning desk.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `templates/decision-log.csv`: one line per decision.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads first, and the starting schedule.
+- `examples/`: a Monday review, and ad and page exports. All made up.
+- `scripts/`: `ad_decision.py`, `slop_check.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

@@ -9,6 +9,7 @@ nothing, changes nothing and calls no tool.
 
   lead_tracker.py check --tracker leads.csv [--never never.csv] [--today YYYY-MM-DD]
                         [--wait 3] [--second-wait 5] [--min-score 70] [--max-follow-ups 2]
+                        [--waits 3,4,7]
       leads.csv columns: name, company, profile, signal, signal_link, signal_date, score,
       status, last_message_date, follow_ups, angles_used (separated by ;), fit (optional:
       yes, no or missing).
@@ -23,8 +24,9 @@ status; a lead past "found" with no signal link or date; a lead at "researched" 
 score is under --min-score; more follow-ups than --max-follow-ups; an angle used twice with
 one person; a booked lead whose fit isn't "yes".
 Due list: "sent" leads whose last message is --wait days old (first follow-up), then
---second-wait days after that (second), and after the last follow-up, park. A lead that
-replied is never due: a reply stops every follow-up.
+--second-wait days after that (second), and after the last follow-up, park. For another
+rhythm give every gap at once: --waits 3,4,7 means follow-ups on day 3, 7 and 14 and sets the
+maximum to three. A lead that replied is never due: a reply stops every follow-up.
 
 Exit codes: 0 no problems (the due list may still have rows), 1 problems found, 2 bad input.
 Standard library only.
@@ -56,6 +58,16 @@ def check(a):
         with open(a.never, newline="", encoding="utf-8") as f:
             never = {line[0].strip().lower() for line in csv.reader(f) if line and line[0].strip()}
     today = day(a.today, "--today") if a.today else dt.date.today()
+    gaps = [a.wait, a.second_wait]
+    if a.waits:
+        try:
+            gaps = [int(x) for x in a.waits.split(",")]
+        except ValueError:
+            raise ValueError(f"--waits '{a.waits}' should be whole days, for example 3,4,7")
+        if a.max_follow_ups is None:
+            a.max_follow_ups = len(gaps)
+    if a.max_follow_ups is None:
+        a.max_follow_ups = 2
     probs, due, seen = [], [], {}
     for i, r in enumerate(rows, start=2):
         who = f"row {i} {r['name'] or r['profile']}"
@@ -91,7 +103,7 @@ def check(a):
             probs.append(f"{who}: booked but fit is '{r['fit'] or 'blank'}'; book only people who are interested and fit")
         if st == "sent" and r["last_message_date"] and not barred:
             quiet = (today - day(r["last_message_date"], who)).days
-            gap = a.wait if n == 0 else a.second_wait
+            gap = gaps[min(n, len(gaps) - 1)]
             if quiet >= gap:
                 step = "park: no more follow-ups" if n >= a.max_follow_ups else f"follow-up {n + 1} due"
                 due.append(f"{r['name'] or r['profile']:24} quiet {quiet} days · {step}")
@@ -115,7 +127,8 @@ def main():
     c.add_argument("--wait", type=int, default=3)
     c.add_argument("--second-wait", type=int, default=5)
     c.add_argument("--min-score", type=float, default=70)
-    c.add_argument("--max-follow-ups", type=int, default=2)
+    c.add_argument("--max-follow-ups", type=int)
+    c.add_argument("--waits")
     a = ap.parse_args()
     try:
         return check(a)

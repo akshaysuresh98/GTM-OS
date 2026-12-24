@@ -21,6 +21,10 @@ jobs:
         run: |
           python -m pip install --quiet "pyyaml==6.0.2"
           python .github/scripts/frontmatter_check.py .
+      - name: Shared files inside skills match their originals
+        run: python .github/scripts/sync_shared.py --check
+      - name: Every skill works when installed on its own
+        run: python .github/scripts/standalone_check.py
       - name: Compile Python modules
         run: python -m compileall -q investor-outreach company-brain deal-desk job-search-crm linkedin-outbound signal-engine campaign-dashboard source-library agent-teams growth-plays
       - name: Investor outreach tests

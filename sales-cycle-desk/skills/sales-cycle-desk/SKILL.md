@@ -1,15 +1,17 @@
 ---
 name: sales-cycle-desk
-description: "The sales cycle from target list to signed deal in eight steps: ICP and lookalikes, signals (funding, hiring, job changes, site visitors, earnings calls), account research and qualification, contacts and the buying group, first touch and follow-ups, call prep and call insights, objections and missed questions, and the close (business case, value calculator, proposal, pipeline review). Use when reps want every step drafted from the same account facts."
+description: "Use when reps want every step of a deal drafted from the same account facts: lookalikes of best customers, signals, one research note per account, the buying group, first touch and follow-ups, call prep and call insights, objections, a business case, value calculator, proposal or pipeline review. For account pages and tiers use abm-account-desk; for a single call, price or deal check use deal-desk."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # Sales cycle desk
 
 Reps lose time rebuilding the same account facts at every step. This desk keeps one research note per account and every later step reads from it, so the follow-up, the business case and the proposal agree with each other.
+
+**Use another skill when:** top accounts get their own page (abm-account-desk), you need just one call prepped or one forecast checked (deal-desk), or you want agents on a daily schedule with a review board (lean-gtm-team).
 
 ## Start by asking
 1. Who are your best customers, and why did they buy?
@@ -28,28 +30,42 @@ Reps lose time rebuilding the same account facts at every step. This desk keeps 
 
 ## Role rules
 ### Targeting
-- Lookalikes of best customers, each with which customer it resembles.
+- Lookalikes of best customers, each with which customer it resembles and the two or three traits they share.
 
 ### Signals
 - Every signal with its link and date; earnings-call quotes exact, with the speaker.
 
 ### Research
-- One note per account: what they do, who decides, likely problem, what changed; fit or not with the reason.
+- One note per account on `templates/research-note.md`: what they do, who decides, likely problem, what changed; fit or not with the reason. Every line has a source and date, or says "assumed".
 
 ### Writers
 - First touch and two follow-ups that each add something new.
 
 ### Call desk
-- A one-page prep with promises at the top; after the call, insights, missed questions and a follow-up email.
+- A one-page prep with promises at the top; after the call, insights, missed questions and a follow-up email the same day. What was learned goes back into the note first, then into the drafts.
 
 ### Close desk
 - Business case and value calculator on real customer results; proposal checked against the price list; discounts over the limit routed to one approver.
 
+## What you hand over
+- One research note per account that every later draft quotes. `examples/one-account.md` follows one from note to proposal.
+- At each step, the draft and what it still needs confirmed, waiting for a yes.
+- On Fridays, the pipeline review: deals that need a decision, one action each.
+
+## If something is missing
+- A fact isn't in the note: go back and add it with its source, or leave it out of the draft. Never let two documents disagree.
+- No recording or notes from a call: ask the rep three questions (what they want, what worries them, what was agreed) before drafting anything.
+- No price list: the proposal has no price. No named discount approver: no discount.
+- Only one contact at the account: say so on the note, and make a second one the next step.
+
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns). `--today` is there only because the sample dates are fixed, so leave it off for your own files.
+
 ```bash
-python3 deal-desk/skills/deal-desk/scripts/deal_risk.py risk deals.csv
-python3 deal-desk/skills/deal-desk/scripts/deal_risk.py brief deals.csv --target 250000
-python3 signal-engine/skills/signal-engine/scripts/draft_gate.py check draft.txt --type first-email --proof proof.md
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/deal_risk.py risk examples/open-deals.csv --today 2026-12-12
+python3 scripts/deal_risk.py brief examples/open-deals.csv --target 150000 --today 2026-12-12
+python3 scripts/draft_gate.py check examples/first-email.txt --type first-email --proof examples/proof.md
 ```
 
 ## Never
@@ -57,4 +73,10 @@ python3 signal-engine/skills/signal-engine/scripts/draft_gate.py check draft.txt
 - Write a fact into the brain without its source and date, or overwrite a fact a person confirmed without saying so.
 - Promise a price, feature or date that isn't confirmed.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `references/note-to-proposal.md`: lookalikes, the signal table, the research note, call prep, call insights, objections, the business case, the calculator and the proposal check.
+- `templates/research-note.md`, `templates/context.md`, `templates/jobs.csv`: the note, what every role reads, and the starting schedule.
+- `examples/`: one account through every step, a first email and a deal export. All made up.
+- `scripts/`: `deal_risk.py`, `draft_gate.py` (uses `slop_check.py`), `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

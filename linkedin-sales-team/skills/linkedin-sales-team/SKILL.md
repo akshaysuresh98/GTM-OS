@@ -1,15 +1,17 @@
 ---
 name: linkedin-sales-team
-description: "Five agents that work one shared lead table on LinkedIn: one picks people with a fresh reason to talk, one researches and scores them, one drafts a first question about how they work, one writes up to two follow-ups with a new angle each time, and one answers replies, checks fit and offers a call. Each lead has one status and one owning agent at a time; a person approves every message. Use when a founder or small sales team wants LinkedIn conversations that start from a signal and end in booked calls."
+description: "Use when a founder or small sales team wants agents that share one LinkedIn lead table with clear ownership: a prospector, a researcher who scores out of 100, an opener that asks about the buyer's work, up to two follow-ups with a new angle each, and a replier that checks fit before offering a call. For one person sending DMs from signals use signal-dm-system; for enrichment, giveaway posts and a weekly report too use linkedin-lead-gen-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # LinkedIn sales team
 
 Most LinkedIn outreach fails before anyone reads it: it goes to people with no reason to talk this week, it opens with the product, nobody writes a second time, and replies sit for days. Five agents each take one of those failures. They share a single lead table, where each lead carries one status and only the agent that owns that status may touch it. Every message is a draft until a person approves it.
+
+**Use another skill when:** one person writes and sends (signal-dm-system), you need contact data, giveaway posts and a report (linkedin-lead-gen-team), or replies are already piling up (linkedin-inbox-team).
 
 ## Start by asking
 1. Which companies and which job titles buy, and who do you turn away?
@@ -62,12 +64,26 @@ A person owns "waiting for approval" and "booked". Nobody owns "parked" (it wait
 - One to three sentences, their language and tone, one question at most, nothing on price, features, dates or customers beyond the context file; when unsure, promise to confirm and check with the team. If asked whether messages are automated, say truthfully that an assistant drafts and a person approves and sends.
 - Once booked, a short note for the call: why they agreed in their words, what was already said, and three questions to ask.
 
+## What you hand over
+- The lead table, each row with one status, one owner and its next step.
+- For each lead at 70 or more: the research note with a link on every fact, and an opener waiting for a yes. `examples/research-note.md` is a finished one.
+- Each morning: who is due a follow-up, with the angle to use next.
+- For each booked call: why they agreed, what was said and three questions to ask.
+
+## If something is missing
+- A lead has no event link or date: it stays at "found" and goes back to the prospector.
+- The note can't show who owns the problem: score those points 0 and say what would settle it.
+- A reply asks something the context file doesn't cover: promise to check, and ask the team the same day.
+- Nobody approves drafts for a day: tell them how many people are waiting and how long. Send nothing.
+
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns). `--today` is there only because the sample dates are fixed, so leave it off for your own files.
+
 ```bash
-python3 linkedin-outbound/skills/linkedin-outbound/scripts/lead_tracker.py check --tracker leads.csv --never never.csv          # owners, never-contact, scores, angles, who is due
-python3 signal-engine/skills/signal-engine/scripts/draft_gate.py check draft.txt --type linkedin --proof proof.md       # every opener, follow-up and reply before review
-python3 signal-engine/skills/signal-engine/scripts/slop_check.py draft.txt                                              # stock phrases and machine-writing tells
-python3 agent-teams/skills/agent-teams/scripts/schedule_check.py lint --jobs jobs.csv                               # the team's schedule before anything runs on it
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/lead_tracker.py check --tracker examples/lead-tracker.csv --never examples/never-contact.csv --today 2026-12-21   # exit 1: the sample table has six problems to find
+python3 scripts/draft_gate.py check examples/opener.txt --type linkedin --proof examples/proof.md           # every opener, follow-up and reply before review
+python3 scripts/slop_check.py examples/opener.txt                                                    # stock phrases and machine-writing tells
 ```
 
 ## Test before scheduling
@@ -82,4 +98,10 @@ python3 agent-teams/skills/agent-teams/scripts/schedule_check.py lint --jobs job
 - Keep messaging someone who replied, said no, or was parked without a new event.
 - Run high volumes: LinkedIn limits invitations and messages and its terms restrict automation, so keep numbers low and send by hand when the tool is in doubt.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `templates/lead-tracker.csv`: the columns of the shared table.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads first, and the starting schedule.
+- `examples/`: a research note with its opener, a lead table with mistakes in it and a never-contact list. All made up.
+- `scripts/`: `lead_tracker.py`, `draft_gate.py` (uses `slop_check.py`), `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

@@ -1,15 +1,17 @@
 ---
 name: seo-ai-search-desk
-description: "Search and AI-search work in five steps: audit (technical issues ranked by clicks at stake, AI crawler access), keywords (clusters by shared results, gaps competitors prove), content (briefs, decay refreshes, titles and descriptions, internal links, structured data, pages from a pattern), AI search (question lists, answer-first sections, video answers, citation and mention gaps) and the monthly read over two equal windows. Use when a team wants the work an agency bills for each month, run on its own data."
+description: "Use when a team wants monthly search work run on its own exports: a technical audit ranked by clicks at stake, checking whether AI crawlers can reach the site, keyword clusters and gaps, content briefs, refreshing pages that lost clicks, titles and descriptions, internal links, structured data, being named in AI answers, or a monthly search report. For getting videos cited use video-ai-search."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 
 # Search and AI search desk
 
 Search work drowns in warnings. This desk ranks everything by clicks at stake, changes one thing at a time so the result can be read a month later, and treats AI answers as a second results page with its own weekly check.
+
+**Use another skill when:** the answer is a video (video-ai-search), you only want the weekly check of who AI assistants name (signal-engine), or the pages to fix are ad landing pages (awareness-funnel-map).
 
 ## Start by asking
 1. Which search console property and crawler, and which keyword tool?
@@ -27,29 +29,43 @@ Search work drowns in warnings. This desk ranks everything by clicks at stake, c
 
 ## Role rules
 ### Auditor
-- Each issue is listed with the search clicks riding on the pages it affects; crawler access is confirmed by actually fetching pages as each bot, since the robots file alone can mislead.
+- Each issue is listed with the search clicks riding on the pages it affects; crawler access is confirmed in the server or CDN log, since the robots file alone can mislead (`references/five-steps.md`, step 1).
 
 ### Keyword desk
 - Keywords share a page when they share results; extend a ranking page before creating one.
 
 ### Content desk
-- Refresh only what aged; titles and descriptions changed alone; three to five internal links per round; structured data only for what a visitor sees; pattern pages only with unique data.
+- Refresh only what aged; titles and descriptions changed alone; three to five internal links per round; structured data only for what a visitor sees, and no FAQ markup for looks (Google stopped showing it in May 2026); pattern pages only with unique data.
 
 ### AI search desk
-- The same questions asked every week, citations logged; video answers with the answer in the first minute and corrected captions.
+- The same questions asked every week, citations logged; each flagged question gets an answer-first section on the page that should own it, or a video answer. Reports counts, never a reason it can't see.
 
 ### Reporter
 - Two equal windows, the biggest movers with the reason the data shows, results of last month's changes, and three fixes.
 
+## What you hand over
+- The monthly list: every issue with the clicks riding on it, highest first, and the three to fix now. `examples/monthly-read.md` is a finished one.
+- Briefs and rewrites, one change per page so the result can be read next month, waiting for a yes.
+- Weekly: which buyer questions name you, name a competitor, or cite a page you could appear on.
+
+## If something is missing
+- No search console access: no ranking by clicks. List the issues and say which can't be ranked.
+- Fewer than two equal windows of data: report the state, not a trend.
+- A page has too few clicks to judge a change (under about 50 a month): change it, but don't claim a result.
+- You can't fetch a page as the bot: say "allowed by robots.txt, not confirmed".
+
 ## Checks
+Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns).
+
 ```bash
-python3 growth-plays/skills/growth-plays/scripts/seo_checks.py robots --robots robots.txt
-python3 growth-plays/skills/growth-plays/scripts/seo_checks.py decay --pages pages.csv
-python3 growth-plays/skills/growth-plays/scripts/seo_checks.py ctr --pages pages.csv
-python3 growth-plays/skills/growth-plays/scripts/seo_checks.py cannibal --pairs pairs.csv
-python3 growth-plays/skills/growth-plays/scripts/seo_checks.py clusters --serps serps.csv
-python3 growth-plays/skills/growth-plays/scripts/seo_checks.py titles --crawl crawl.csv
-python3 signal-engine/skills/signal-engine/scripts/answer_share.py report runs.csv --us "Your Co" --competitors "A,B"
+python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/seo_checks.py robots --robots examples/robots.txt        # exit 1: the sample blocks an answer crawler
+python3 scripts/seo_checks.py decay --pages examples/seo-pages.csv        # exit 1: four pages are losing clicks
+python3 scripts/seo_checks.py ctr --pages examples/seo-pages.csv          # exit 1: two titles underperform
+python3 scripts/seo_checks.py cannibal --pairs examples/seo-pairs.csv     # exit 1: two pages compete for one query
+python3 scripts/seo_checks.py clusters --serps examples/seo-serps.csv
+python3 scripts/seo_checks.py titles --crawl examples/seo-crawl.csv       # exit 1: missing and duplicate titles
+python3 scripts/answer_share.py report examples/answer-runs.csv --us Tallowmere --competitors "Kestrel Spend,Arbolt" --previous examples/answer-runs-last-week.csv
 ```
 
 ## Never
@@ -58,4 +74,10 @@ python3 signal-engine/skills/signal-engine/scripts/answer_share.py report runs.c
 - Change robots.txt, a redirect, a noindex or a published page without a yes.
 - Buy links or trade them in bulk.
 
-Run the checks from the GTM-OS root. Every role reads one shared [company-brain](../../../company-brain/); the job list goes through [agent-teams](../../../agent-teams/)'s schedule check before anything runs on a schedule.
+Every role reads the same facts: a company brain folder if you have one (the company-brain skill makes one), otherwise `templates/context.md`, filled in. Put the job list through `scripts/schedule_check.py lint` before anything runs on a schedule.
+
+## Files
+- `references/five-steps.md`: how to do each step, the crawler test, the brief, the refresh, structured data today, and the report's shape.
+- `templates/context.md`, `templates/jobs.csv`: what every role reads, and the starting schedule.
+- `examples/`: search, crawl and AI-answer exports and one monthly read. All made up.
+- `scripts/`: `seo_checks.py`, `answer_share.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

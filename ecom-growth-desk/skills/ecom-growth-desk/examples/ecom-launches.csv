@@ -1,0 +1,6 @@
+ad,bucket,product,is_hero,is_promo,spend
+a1,before-after,serum,y,n,4000
+a2,before-after,serum,y,y,3000
+a3,before-after,serum,y,n,2500
+a4,founder story,cream,n,n,800
+a5,before-after,serum,y,y,2600
