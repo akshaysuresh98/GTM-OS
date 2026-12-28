@@ -1,9 +1,9 @@
 ---
 name: ecom-growth-desk
-description: "Use when an online store wants its ads, landing pages, creators, email and numbers run as one weekly system, or asks to turn customer research into ad concepts, structure an ad account into campaigns, set test and scale rules, test the page after the click, plan email flows, or decide from margin after ads instead of the platform's return. For a sale period use sale-season-ad-team; for ads alone use paid-social-team."
+description: "Use when an online store wants its ads, landing pages, creators, email and numbers run as one weekly system, or asks to turn customer research into ad concepts, structure an ad account into campaigns, set test and scale rules, test the page after the click, plan email flows, find out why an ad or page doesn't sell, check ads against platform rules, audit ad account settings, or decide from margin after ads instead of the platform's return. For a sale period use sale-season-ad-team; for ads alone use paid-social-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 
@@ -42,16 +42,17 @@ Ecom teams usually lose money in the gaps: a winning angle never remade in other
 - One databank of customer words, verbatim with source and date; storylines and use moments drawn from it.
 
 ### Creative
-- Core concept first (idea, situation, angle, stage, bucket, format, feeling), on the card in `references/playbook.md`; one promise per ad; a winning angle remade in every format before a new idea.
+- Core concept first (idea, situation, angle, stage, bucket, format, feeling), on the card in `references/playbook.md`; one promise per ad; a winning angle remade in every format before a new idea. Copy answers the buyer's six questions, and new angles start from a feeling no rival runs, both in `references/copy-check.md`.
 
 ### Creators
 - Formats picked from posts far above their account's usual; creators priced against paid reach; shop affiliates clear a written bar before a sample.
 
 ### Ad account
 - Tests, growth, re-engagement and customers in separate campaigns, with the rules in `references/playbook.md`; tests read after two or three full days and never under the spend gate; every move proposed with its number.
+- Checks every batch against the platform's rules before launch, and the account's settings once a quarter, with `references/ad-rules-and-settings.md`.
 
 ### After the click
-- The page matches the ad; one change per test, called on revenue per visitor.
+- The page matches the ad and answers all six questions in `references/copy-check.md`; one change per test, called on revenue per visitor.
 
 ### Email and retention
 - Welcome, abandoned cart and next-order flows first, then win-back; retention ads with their own briefs; the steepest discounts stay on email. Sends only to people who agreed to get them.
@@ -80,6 +81,8 @@ python3 scripts/ecom_numbers.py margin --periods examples/ecom-periods.csv      
 python3 scripts/ecom_numbers.py tiers --days examples/ecom-days.csv --tiers examples/ecom-tiers.csv --current 2   # exit 1: a move up waits for a yes
 python3 scripts/ecom_numbers.py concentration --launches examples/ecom-launches.csv                # exit 1: too much on one format and one product
 python3 scripts/ecom_numbers.py rpv --test examples/ecom-test.csv                                  # exit 1: one arm is short of visitors
+python3 scripts/ad_checks.py words examples/ad-copy.txt                            # exit 1: seven things to look at before launch
+python3 scripts/ad_checks.py account --settings examples/account-settings.csv --platform-purchases 131 --store-orders 100   # exit 1: settings to fix, orders counted twice
 python3 scripts/ad_decision.py verdict --results examples/ads-results.csv --target-cpa 40 --spend-gate 80
 python3 scripts/ad_launch_check.py --plan examples/launch-plan.csv --campaign-budget 150 --now 2026-12-21T12:00:00+05:30
 ```
@@ -94,6 +97,8 @@ Every role reads the same facts: a company brain folder if you have one (the com
 
 ## Files
 - `references/playbook.md`: the databank, the concept card, the four campaigns, test and growth rules, page tests, email flows, and which number wins.
+- `references/copy-check.md`: the six questions a buyer asks, and how to find a feeling no rival uses.
+- `references/ad-rules-and-settings.md`, `templates/account-settings.csv`: what gets ads turned down, with sources, and the account settings to start from.
 - `templates/customer-words.csv`, `templates/context.md`, `templates/jobs.csv`: the databank, what every role reads, and the starting schedule.
 - `examples/`: store and ad exports and one weekly plan. All made up.
-- `scripts/`: `ecom_numbers.py`, `ad_decision.py`, `ad_launch_check.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.
+- `scripts/`: `ecom_numbers.py`, `ad_checks.py`, `ad_decision.py`, `ad_launch_check.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

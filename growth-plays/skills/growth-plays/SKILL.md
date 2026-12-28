@@ -3,7 +3,7 @@ name: growth-plays
 description: "Seven ready growth plays with steps, approval points, measures and stop rules (LinkedIn lead magnet with commenter tiers, account pages with the account's own numbers, a two-person content-plus-outbound loop, video answers for AI search, paid social creative testing, a creator program priced against paid reach, a seasonal sale run), plus checks that propose a kill, iterate, scale or wait per ad, find empty funnel stages, hold a sale push that breaks its limits and price a creator deal. Use when choosing or running one of these plays, deciding what to do with live ads, or pricing a creator. To run one play in depth use its own skill: lead-magnet-machine, abm-account-desk, two-person-gtm-stack, video-ai-search, paid-social-team, creator-program-method or sale-season-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 
@@ -48,6 +48,9 @@ python3 scripts/ad_decision.py fading --weekly weekly.csv
 python3 scripts/ad_decision.py pages --pages pages.csv
 # a launch plan checked row by row before anyone publishes; exit 1 on problems
 python3 scripts/ad_launch_check.py --plan launch.csv --campaign-budget 300 --naming 'Q1_[A-Za-z0-9_]+'
+# words a platform may object to, and account settings against what you want; exit 1 when a person has to look
+python3 scripts/ad_checks.py words copy.txt
+python3 scripts/ad_checks.py account --settings settings.csv --platform-purchases 131 --store-orders 100
 # short video: posts far above their account's usual, scale/keep/cut calls, buyer-quote angles, posting plan
 python3 scripts/content_numbers.py outliers --items items.csv
 python3 scripts/content_numbers.py calls --items calls.csv
@@ -57,7 +60,7 @@ python3 scripts/content_numbers.py matrix --plan plan.csv --accounts accounts.cs
 python3 scripts/own_history.py rate --history history.csv --current now.csv
 # a store: margin after ads, spend tiers, concentration, page tests on revenue per visitor, the affiliate bar
 python3 scripts/ecom_numbers.py margin --periods periods.csv
-# search: pages losing clicks, weak titles, competing pages, keyword clusters, AI crawlers in robots.txt
+# search: pages losing clicks, weak titles, competing pages, keyword clusters, sites that link to rivals only, AI crawlers in robots.txt
 python3 scripts/seo_checks.py decay --pages pages.csv
 ```
 Each script's `--help` lists its columns and exit codes. Python 3, standard library only.
@@ -70,4 +73,4 @@ Each script's `--help` lists its columns and exit codes. Python 3, standard libr
 
 ## Files
 - `references/plays.md`: the seven plays.
-- `scripts/ad_decision.py`, `scripts/ad_launch_check.py`, `scripts/content_numbers.py`, `scripts/own_history.py`, `scripts/creator_price.py`, `scripts/ecom_numbers.py`, `scripts/seo_checks.py`: the checks.
+- `scripts/ad_decision.py`, `scripts/ad_launch_check.py`, `scripts/ad_checks.py`, `scripts/content_numbers.py`, `scripts/own_history.py`, `scripts/creator_price.py`, `scripts/ecom_numbers.py`, `scripts/seo_checks.py`: the checks.

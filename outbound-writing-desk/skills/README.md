@@ -2,7 +2,7 @@
 
 | Skill | Use it for |
 |---|---|
-| `outbound-writing-desk` | The writing side of outbound in one desk: ICP, personas and offer definitions, trigger and pain finding, campaign angles, first messages and follow-ups, three-email sequences written for individual contributors, managers and heads of function, cold call scripts, the closing ask chosen by situation, reply handling, LinkedIn messages, a weekly outbound analysis and an idea stress test before anything is built |
+| `outbound-writing-desk` | The writing side of outbound in one desk: ICP, personas and offer definitions, trigger and pain finding, campaign angles, the shape of a campaign, first messages and follow-ups, three-email sequences written for individual contributors, managers and heads of function, cold call scripts, the closing ask chosen by situation, reply handling, LinkedIn messages, a weekly outbound analysis and an idea stress test before anything is built |
 
 ## Install (Claude Code)
 

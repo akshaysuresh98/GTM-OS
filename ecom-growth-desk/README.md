@@ -40,9 +40,15 @@ python3 scripts/ecom_numbers.py margin --periods examples/ecom-periods.csv      
 python3 scripts/ecom_numbers.py tiers --days examples/ecom-days.csv --tiers examples/ecom-tiers.csv --current 2   # exit 1: a move up waits for a yes
 python3 scripts/ecom_numbers.py concentration --launches examples/ecom-launches.csv                # exit 1: too much on one format and one product
 python3 scripts/ecom_numbers.py rpv --test examples/ecom-test.csv                                  # exit 1: one arm is short of visitors
+python3 scripts/ad_checks.py words examples/ad-copy.txt                            # exit 1: seven things to look at before launch
+python3 scripts/ad_checks.py account --settings examples/account-settings.csv --platform-purchases 131 --store-orders 100   # exit 1: settings to fix, orders counted twice
 python3 scripts/ad_decision.py verdict --results examples/ads-results.csv --target-cpa 40 --spend-gate 80
 python3 scripts/ad_launch_check.py --plan examples/launch-plan.csv --campaign-budget 150 --now 2026-12-21T12:00:00+05:30
 ```
+
+## Credits
+
+Two ideas in `references/copy-check.md`, checking copy against what a buyer has to believe and looking for the emotion no rival runs, come from Vince Nijhof's method "How we scale on Meta". The questions, examples and checks here are our own wording. No affiliation or endorsement.
 
 ## Disclaimer
 

@@ -90,7 +90,7 @@ Being found, and being named.
 
 | Module | Pick it when | Skills | Outreach rules |
 |---|---|---|---|
-| [seo-ai-search-desk](seo-ai-search-desk/) | you want search work ranked by clicks at stake, plus AI answers | 1 |  |
+| [seo-ai-search-desk](seo-ai-search-desk/) | you want search work ranked by clicks at stake, plus AI answers | 1 | yes |
 | [video-ai-search](video-ai-search/) | you want AI assistants to cite your videos | 1 |  |
 
 ## Running and measuring it
@@ -123,8 +123,8 @@ Each one has a single original. Skills carry an exact copy, so one folder can be
 |---|---|---|
 | `ask_first.py` | [agent-teams/skills/agent-teams/scripts/ask_first.py](agent-teams/skills/agent-teams/scripts/ask_first.py) | 50 |
 | `schedule_check.py` | [agent-teams/skills/agent-teams/scripts/schedule_check.py](agent-teams/skills/agent-teams/scripts/schedule_check.py) | 35 |
-| `compliance-and-safety.md` | [COMPLIANCE_AND_SAFETY.md](COMPLIANCE_AND_SAFETY.md) | 31 |
-| `outreach_guard.py` | [signal-engine/skills/signal-engine/scripts/outreach_guard.py](signal-engine/skills/signal-engine/scripts/outreach_guard.py) | 31 |
+| `compliance-and-safety.md` | [COMPLIANCE_AND_SAFETY.md](COMPLIANCE_AND_SAFETY.md) | 32 |
+| `outreach_guard.py` | [signal-engine/skills/signal-engine/scripts/outreach_guard.py](signal-engine/skills/signal-engine/scripts/outreach_guard.py) | 32 |
 | `slop_check.py` | [signal-engine/skills/signal-engine/scripts/slop_check.py](signal-engine/skills/signal-engine/scripts/slop_check.py) | 19 |
 | `draft_gate.py` | [signal-engine/skills/signal-engine/scripts/draft_gate.py](signal-engine/skills/signal-engine/scripts/draft_gate.py) | 15 |
 | `ad_decision.py` | [growth-plays/skills/growth-plays/scripts/ad_decision.py](growth-plays/skills/growth-plays/scripts/ad_decision.py) | 9 |
@@ -134,11 +134,13 @@ Each one has a single original. Skills carry an exact copy, so one folder can be
 | `deal_risk.py` | [deal-desk/skills/deal-desk/scripts/deal_risk.py](deal-desk/skills/deal-desk/scripts/deal_risk.py) | 5 |
 | `ad_launch_check.py` | [growth-plays/skills/growth-plays/scripts/ad_launch_check.py](growth-plays/skills/growth-plays/scripts/ad_launch_check.py) | 4 |
 | `account_engagement.py` | [deal-desk/skills/deal-desk/scripts/account_engagement.py](deal-desk/skills/deal-desk/scripts/account_engagement.py) | 2 |
+| `ad_checks.py` | [growth-plays/skills/growth-plays/scripts/ad_checks.py](growth-plays/skills/growth-plays/scripts/ad_checks.py) | 2 |
 | `answer_share.py` | [signal-engine/skills/signal-engine/scripts/answer_share.py](signal-engine/skills/signal-engine/scripts/answer_share.py) | 2 |
 | `creator_price.py` | [growth-plays/skills/growth-plays/scripts/creator_price.py](growth-plays/skills/growth-plays/scripts/creator_price.py) | 2 |
 | `ecom_numbers.py` | [growth-plays/skills/growth-plays/scripts/ecom_numbers.py](growth-plays/skills/growth-plays/scripts/ecom_numbers.py) | 2 |
 | `lead_tracker.py` | [linkedin-outbound/skills/linkedin-outbound/scripts/lead_tracker.py](linkedin-outbound/skills/linkedin-outbound/scripts/lead_tracker.py) | 2 |
 | `li_queue.py` | [linkedin-outbound/skills/linkedin-outbound/scripts/li_queue.py](linkedin-outbound/skills/linkedin-outbound/scripts/li_queue.py) | 2 |
+| `ad-rules-and-settings.md` | [paid-social-team/skills/paid-social-team/references/ad-rules-and-settings.md](paid-social-team/skills/paid-social-team/references/ad-rules-and-settings.md) | 1 |
 | `buying-signals.md` | [linkedin-outbound/skills/linkedin-sdr-team/references/buying-signals.md](linkedin-outbound/skills/linkedin-sdr-team/references/buying-signals.md) | 1 |
 | `messages.md` | [linkedin-outbound/skills/linkedin-outbound/references/messages.md](linkedin-outbound/skills/linkedin-outbound/references/messages.md) | 1 |
 | `seo_checks.py` | [growth-plays/skills/growth-plays/scripts/seo_checks.py](growth-plays/skills/growth-plays/scripts/seo_checks.py) | 1 |

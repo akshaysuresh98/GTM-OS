@@ -1,5 +1,5 @@
 """Tests for ad_decision.py, ad_launch_check.py, content_numbers.py, own_history.py and creator_price.py. Run: python -m unittest discover -s growth-plays/skills/growth-plays/scripts -p "test_*.py" """
-import subprocess, sys, unittest
+import subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -120,6 +120,73 @@ class SeoChecks(unittest.TestCase):
         self.assertIn('QUERY "spend cube": 2 pages', run("seo_checks.py", "cannibal", "--pairs", str(D / "seo-pairs.csv")).stdout)
         self.assertIn('CLUSTER "spend analysis": 2 keyword', run("seo_checks.py", "clusters", "--serps", str(D / "seo-serps.csv")).stdout)
         self.assertIn("same title on 2 pages", run("seo_checks.py", "titles", "--crawl", str(D / "seo-crawl.csv")).stdout)
+
+    def test_linkgap(self):
+        links, them = str(D / "seo-links.csv"), ("--competitors", "kestrel.example, https://www.arbolt.example/")
+        r = run("seo_checks.py", "linkgap", "--links", links, "--us", "https://www.tallowmere.example/", *them)
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("SITE procurementweekly.example: links to 2", r.stdout)      # www and bare are one site
+        self.assertIn("SITE erp-partners.example", r.stdout)
+        self.assertNotIn("SITE plantbuyers.example", r.stdout)                      # links to us already
+        self.assertNotIn("SITE sourcingcast.example", r.stdout)                     # one competitor only
+        self.assertNotIn("SITE blog.arbolt.example", r.stdout)                      # a competitor's own site
+        self.assertIn("SITE sourcingcast.example", run("seo_checks.py", "linkgap", "--links", links, "--us", "tallowmere.example", *them, "--min", "1").stdout)
+        self.assertNotIn("SITE packnews.example", r.stdout)                         # two parts of one competitor's site count once
+
+    def test_linkgap_needs_our_own_links(self):
+        links, them = str(D / "seo-links.csv"), ("--competitors", "kestrel.example,arbolt.example")
+        r = run("seo_checks.py", "linkgap", "--links", links, "--us", "other.example", *them)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("every site would look like a gap", r.stderr)
+        self.assertEqual(run("seo_checks.py", "linkgap", "--links", links, "--us", "other.example", *them, "--no-links-yet").returncode, 1)
+        r = run("seo_checks.py", "linkgap", "--links", links, "--us", "tallowmere.example", "--competitors", "kestrel.example,missing.example")
+        self.assertEqual(r.returncode, 2)                                           # a competitor with no rows is a missing export, not a finding
+        self.assertIn("missing.example", r.stderr)
+
+
+class AdChecks(unittest.TestCase):
+    def test_words(self):
+        r = run("ad_checks.py", "words", str(D / "ad-copy.txt"))
+        self.assertEqual(r.returncode, 1, r.stderr)
+        for line, kind in ((2, "about the reader"), (3, "health claim"), (3, "set time"), (4, "before and after"),
+                           (5, "absolute"), (6, "urgency"), (7, "figure")):
+            self.assertRegex(r.stdout, rf"line {line} .*{kind}")
+        self.assertNotRegex(r.stdout, r"line 1 ")
+        self.assertNotIn("approved", r.stdout.replace("doesn't mean approved", ""))
+
+    def test_words_without_a_flag_is_not_a_yes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "a.txt"
+            p.write_text("Two plants opened. Whose desk do the contracts land on?\nCounselling for depression, by phone.\n", encoding="utf-8")
+            r = run("ad_checks.py", "words", str(p))
+            self.assertEqual(r.returncode, 0, r.stdout)
+            self.assertIn("doesn't mean approved", r.stdout)
+            p.write_text("\n", encoding="utf-8")
+            self.assertEqual(run("ad_checks.py", "words", str(p)).returncode, 2)
+
+    def test_words_leaves_colours_and_breakages_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "a.txt"
+            p.write_text("Your black bag, back in stock.\nThe day your zip broke.\n", encoding="utf-8")
+            r = run("ad_checks.py", "words", str(p))
+            self.assertEqual(r.returncode, 0, r.stdout)
+            p.write_text("Are you broke?\nMeet other Black women near you.\nAre you over 50?\n", encoding="utf-8")
+            self.assertEqual(run("ad_checks.py", "words", str(p)).stdout.count("about the reader"), 3)
+
+    def test_account(self):
+        s = str(D / "account-settings.csv")
+        r = run("ad_checks.py", "account", "--settings", s, "--platform-purchases", "131", "--store-orders", "100")
+        self.assertEqual(r.returncode, 1, r.stderr)
+        for part in ("FIX    Attribution setting", "FIX    Creative enhancements", "LOOK   Multi-advertiser ads",
+                     "KEPT   Recent buyers left out", "31% more"):
+            self.assertIn(part, r.stdout)
+        self.assertNotIn("FIX    Objective", r.stdout)
+        self.assertIn("38% fewer", run("ad_checks.py", "account", "--settings", s, "--platform-purchases", "62", "--store-orders", "100").stdout)
+
+    def test_account_bad_input(self):
+        s = str(D / "account-settings.csv")
+        for extra in (("--platform-purchases", "10"), ("--platform-purchases", "10", "--store-orders", "0")):
+            self.assertEqual(run("ad_checks.py", "account", "--settings", s, *extra).returncode, 2)
 
 
 class EcomNumbers(unittest.TestCase):

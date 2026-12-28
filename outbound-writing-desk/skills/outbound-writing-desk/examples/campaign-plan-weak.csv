@@ -1,0 +1,7 @@
+step,day,channel,action,only_if,purpose
+1,0,email,send,,the new plants
+2,1,email,send,no reply,the new plants
+3,3,linkedin,message,no reply,ask who owns it
+4,3,email,send,,follow up
+5,12,call,call,no reply,
+6,30,email,send,no reply,close

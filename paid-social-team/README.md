@@ -37,6 +37,8 @@ It runs every check in the skill on made-up sample files, starting with the job 
 ```bash
 python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
 python3 scripts/ad_launch_check.py --plan examples/launch-plan.csv --campaign-budget 150 --naming 'TEST-Q1_AS\d+_[a-z]+_[vs]\d+' --now 2026-12-21T12:00:00+05:30
+python3 scripts/ad_checks.py words examples/ad-copy.txt                            # exit 1: seven things to look at before launch
+python3 scripts/ad_checks.py account --settings examples/account-settings.csv --platform-purchases 131 --store-orders 100   # exit 1: settings to fix, orders counted twice
 python3 scripts/ad_decision.py verdict --results examples/ads-results.csv --target-cpa 40 --spend-gate 80
 python3 scripts/ad_decision.py funnel --ads examples/ads-funnel.csv
 python3 scripts/ad_decision.py stages --ads examples/ads-stages.csv

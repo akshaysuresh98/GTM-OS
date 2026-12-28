@@ -1,9 +1,9 @@
 ---
 name: product-visuals-brain
-description: "Use when AI product images look generic or don't match the real product, or someone wants prompts for a product being worn or used: chooses pose, camera position, light and setting before prompting, fills a prompt template, and checks each image against the real product photo. Comes with starter sets of poses, angles and light. For colours, claims, tone and other brand rules use brand-brain."
+description: "Use when AI product images look generic or don't match the real product, or someone wants prompts for a product being worn or used: chooses pose, camera position, light and setting before prompting, fills a prompt template, and checks each image against the real product photo. Comes with wording to paste for 14 poses, 7 camera angles and 7 kinds of light. For colours, claims, tone and other brand rules use brand-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 
@@ -34,7 +34,7 @@ Weak AI product images usually come from a vague prompt that leaves pose, angle 
 
 ## Role rules
 ### Prompt writer
-- Fills every slot of `rules/prompt-template.md` (product, wearer, pose, camera, light, setting, framing, what must stay true) and attaches the product photo and a photo of it in use. Changes one slot at a time between attempts.
+- Fills every slot of `rules/prompt-template.md` (product, wearer, pose, camera, light, setting, framing, what must stay true) and attaches the product photo and a photo of it in use. Takes the pose, camera and light lines from `references/ready-wording.md` and swaps the words in brackets. Changes one slot at a time between attempts.
 
 ### Image checker
 - Runs the checks in `rules/checks.md`; an image that changes the product's colour, cut, logo or texture is rejected, not retouched into a claim.
@@ -70,6 +70,7 @@ Every role reads the same facts: a company brain folder if you have one (the com
 
 ## Files
 - `templates/brain/`: the empty layout. Copy it to where your team keeps files, or lay out a new one with `scripts/brain_scaffold.py make --kind product-visuals --out <new folder>`.
+- `references/ready-wording.md`: lines to paste for each pose, angle and light, and what tends to go wrong.
 - `templates/context.md`, `templates/jobs.csv`: what every role reads first, and the starting schedule.
 - `examples/prompt-and-check.md`: a filled prompt, two attempts and their checks. Made up.
 - `scripts/`: `brain_scaffold.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists options.

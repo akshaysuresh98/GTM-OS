@@ -194,7 +194,7 @@
             {
               "name": "product-visuals-brain",
               "path": "product-visuals-brain/skills/product-visuals-brain",
-              "version": "1.2.0",
+              "version": "1.3.0",
               "own_scripts": [],
               "shared_files": [
                 "ask_first.py",
@@ -533,7 +533,7 @@
             {
               "name": "lead-magnet-machine",
               "path": "lead-magnet-machine/skills/lead-magnet-machine",
-              "version": "1.3.0",
+              "version": "1.4.0",
               "own_scripts": [],
               "shared_files": [
                 "ask_first.py",
@@ -566,11 +566,12 @@
             {
               "name": "signal-engine",
               "path": "signal-engine/skills/signal-engine",
-              "version": "1.2.0",
+              "version": "1.3.0",
               "own_scripts": [
                 "answer_share.py",
                 "draft_gate.py",
                 "export_linkedin.py",
+                "lead_sources.py",
                 "outreach_guard.py",
                 "signal_queue.py",
                 "slop_check.py"
@@ -705,8 +706,10 @@
             {
               "name": "outbound-writing-desk",
               "path": "outbound-writing-desk/skills/outbound-writing-desk",
-              "version": "1.3.0",
-              "own_scripts": [],
+              "version": "1.4.0",
+              "own_scripts": [
+                "campaign_shape.py"
+              ],
               "shared_files": [
                 "ask_first.py",
                 "compliance-and-safety.md",
@@ -847,9 +850,10 @@
             {
               "name": "paid-social-team",
               "path": "paid-social-team/skills/paid-social-team",
-              "version": "1.2.0",
+              "version": "1.3.0",
               "own_scripts": [],
               "shared_files": [
+                "ad_checks.py",
                 "ad_decision.py",
                 "ad_launch_check.py",
                 "ask_first.py",
@@ -916,9 +920,11 @@
             {
               "name": "ecom-growth-desk",
               "path": "ecom-growth-desk/skills/ecom-growth-desk",
-              "version": "1.2.0",
+              "version": "1.3.0",
               "own_scripts": [],
               "shared_files": [
+                "ad-rules-and-settings.md",
+                "ad_checks.py",
                 "ad_decision.py",
                 "ad_launch_check.py",
                 "ask_first.py",
@@ -1051,15 +1057,17 @@
             {
               "name": "seo-ai-search-desk",
               "path": "seo-ai-search-desk/skills/seo-ai-search-desk",
-              "version": "1.2.0",
+              "version": "1.3.0",
               "own_scripts": [],
               "shared_files": [
                 "answer_share.py",
                 "ask_first.py",
+                "compliance-and-safety.md",
+                "outreach_guard.py",
                 "schedule_check.py",
                 "seo_checks.py"
               ],
-              "outreach_rules": false
+              "outreach_rules": true
             }
           ]
         },
@@ -1174,8 +1182,9 @@
             {
               "name": "growth-plays",
               "path": "growth-plays/skills/growth-plays",
-              "version": "1.1.0",
+              "version": "1.2.0",
               "own_scripts": [
+                "ad_checks.py",
                 "ad_decision.py",
                 "ad_launch_check.py",
                 "content_numbers.py",

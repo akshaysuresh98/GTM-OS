@@ -1,9 +1,9 @@
 ---
 name: outbound-writing-desk
-description: "Use when someone needs outbound written: cold email sequences for an individual contributor, a manager or a head of function, a LinkedIn message, a cold call script with answers to brush-offs, the right closing ask, a reply to a prospect, a weekly read of outbound results, or a stress test of a campaign idea before it is built. It writes; to find accounts and signals use signal-engine or signal-outbound-team."
+description: "Use when someone needs outbound written: cold email sequences for an individual contributor, a manager or a head of function, a LinkedIn message, a cold call script with answers to brush-offs, the right closing ask, a reply to a prospect, a weekly read of outbound results, a stress test of a campaign idea before it is built, the shape of a campaign (channels, steps, waits), or an offer or value proposition made clear. It writes; to find accounts and signals use signal-engine or signal-outbound-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   part-of: gtm-os
 ---
 
@@ -30,7 +30,8 @@ Most outbound copy fails because it is written for nobody in particular. This de
 | Role | Runs | Hands to |
 |---|---|---|
 | Definer | once, then quarterly | writers |
-| Angle finder | per campaign | writers |
+| Angle finder | per campaign | planner |
+| Planner | per campaign | writers |
 | Writers | per campaign | a person to approve |
 | Caller prep | per call list | the caller |
 | Reply handler | per reply | a person to approve |
@@ -38,10 +39,13 @@ Most outbound copy fails because it is written for nobody in particular. This de
 
 ## Role rules
 ### Definer
-- ICP, personas and the offer in one line each, with the problem each persona feels.
+- ICP, personas and the offer in one line each, with the problem each persona feels. Builds the offer as in `references/offer.md`: what changes for the buyer, at three sizes, with every claim sorted by its proof.
 
 ### Angle finder
 - Triggers and pains with sources; one angle per campaign. Runs the idea stress test before anyone writes: two noes stop the campaign.
+
+### Planner
+- Channels, steps, waits and what stops them, from `references/campaign-shape.md`, checked with `scripts/campaign_shape.py` before anyone writes. Your own past results win over the starting rules.
 
 ### Writers
 - Sequences per seniority as in `references/sequences-calls-asks.md`; one problem per email; closing asks rotate by type; drafts pass the draft gate and the slop check.
@@ -56,7 +60,8 @@ Most outbound copy fails because it is written for nobody in particular. This de
 - Rates the week against the team's own history and names the step where the funnel drops.
 
 ## What you hand over
-- Per campaign: one line each for who, problem, offer and signal, then the sequence for each seniority, each email under its limit. `examples/sequences.md` has all three.
+- Once, then quarterly: the offer at three sizes and the claims in four piles. `examples/offer.md` is a finished one.
+- Per campaign: one line each for who, problem, offer and signal, the plan step by step, then the sequence for each seniority, each email under its limit. `examples/sequences.md` has all three.
 - Per call list: the six-part script and the brush-offs, on one page.
 - Weekly: where the funnel drops against your own history and the one thing to change.
 
@@ -81,6 +86,7 @@ Run these from this skill's folder. They work as written on the sample files; pu
 
 ```bash
 python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/campaign_shape.py check examples/campaign-plan.csv --people 140      # the plan: steps, waits, stops, list size
 python3 scripts/draft_gate.py check examples/head-email-1.txt --type first-email --proof examples/proof.md
 python3 scripts/draft_gate.py check examples/head-email-2.txt --type follow-up --proof examples/proof.md
 python3 scripts/slop_check.py examples/head-email-1.txt
@@ -96,6 +102,8 @@ Every role reads the same facts: a company brain folder if you have one (the com
 
 ## Files
 - `references/sequences-calls-asks.md`: what changes by seniority, the three-email shape, the call script, brush-offs, closing asks by situation, reply rules, and the idea stress test.
+- `references/offer.md`: from what it is to what changes, three sizes, and which claims to lead with.
+- `references/campaign-shape.md`: shapes to start from, waits, and what to do when something happens on the way.
 - `templates/context.md`, `templates/jobs.csv`: what every role reads, and the starting schedule.
-- `examples/`: three sequences for one campaign, two of the emails as files, and campaign results. All made up.
-- `scripts/`: `draft_gate.py` (uses `slop_check.py`), `own_history.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.
+- `examples/`: three sequences for one campaign, two of the emails as files, an offer, a campaign plan (and a weak one), and campaign results. All made up.
+- `scripts/`: `campaign_shape.py`, `draft_gate.py` (uses `slop_check.py`), `own_history.py`, `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

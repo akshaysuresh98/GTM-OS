@@ -1,0 +1,5 @@
+step,day,channel,action,only_if,purpose
+1,0,linkedin,invite,,"be a name they have seen, no pitch in the note"
+2,2,email,send,no reply,the new plants and the contracts signed there
+3,5,linkedin,message,invite accepted and no reply,ask who picks these up on their team
+4,9,email,send,no reply,"leave one useful line, and make no easy"

@@ -1,9 +1,9 @@
 ---
 name: lead-magnet-machine
-description: "Use when a team wants inbound leads from LinkedIn giveaway posts: comment-a-keyword posts, choosing or building the giveaway, turning standout posts into reusable ideas, briefing the visual, sorting commenters into tiers, or drafting the DMs and follow-ups after a post. For weekly posting without giveaways use linkedin-content-team or linkedin-post-team; for cold LinkedIn DMs use signal-dm-system."
+description: "Use when a team wants inbound leads from LinkedIn giveaway posts: comment-a-keyword posts, choosing or building the giveaway, turning standout posts into reusable ideas, briefing the visual, sorting commenters into tiers, checking everything before a giveaway goes live, or drafting the comment replies, DMs and follow-ups after a post. For weekly posting without giveaways use linkedin-content-team or linkedin-post-team; for cold LinkedIn DMs use signal-dm-system."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   part-of: gtm-os
 ---
 
@@ -50,6 +50,7 @@ Posts that bring leads are built, not improvised: from what buyers already read,
 - One building block per post; the giveaway is built first and passes the giveaway test; the visual shows its depth and carries the trigger word, which the post's text never asks for.
 
 ### Commenter desk
+- Before the post: runs the check in `references/launch-day.md` with someone who didn't write it; one "no" and the post waits. Under the post: drafts replies from the same page, never the same line twice in a row, for a person to type.
 - Tiers each commenter by role and company with the written rule; everyone who asked gets the resource; tier one and two also get one question. Two follow-ups at most, a day apart, stopped by any reply. The booking link goes only to people who fit and have shown interest. A prep note for each call.
 
 ## What you hand over
@@ -93,6 +94,7 @@ Every role reads the same facts: a company brain folder if you have one (the com
 
 ## Files
 - `references/building-blocks.md`: the building-block card, the giveaway test, the post shape, the visual brief, the tiers and the messages.
+- `references/launch-day.md`: the check before the post goes up, and replies for each kind of comment.
 - `templates/context.md`, `templates/jobs.csv`: what every role reads, and the starting schedule.
 - `examples/`: niche posts and one giveaway post from building block to call prep. All made up.
 - `scripts/`: `content_numbers.py`, `draft_gate.py` (uses `slop_check.py`), `schedule_check.py`. Python 3, standard library only; `--help` lists columns.

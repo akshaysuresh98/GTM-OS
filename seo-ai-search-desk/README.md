@@ -12,6 +12,7 @@ Search work drowns in warnings. This desk ranks everything by clicks at stake, c
 | Keyword desk | monthly | content desk |
 | Content desk | weekly | a person to approve |
 | AI search desk | weekly | content desk |
+| Link desk | quarterly | a person to approve |
 | Reporter | monthly | the team |
 
 Each role's rules, what it never does and where a person decides are in [skills/seo-ai-search-desk/SKILL.md](skills/seo-ai-search-desk/SKILL.md).
@@ -39,6 +40,7 @@ python3 scripts/seo_checks.py ctr --pages examples/seo-pages.csv          # exit
 python3 scripts/seo_checks.py cannibal --pairs examples/seo-pairs.csv     # exit 1: two pages compete for one query
 python3 scripts/seo_checks.py clusters --serps examples/seo-serps.csv
 python3 scripts/seo_checks.py titles --crawl examples/seo-crawl.csv       # exit 1: missing and duplicate titles
+python3 scripts/seo_checks.py linkgap --links examples/seo-links.csv --us tallowmere.example --competitors kestrel.example,arbolt.example   # exit 1: two sites link to both rivals and not to you
 python3 scripts/answer_share.py report examples/answer-runs.csv --us Tallowmere --competitors "Kestrel Spend,Arbolt" --previous examples/answer-runs-last-week.csv
 ```
 

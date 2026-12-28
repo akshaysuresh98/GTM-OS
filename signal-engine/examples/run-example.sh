@@ -11,6 +11,8 @@ echo "=== screen today's accounts ==="
 python3 "$S/signal_queue.py" screen candidates.csv --today 2026-12-14 --worked accounts.csv \
   --exclusions exclusions.csv --contacted contacted.csv --max 5 --holdout 0.15 --out out/today.csv
 cat out/today.csv
+echo; echo "=== which lists of companies are worth copying from? (one is unchecked, two are dropped on purpose) ==="
+python3 "$S/lead_sources.py" rate lead-sources.csv --today 2026-12-28; echo "(exit $?)"
 echo; echo "=== check a good draft ==="
 python3 "$S/draft_gate.py" check draft-good.txt --type first-email --proof proof.md; echo "(exit $?)"
 echo; echo "=== check a weak draft (blocked on purpose) ==="

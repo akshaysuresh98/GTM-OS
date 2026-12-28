@@ -8,7 +8,8 @@ Each role reads `house-rules.md` and the context files first, works only on rows
 2. Search the last 7 days for each signal type: funding announcements in your industry; a new marketing, sales or buying leader; live job ads that use your category keywords. Open the careers page to confirm the ad is live.
 3. Open every source. Keep a candidate only if the page shows a date inside its window (funding 60 days, new leader 90 days, hiring while the ad is live) and the company fits the ICP and isn't on the never list.
 4. Write the candidates to `candidates.csv` and run `signal_queue.py screen` (dedupe, exclusions, 90-day cooldown, fit, cap of 5, 15% holdout).
-5. Add each kept row to Accounts: company, website, signal type, the signal in under 20 words with its date, signal date, signal link, fit, group, play_id, status New.
+5. Once a quarter, try new places to look with `lead-sources.md`. Their companies enter at step 4 like the rest, and still need a dated signal before anyone writes.
+6. Add each kept row to Accounts: company, website, signal type, the signal in under 20 words with its date, signal date, signal link, fit, group, play_id, status New.
 
 **Output:** `Finder: DONE, N checked, K added, D dropped`, then one line per drop with its reason.
 

@@ -11,4 +11,5 @@ run 1 python3 scripts/seo_checks.py ctr --pages examples/seo-pages.csv
 run 1 python3 scripts/seo_checks.py cannibal --pairs examples/seo-pairs.csv
 run 0 python3 scripts/seo_checks.py clusters --serps examples/seo-serps.csv
 run 1 python3 scripts/seo_checks.py titles --crawl examples/seo-crawl.csv
+run 1 python3 scripts/seo_checks.py linkgap --links examples/seo-links.csv --us tallowmere.example --competitors kestrel.example,arbolt.example
 run 0 python3 scripts/answer_share.py report examples/answer-runs.csv --us Tallowmere --competitors "Kestrel Spend,Arbolt" --previous examples/answer-runs-last-week.csv

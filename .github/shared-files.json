@@ -2,6 +2,8 @@
   "_note": "Files a skill carries as an exact copy so it works when installed alone. Edit the original, then run python3 .github/scripts/sync_shared.py. \"same\" lists other files that must stay equal to the first.",
   "sources": {
     "account_engagement.py": "deal-desk/skills/deal-desk/scripts/account_engagement.py",
+    "ad-rules-and-settings.md": "paid-social-team/skills/paid-social-team/references/ad-rules-and-settings.md",
+    "ad_checks.py": "growth-plays/skills/growth-plays/scripts/ad_checks.py",
     "ad_decision.py": "growth-plays/skills/growth-plays/scripts/ad_decision.py",
     "ad_launch_check.py": "growth-plays/skills/growth-plays/scripts/ad_launch_check.py",
     "answer_share.py": "signal-engine/skills/signal-engine/scripts/answer_share.py",
@@ -25,7 +27,8 @@
     "slop_check.py": "signal-engine/skills/signal-engine/scripts/slop_check.py"
   },
   "same": {
-    "signal-engine/automations/notify.py": ["campaign-dashboard/automations/notify.py", "company-brain/automations/notify.py", "deal-desk/automations/notify.py", "linkedin-outbound/automations/notify.py"]
+    "signal-engine/automations/notify.py": ["campaign-dashboard/automations/notify.py", "company-brain/automations/notify.py", "deal-desk/automations/notify.py", "linkedin-outbound/automations/notify.py"],
+    "paid-social-team/skills/paid-social-team/templates/account-settings.csv": ["ecom-growth-desk/skills/ecom-growth-desk/templates/account-settings.csv"]
   },
   "skills": {
     "abm-account-desk": ["account_engagement.py", "ask_first.py", "compliance-and-safety.md", "deal_risk.py", "draft_gate.py", "outreach_guard.py", "schedule_check.py", "slop_check.py"],
@@ -39,7 +42,7 @@
     "creator-ads-library-method": ["ad_decision.py", "ask_first.py", "content_numbers.py", "schedule_check.py"],
     "creator-program-method": ["ask_first.py", "compliance-and-safety.md", "content_numbers.py", "creator_price.py", "ecom_numbers.py", "outreach_guard.py", "schedule_check.py"],
     "deal-desk": ["ask_first.py"],
-    "ecom-growth-desk": ["ad_decision.py", "ad_launch_check.py", "ask_first.py", "ecom_numbers.py", "schedule_check.py"],
+    "ecom-growth-desk": ["ad-rules-and-settings.md", "ad_checks.py", "ad_decision.py", "ad_launch_check.py", "ask_first.py", "ecom_numbers.py", "schedule_check.py"],
     "full-funnel-sales-team": ["ask_first.py", "compliance-and-safety.md", "draft_gate.py", "outreach_guard.py", "own_history.py", "schedule_check.py", "slop_check.py"],
     "growth-plays": ["ask_first.py"],
     "gtm-brain": ["ask_first.py", "brain_scaffold.py", "compliance-and-safety.md", "outreach_guard.py", "schedule_check.py"],
@@ -64,13 +67,13 @@
     "marketing-lead-team": ["ad_decision.py", "ask_first.py", "compliance-and-safety.md", "outreach_guard.py", "schedule_check.py", "slop_check.py"],
     "outbound-writing-desk": ["ask_first.py", "compliance-and-safety.md", "draft_gate.py", "outreach_guard.py", "own_history.py", "schedule_check.py", "slop_check.py"],
     "paid-ads-brain": ["ad_decision.py", "ask_first.py", "brain_scaffold.py", "schedule_check.py"],
-    "paid-social-team": ["ad_decision.py", "ad_launch_check.py", "ask_first.py", "content_numbers.py", "schedule_check.py"],
+    "paid-social-team": ["ad_checks.py", "ad_decision.py", "ad_launch_check.py", "ask_first.py", "content_numbers.py", "schedule_check.py"],
     "product-visuals-brain": ["ask_first.py", "brain_scaffold.py", "schedule_check.py"],
     "sale-season-ad-team": ["ad_decision.py", "ad_launch_check.py", "ask_first.py", "schedule_check.py"],
     "sale-season-brain": ["ad_decision.py", "ask_first.py", "brain_scaffold.py", "schedule_check.py"],
     "sales-brain": ["ask_first.py", "brain_scaffold.py", "compliance-and-safety.md", "deal_risk.py", "draft_gate.py", "outreach_guard.py", "schedule_check.py", "slop_check.py"],
     "sales-cycle-desk": ["ask_first.py", "compliance-and-safety.md", "deal_risk.py", "draft_gate.py", "outreach_guard.py", "schedule_check.py", "slop_check.py"],
-    "seo-ai-search-desk": ["answer_share.py", "ask_first.py", "schedule_check.py", "seo_checks.py"],
+    "seo-ai-search-desk": ["answer_share.py", "ask_first.py", "compliance-and-safety.md", "outreach_guard.py", "schedule_check.py", "seo_checks.py"],
     "signal-dm-system": ["ask_first.py", "compliance-and-safety.md", "draft_gate.py", "lead_tracker.py", "outreach_guard.py", "schedule_check.py", "slop_check.py"],
     "signal-engine": ["ask_first.py", "compliance-and-safety.md"],
     "signal-outbound-team": ["ask_first.py", "compliance-and-safety.md", "draft_gate.py", "outreach_guard.py", "own_history.py", "schedule_check.py", "slop_check.py"],

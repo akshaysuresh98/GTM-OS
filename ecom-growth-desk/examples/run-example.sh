@@ -10,5 +10,7 @@ run 1 python3 scripts/ecom_numbers.py margin --periods examples/ecom-periods.csv
 run 1 python3 scripts/ecom_numbers.py tiers --days examples/ecom-days.csv --tiers examples/ecom-tiers.csv --current 2
 run 1 python3 scripts/ecom_numbers.py concentration --launches examples/ecom-launches.csv
 run 1 python3 scripts/ecom_numbers.py rpv --test examples/ecom-test.csv
+run 1 python3 scripts/ad_checks.py words examples/ad-copy.txt
+run 1 python3 scripts/ad_checks.py account --settings examples/account-settings.csv --platform-purchases 131 --store-orders 100
 run 0 python3 scripts/ad_decision.py verdict --results examples/ads-results.csv --target-cpa 40 --spend-gate 80
 run 0 python3 scripts/ad_launch_check.py --plan examples/launch-plan.csv --campaign-budget 150 --now 2026-12-21T12:00:00+05:30

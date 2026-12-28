@@ -1,0 +1,13 @@
+site,links_to,page,about
+www.procurementweekly.example,kestrel.example,https://www.procurementweekly.example/best-contract-tools,best contract tools list
+procurementweekly.example,arbolt.example,https://www.procurementweekly.example/best-contract-tools,best contract tools list
+plantbuyers.example,kestrel.example,https://plantbuyers.example/resources,resources page
+plantbuyers.example,https://www.arbolt.example/guide,https://plantbuyers.example/resources,resources page
+plantbuyers.example,tallowmere.example,https://plantbuyers.example/resources,resources page
+sourcingcast.example,kestrel.example,https://sourcingcast.example/ep-41,podcast episode
+erp-partners.example,arbolt.example,https://erp-partners.example/integrations,integrations page
+erp-partners.example,kestrel.example,https://erp-partners.example/integrations,integrations page
+blog.arbolt.example,kestrel.example,https://blog.arbolt.example/versus,comparison
+blog.arbolt.example,arbolt.example,https://blog.arbolt.example/versus,comparison
+packnews.example,arbolt.example,https://packnews.example/a,news
+packnews.example,shop.arbolt.example,https://packnews.example/b,news

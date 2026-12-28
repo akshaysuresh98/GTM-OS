@@ -9,7 +9,8 @@ Most outbound copy fails because it is written for nobody in particular. This de
 | Role | Runs | Hands to |
 |---|---|---|
 | Definer | once, then quarterly | writers |
-| Angle finder | per campaign | writers |
+| Angle finder | per campaign | planner |
+| Planner | per campaign | writers |
 | Writers | per campaign | a person to approve |
 | Caller prep | per call list | the caller |
 | Reply handler | per reply | a person to approve |
@@ -34,6 +35,7 @@ It runs every check in the skill on made-up sample files, starting with the job 
 
 ```bash
 python3 scripts/schedule_check.py lint --jobs templates/jobs.csv                   # the schedule: owners, approvers, caps
+python3 scripts/campaign_shape.py check examples/campaign-plan.csv --people 140      # the plan: steps, waits, stops, list size
 python3 scripts/draft_gate.py check examples/head-email-1.txt --type first-email --proof examples/proof.md
 python3 scripts/draft_gate.py check examples/head-email-2.txt --type follow-up --proof examples/proof.md
 python3 scripts/slop_check.py examples/head-email-1.txt

@@ -1,9 +1,9 @@
 ---
 name: signal-engine
-description: "A daily, draft-only GTM team of eight agent roles that finds accounts with fresh buying signals, researches them, writes and scores a first email and LinkedIn message, turns sales calls into LinkedIn posts, checks which companies AI assistants name for your buyers' questions, and drafts every follow-up. A person approves and sends everything. Use when the user wants signal-based outbound, a LinkedIn lead play, to be named or cited by ChatGPT and other AI assistants, an AI SDR or agent team for outbound, or a daily prospecting routine. For LinkedIn DMs sent by one person use signal-dm-system; for a named team of outbound agents use signal-outbound-team or icp-to-call-team."
+description: "A daily, draft-only GTM team of eight agent roles that finds accounts with fresh buying signals, researches them, writes and scores a first email and LinkedIn message, turns sales calls into LinkedIn posts, checks which companies AI assistants name for your buyers' questions, and drafts every follow-up. A person approves and sends everything. Use when the user wants signal-based outbound, a LinkedIn lead play, to be named or cited by ChatGPT and other AI assistants, an AI SDR or agent team for outbound, a daily prospecting routine, or places where companies like their customers are already listed (registers, member lists, awards, exhibitors). For LinkedIn DMs sent by one person use signal-dm-system; for a named team of outbound agents use signal-outbound-team or icp-to-call-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 
@@ -64,6 +64,9 @@ Only the people in `cleared.csv` go further. Exit code 2 means there is no usabl
 - **AI answer check** (Wednesday 10:00): ask the 10 questions in 3 fresh chats each, in each assistant you track. Log runs in `answer_share.py template` and report with `answer_share.py report --previous last-week.csv`. A question is flagged when a competitor is named in at least 2 runs and in more runs than you. Do the asking by hand unless the assistant's terms allow automated use and the owner has said yes.
 - **Act on flags**: for each flagged question, one answer page or post that answers in the first two sentences, compares fairly and uses sourced proof; profile updates on the review sites and directories the answers cite; a correction task for anything an answer gets wrong. Count a win only at 2 of 3 runs.
 - **Read the logs**: rows stuck in a status, dead signal links, drafts that keep getting `CHECK:`, runs that stopped early.
+
+## Once a quarter: new places to look
+Everyone filters the same databases. `references/lead-sources.md` shows eight kinds of list that say more (licence registers, trade associations, awards, exhibitors, public contracts) and how to try one out. Write down what you found per source, then run `python3 scripts/lead_sources.py rate sources.csv`: it keeps what is fresh, at least half fitting and allowed by its terms, and names what nobody has checked. Its companies go through `signal_queue.py screen` like any other.
 
 ## Measure
 - `play_id` on every row. After 8 weeks, compare meetings booked per 100 accounts with the holdout.

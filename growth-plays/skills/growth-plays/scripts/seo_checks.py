@@ -27,6 +27,11 @@ what needs a person's decision. Nothing here edits a page, a redirect or robots.
       crawl.csv: url, title, meta, indexable (yes/no). Missing or duplicate titles and
       descriptions on indexable pages, and lengths outside about 30-65 (title) and 70-160
       (description) characters.
+  seo_checks.py linkgap --links links.csv --us yoursite.com --competitors a.com,b.com [--min 2] [--no-links-yet]
+      links.csv: site, links_to, page, [about]. One row per link, from a link tool's export for you
+      and for each competitor: the site that links, the domain it links to, and the page the link is
+      on. Lists sites that link to --min competitors or more and not to you. It stops when your own
+      links or a named competitor's aren't in the file, because the list would be wrong without them.
   seo_checks.py robots --robots robots.txt [--path /]
       For each AI crawler name in the list below, whether robots.txt lets it fetch --path,
       and which group of rules decided. Separates bots that answer users from bots that
@@ -186,6 +191,41 @@ def titles(a):
     return 1 if probs else 0
 
 
+def host(v):
+    """A bare host name, so https://www.site.com/page and site.com are one site."""
+    h = v.strip().lower().split("://", 1)[-1].split("/", 1)[0].split("?", 1)[0].split(":", 1)[0].strip(".")
+    return h[4:] if h.startswith("www.") else h
+
+
+def linkgap(a):
+    us, rivals = host(a.us), sorted({host(c) for c in a.competitors.split(",") if c.strip()})
+
+    def within(h, owner):
+        return h == owner or h.endswith("." + owner)
+    sites, ours, seen = {}, set(), set()
+    for r in rows(a.links, ["site", "links_to", "page"]):
+        site, to = host(r["site"]), host(r["links_to"])
+        if not site or not to:
+            raise ValueError("every row needs a site and links_to")
+        if within(to, us):
+            ours.add(site)
+        for c in rivals:
+            if within(to, c):
+                seen.add(c)
+                sites.setdefault(site, {}).setdefault(c, (r["page"], r.get("about", "")))
+    if not ours and not a.no_links_yet:
+        raise ValueError(f"{a.links} has no link to {us}, so every site would look like a gap. Add your own export, or pass --no-links-yet if you have none")
+    if set(rivals) - seen:
+        raise ValueError(f"{a.links} has no link to {', '.join(sorted(set(rivals) - seen))}. Add that export, or leave the name out")
+    gaps = [(s, to) for s, to in sites.items() if len(to) >= a.min and s not in ours and not any(within(s, o) for o in (us, *rivals))]
+    for s, to in sorted(gaps, key=lambda g: (-len(g[1]), g[0])):
+        print(f"  SITE {s}: links to {len(to)} ({', '.join(sorted(to))})")
+        for page, about in sorted(set(to.values())):
+            print(f"    {page}{' · ' + about if about else ''}")
+    print(f"{len(gaps)} site(s) link to {a.min} or more of {len(rivals)} competitor(s) and not to you. Open each page before you decide it's worth a pitch.")
+    return 1 if gaps else 0
+
+
 def robots(a):
     groups, cur, last_ua = [], None, False
     with open(a.robots, encoding="utf-8") as f:
@@ -235,10 +275,11 @@ def main():
     p = s.add_parser("cannibal"); p.add_argument("--pairs", required=True); p.add_argument("--min-impressions", type=float, default=50)
     p = s.add_parser("clusters"); p.add_argument("--serps", required=True); p.add_argument("--overlap", type=int, default=4)
     p = s.add_parser("titles"); p.add_argument("--crawl", required=True)
+    p = s.add_parser("linkgap"); p.add_argument("--links", required=True); p.add_argument("--us", required=True); p.add_argument("--competitors", required=True); p.add_argument("--min", type=int, default=2); p.add_argument("--no-links-yet", action="store_true")
     p = s.add_parser("robots"); p.add_argument("--robots", required=True); p.add_argument("--path", default="/")
     a = ap.parse_args()
     try:
-        return {"decay": decay, "ctr": ctr, "cannibal": cannibal, "clusters": clusters, "titles": titles, "robots": robots}[a.cmd](a)
+        return {"decay": decay, "ctr": ctr, "cannibal": cannibal, "clusters": clusters, "titles": titles, "linkgap": linkgap, "robots": robots}[a.cmd](a)
     except (OSError, ValueError) as e:
         print(f"bad input: {e}", file=sys.stderr)
         return 2
