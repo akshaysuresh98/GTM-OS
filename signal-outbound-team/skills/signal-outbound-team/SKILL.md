@@ -76,6 +76,16 @@ Seven agents split the prospecting day between them, and they share one rule: wi
 - No true detail about the person: park the lead. Don't send a general message instead.
 - The CRM can't be checked: hold every message until someone confirms who is a customer or in an open deal.
 
+## Before anyone is written to
+Read `references/compliance-and-safety.md` before the first list or draft: the never-contact list, what a cold email has to say, LinkedIn's limits, and how long to keep people's details. Where it and this page differ, the stricter rule holds.
+
+```bash
+python3 scripts/outreach_guard.py contacts people.csv --never never-contact.csv --out cleared.csv     # before drafting, and again just before a person sends
+python3 scripts/outreach_guard.py email first-email.txt --name "SENDER" --company "COMPANY" --address "POSTAL ADDRESS"   # a first email: who is writing, and a way to say no
+```
+
+Only the people in `cleared.csv` go further. Exit code 2 means there is no usable never-contact list: stop and ask for it. "Nobody is on it" has to come from a person, never from you.
+
 ## Checks
 Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns).
 

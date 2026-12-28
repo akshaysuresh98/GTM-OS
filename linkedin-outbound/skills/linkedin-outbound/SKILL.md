@@ -30,12 +30,22 @@ If the `company-brain` module is set up, read `context/icp.md`, `personas.md`, `
 1. **Profiles first.** Check each sender's headline, about section and featured items against `references/playbook.md` (profile check). A stranger reads the profile before accepting.
 2. **Accounts, then people.** Start from target accounts (tier 1 to 3), then pick one to three people per account by role. Remove anyone on the exclusion list, current customers, open opportunities owned by someone else, and anyone reached in the past 90 days.
 3. **A reason with a source.** For each person, record one signal (role change, hiring for a related team, a post they wrote, a company announcement, an event) with where it came from and the date. No source, no personal line.
-4. **Build today's list.** `python3 scripts/li_queue.py queue prospects.csv --tracker tracker.csv --out outputs/queue.csv`. It ranks by tier and signal freshness, caps the day and the week, limits people per account, and skips anyone pending, excluded or recently contacted.
+4. **Build today's list.** `python3 scripts/li_queue.py queue prospects.csv --never never.csv --tracker tracker.csv --out outputs/queue.csv`. It ranks by tier and signal freshness, caps the day and the week, limits people per account, and skips anyone pending, excluded, recently contacted or on the never-contact list. It stops without that list.
 5. **Draft.** For each person, a connection note and two follow-ups using `references/messages.md`. Use buyers' own words from the brain; use only approved claims and sourced proof.
 6. **Lint.** `python3 scripts/li_queue.py lint outputs/drafts.csv`. Fix every failure (length, pitch in a note, a link in a note, stock phrases, invented familiarity, no source).
-7. **Hand over for sending.** `python3 scripts/li_queue.py handoff outputs/queue.csv outputs/drafts.csv --out outputs/handoff.md` gives the sender one checklist. They review, edit and send each one by hand, then log it with `li_queue.py log tracker.csv <id> invite`.
+7. **Hand over for sending.** `python3 scripts/li_queue.py handoff outputs/queue.csv outputs/drafts.csv --never never.csv --out outputs/handoff.md` checks the never-contact list again and gives the sender one checklist. They review, edit and send each one by hand, then log it with `li_queue.py log tracker.csv <id> invite`.
    When several agents share one lead table, `python3 scripts/lead_tracker.py check --tracker leads.csv --never never.csv` checks one owner per lead, the never-contact list, scores, follow-up limits and reused angles, and lists who is due.
 8. **Learn weekly.** `python3 scripts/li_queue.py stats tracker.csv`. Below 25% acceptance, fix targeting or the note before sending more. Move positive replies to the CRM only after the person approves the write. Turn corrections into rules in the brain.
+
+## Before anyone is written to
+Read `references/compliance-and-safety.md` before the first list or draft: the never-contact list, what a cold email has to say, LinkedIn's limits, and how long to keep people's details. Where it and this page differ, the stricter rule holds.
+
+```bash
+python3 scripts/outreach_guard.py contacts people.csv --never never-contact.csv --out cleared.csv     # before drafting, and again just before a person sends
+```
+
+Only the people in `cleared.csv` go further. Exit code 2 means there is no usable never-contact list: stop and ask for it. "Nobody is on it" has to come from a person, never from you.
+`li_queue.py queue` and `li_queue.py handoff` make the same check and won't run without `--never`.
 
 ## Rules that keep the account safe
 - **A person sends, from their own account.** No tools that log in as them, auto-send invites or messages, auto-visit profiles, or scrape LinkedIn. These break LinkedIn's User Agreement and can get the account restricted.

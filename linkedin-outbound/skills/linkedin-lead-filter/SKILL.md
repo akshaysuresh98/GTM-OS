@@ -60,6 +60,15 @@ Count one of the first two persona rows, never both, so the most a person can sc
 - Confidence: high / medium / low, with low-confidence signals excluded from personalisation.
 - Missing evidence is not a positive signal. Do not award points for guessed intent.
 
+## Before anyone is written to
+Read `references/compliance-and-safety.md` before the first list or draft: the never-contact list, what a cold email has to say, LinkedIn's limits, and how long to keep people's details. Where it and this page differ, the stricter rule holds.
+
+```bash
+python3 scripts/outreach_guard.py contacts people.csv --never never-contact.csv --out cleared.csv     # before drafting, and again just before a person sends
+```
+
+Only the people in `cleared.csv` go further. Exit code 2 means there is no usable never-contact list: stop and ask for it. "Nobody is on it" has to come from a person, never from you.
+
 ## Run the signal score
 
 ```bash

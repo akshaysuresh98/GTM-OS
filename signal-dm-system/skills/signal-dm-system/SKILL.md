@@ -59,6 +59,15 @@ Never message a cold list. Score each person who just did something, write to th
 - No approved proof: write without proof. No approver named: stop after the drafts and ask who approves.
 - The CRM can't be checked for customers and open deals: list the people as "not screened" and hold every message.
 
+## Before anyone is written to
+Read `references/compliance-and-safety.md` before the first list or draft: the never-contact list, what a cold email has to say, LinkedIn's limits, and how long to keep people's details. Where it and this page differ, the stricter rule holds.
+
+```bash
+python3 scripts/outreach_guard.py contacts people.csv --never never-contact.csv --out cleared.csv     # before drafting, and again just before a person sends
+```
+
+Only the people in `cleared.csv` go further. Exit code 2 means there is no usable never-contact list: stop and ask for it. "Nobody is on it" has to come from a person, never from you.
+
 ## Checks
 Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns). `--today` is there only because the sample dates are fixed, so leave it off for your own files.
 

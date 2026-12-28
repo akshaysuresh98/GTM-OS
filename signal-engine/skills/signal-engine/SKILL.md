@@ -48,6 +48,17 @@ Pick it when the client's goals include **leads from LinkedIn**, **being named b
    Exit 0 means ready for review, 1 means rewrite, 2 means a person looks first (after 2 rewrites, the row name starts with `CHECK:`).
 6. **Follow up** (08:30): approved emails become mailbox drafts, sent ones are found in the Sent folder, replies are sorted, and at most 2 follow-ups go out 3 working days apart, each under 60 words.
 
+## Before anyone is written to
+Read `references/compliance-and-safety.md` before the first list or draft: the never-contact list, what a cold email has to say, LinkedIn's limits, and how long to keep people's details. Where it and this page differ, the stricter rule holds.
+
+```bash
+python3 scripts/outreach_guard.py contacts people.csv --never never-contact.csv --out cleared.csv     # before drafting, and again just before a person sends
+python3 scripts/outreach_guard.py email first-email.txt --name "SENDER" --company "COMPANY" --address "POSTAL ADDRESS"   # a first email: who is writing, and a way to say no
+```
+
+Only the people in `cleared.csv` go further. Exit code 2 means there is no usable never-contact list: stop and ask for it. "Nobody is on it" has to come from a person, never from you.
+`signal_queue.py screen` makes the same check on companies and won't run without `--exclusions`. This one checks the named contact.
+
 ## Weekly
 - **Posts** (Monday 09:00): problems that appear both in recent sales calls and in the briefs become 3 LinkedIn post drafts under 1,300 characters. No prospect named, tagged or recognisable.
 - **AI answer check** (Wednesday 10:00): ask the 10 questions in 3 fresh chats each, in each assistant you track. Log runs in `answer_share.py template` and report with `answer_share.py report --previous last-week.csv`. A question is flagged when a competitor is named in at least 2 runs and in more runs than you. Do the asking by hand unless the assistant's terms allow automated use and the owner has said yes.

@@ -32,7 +32,25 @@ class LeadTable(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "x.csv"
             f.write_text("name,profile\nx,y\n")
-            self.assertEqual(run("check", "--tracker", str(f)).returncode, 2)
+            self.assertEqual(run("check", "--tracker", str(f), "--never", str(EX / "never-contact.csv")).returncode, 2)
+
+    def test_no_never_contact_list_stops_the_check(self):
+        r = run("check", "--tracker", str(EX / "lead-tracker.csv"), "--today", "2026-12-21")
+        self.assertEqual(r.returncode, 2)
+        self.assertNotIn("due", r.stdout)
+
+    def test_the_same_profile_written_another_way_is_still_barred(self):
+        head = "name,company,profile,signal,signal_link,signal_date,score,status,last_message_date,follow_ups,angles_used\n"
+        row = "Kai Moss,Oldmoor,https://www.linkedin.com/in/Kai-Moss/?locale=en,commented,https://example.com/p,2026-12-01,80,sent,2026-12-10,0,\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            f, n = Path(tmp) / "leads.csv", Path(tmp) / "never.csv"
+            f.write_text(head + row)
+            for listed in ("linkedin.com/in/kai-moss", "profile,reason\nhttps://linkedin.com/in/kai-moss/,asked to stop", "Oldmoor Ltd"):
+                n.write_text(listed + "\n")
+                r = run("check", "--tracker", str(f), "--never", str(n), "--today", "2026-12-21")
+                self.assertEqual(r.returncode, 1, listed)
+                self.assertIn("on the never-contact list", r.stdout)
+                self.assertNotIn("follow-up 1 due", r.stdout)
 
     def test_own_waits(self):
         """--waits 3,4,7 is a day 3, 7 and 14 cadence: three follow-ups, each with its own gap."""
@@ -42,7 +60,7 @@ class LeadTable(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp) / "leads.csv"
             f.write_text(head + "".join(rows))
-            r = run("check", "--tracker", str(f), "--today", "2026-12-21", "--waits", "3,4,7")
+            r = run("check", "--tracker", str(f), "--never", str(EX / "never-contact.csv"), "--today", "2026-12-21", "--waits", "3,4,7")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertRegex(r.stdout, r"Lead 0 .*follow-up 1 due")
         self.assertNotRegex(r.stdout, r"Lead 1 .*due")          # 3 days quiet, the second wait is 4

@@ -13,7 +13,7 @@ Everything up to the send runs on a schedule. The send stays with a person, beca
 
 ## Set up (10 minutes)
 
-1. Keep your data in a **private** repo or folder: `data/prospects.csv` (columns in `../skills/linkedin-outbound/templates/prospects.csv`) and `data/tracker.csv`.
+1. Keep your data in a **private** repo or folder: `data/prospects.csv` (columns in `../skills/linkedin-outbound/templates/prospects.csv`), `data/tracker.csv` and `data/never-contact.csv`: a profile, domain or company a row, with the reason. The run stops without that last one. If nobody is on it yet, put in one line with who says so: `none,THEIR NAME,DATE`.
 2. `cp linkedin-outbound/automations/config.env.example linkedin-outbound/automations/config.env` and edit the paths and caps.
 3. Try it once by hand from the repo root: `bash linkedin-outbound/automations/daily.sh`. It posts nothing unless `NOTIFY_SEND=1`.
 4. Optional, for drafts written automatically: set `DRAFTER` to a headless agent command that reads a prompt on stdin (for example `claude -p`, with its tools limited to reading files, writing the run folder and running `li_queue.py`). Without it, ask your agent in a chat: *"Draft notes for today's LinkedIn queue."* The agent only drafts once a person has answered the skill's opening questions (the `ANSWERS` file); until then the run builds the queue and says which questions are open.

@@ -11,9 +11,16 @@ CONFIG="${CONFIG:-$HERE/config.env}"
 : "${DRAFTER:=}" "${NOTIFY_SEND:=0}" "${ANSWERS:=gtm-answers/linkedin-outbound.json}"
 TODAY="${TODAY:-$(date +%F)}"; RUN="$OUT_DIR/$TODAY"; mkdir -p "$RUN"
 TRK=(); [ -f "$TRACKER" ] && TRK=(--tracker "$TRACKER")
+SEND=(); [ "$NOTIFY_SEND" = "1" ] && SEND=(--send)
+: "${NEVER:=}"
+# No list of who asked to stop, or a list that can't be read: nobody is drafted for today, and the summary says why.
+stop() {
+  { echo "Stopped before today's list."; tail -3 "$RUN/queue-log.txt"; } | tee "$RUN/summary.txt"
+  python3 "$HERE/notify.py" "$RUN/summary.txt" --title "LinkedIn hand-off for $TODAY: stopped" "${SEND[@]}"; exit 2
+}
 
-python3 "$LQ" queue "$PROSPECTS" --today "$TODAY" "${TRK[@]}" --daily "$DAILY_CAP" --weekly "$WEEKLY_CAP" \
-  --per-account "$PER_ACCOUNT" --cooldown-days "$COOLDOWN_DAYS" --out "$RUN/queue.csv" 2> "$RUN/queue-log.txt"
+python3 "$LQ" queue "$PROSPECTS" --never "$NEVER" --today "$TODAY" "${TRK[@]}" --daily "$DAILY_CAP" --weekly "$WEEKLY_CAP" \
+  --per-account "$PER_ACCOUNT" --cooldown-days "$COOLDOWN_DAYS" --out "$RUN/queue.csv" 2> "$RUN/queue-log.txt" || stop
 cat "$RUN/queue-log.txt"
 
 OPEN=""
@@ -27,9 +34,9 @@ if [ -n "$DRAFTER" ] && [ ! -f "$RUN/drafts.csv" ]; then
 fi
 if [ -f "$RUN/drafts.csv" ]; then
   python3 "$LQ" lint "$RUN/drafts.csv" > "$RUN/lint.txt"; echo "lint: $(tail -1 "$RUN/lint.txt")"
-  python3 "$LQ" handoff "$RUN/queue.csv" "$RUN/drafts.csv" --out "$RUN/handoff.md"
+  python3 "$LQ" handoff "$RUN/queue.csv" "$RUN/drafts.csv" --never "$NEVER" --out "$RUN/handoff.md"
 else
-  python3 "$LQ" handoff "$RUN/queue.csv" --out "$RUN/handoff.md"
+  python3 "$LQ" handoff "$RUN/queue.csv" --never "$NEVER" --out "$RUN/handoff.md"
 fi
 [ -f "$TRACKER" ] && python3 "$LQ" stale "$TRACKER" --today "$TODAY" --days "$STALE_DAYS" > "$RUN/stale.txt" && cat "$RUN/stale.txt"
 
@@ -39,5 +46,4 @@ fi
   [ -f "$RUN/lint.txt" ] && tail -1 "$RUN/lint.txt"
   [ -f "$RUN/stale.txt" ] && head -1 "$RUN/stale.txt"
   echo "Hand-off: $RUN/handoff.md"; } > "$RUN/summary.txt"
-SEND=(); [ "$NOTIFY_SEND" = "1" ] && SEND=(--send)
 python3 "$HERE/notify.py" "$RUN/summary.txt" --title "LinkedIn hand-off for $TODAY" "${SEND[@]}"

@@ -78,7 +78,7 @@ For the existing account-first queue, export prospects from Sales Navigator, you
 
 ```bash
 L=linkedin-outbound/skills/linkedin-outbound/scripts/li_queue.py
-python3 $L queue prospects.csv --tracker tracker.csv --out queue.csv
+python3 $L queue prospects.csv --never never.csv --tracker tracker.csv --out queue.csv     # stops without the never-contact list
 python3 $L lint drafts.csv
 python3 $L stats tracker.csv
 ```

@@ -25,6 +25,9 @@ def pairs():
             raise SystemExit(f"shared-files.json names {skill}, which is not a skill here")
         for n in names:
             yield ROOT / m["sources"][n], home.parent / ("references" if n.endswith(".md") else "scripts") / n
+    for first, others in m.get("same", {}).items():     # not inside a skill, still one file in several places
+        for o in others:
+            yield ROOT / first, ROOT / o
 
 
 def main():

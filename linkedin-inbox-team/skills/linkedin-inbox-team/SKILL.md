@@ -72,6 +72,16 @@ Seven agents make sure every reply gets an answer, and that only people who fit 
 - The answer isn't in the context file: "let me check and come back to you today", and a note to whoever knows.
 - Two labels fit: pick the more careful one (objection over question, not now over interested).
 
+## Before anyone is written to
+Read `references/compliance-and-safety.md` before the first list or draft: the never-contact list, what a cold email has to say, LinkedIn's limits, and how long to keep people's details. Where it and this page differ, the stricter rule holds.
+
+```bash
+python3 scripts/outreach_guard.py contacts people.csv --never never-contact.csv --out cleared.csv     # before drafting, and again just before a person sends
+```
+
+Only the people in `cleared.csv` go further. Exit code 2 means there is no usable never-contact list: stop and ask for it. "Nobody is on it" has to come from a person, never from you.
+An opt-out in a reply goes on that list the same day, with the reason and the date, before anything else is drafted.
+
 ## Checks
 Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns).
 

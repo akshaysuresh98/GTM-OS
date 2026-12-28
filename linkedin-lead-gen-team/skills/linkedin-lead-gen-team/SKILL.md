@@ -82,6 +82,15 @@ Cramming lead generation into a single assistant tends to flatten every message 
 - No booking link or no rule for who gets it: the booker stops and asks.
 - Under five weeks of history: rate against targets written down first (`--targets`).
 
+## Before anyone is written to
+Read `references/compliance-and-safety.md` before the first list or draft: the never-contact list, what a cold email has to say, LinkedIn's limits, and how long to keep people's details. Where it and this page differ, the stricter rule holds.
+
+```bash
+python3 scripts/outreach_guard.py contacts people.csv --never never-contact.csv --out cleared.csv     # before drafting, and again just before a person sends
+```
+
+Only the people in `cleared.csv` go further. Exit code 2 means there is no usable never-contact list: stop and ask for it. "Nobody is on it" has to come from a person, never from you.
+
 ## Checks
 Run these from this skill's folder. They work as written on the sample files; put your own export in place of the `examples/` file (same columns).
 

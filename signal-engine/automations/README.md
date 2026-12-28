@@ -12,7 +12,7 @@ Four scheduled runs do everything up to the human step. Run them in the approver
 **Never automated here:** sending email, sending or accepting anything on LinkedIn, posting, commenting, writing to the CRM without approval, and using an AI assistant's app automatically where its terms don't allow it.
 
 ## Set up
-1. Keep your data in a **private** repo or folder: `data/candidates.csv` (columns in `../skills/signal-engine/scripts/signal_queue.py`), `data/accounts.csv`, `data/exclusions.csv`, `data/contacted.csv`, and the context files.
+1. Keep your data in a **private** repo or folder: `data/candidates.csv` (columns in `../skills/signal-engine/scripts/signal_queue.py`), `data/accounts.csv`, `data/exclusions.csv`, `data/contacted.csv`, and the context files. The run stops without `exclusions.csv`, or when a file named in the config isn't there. If nobody is excluded yet, put in one line with who says so: `none,THEIR NAME,DATE`.
 2. `cp signal-engine/automations/config.env.example signal-engine/automations/config.env` and edit it.
 3. Try it once by hand: `bash signal-engine/automations/daily.sh`. It posts nothing unless `NOTIFY_SEND=1`.
 4. Optional: set `AGENT` to a headless agent command that reads a prompt on stdin (for example `claude -p`), with tools limited to reading the web and context files and writing the run folder. Without it, run the prompt in a chat. The agent only drafts once a person has answered the skill's opening questions (the `ANSWERS` file); until then the run screens accounts and says which questions are open.

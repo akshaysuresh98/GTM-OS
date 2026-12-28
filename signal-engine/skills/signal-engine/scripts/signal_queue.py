@@ -16,21 +16,29 @@ hiring, other), signal (one line), signal_date (YYYY-MM-DD), signal_link, fit
 accounts.csv: rows already on your board (website, signal_link), so a rerun
 never adds the same account and signal twice.
 exclusions.csv: domain, reason (customers, open deals, partners, competitors,
-anyone who asked to stop).
-contacted.csv: domain, last_touch (YYYY-MM-DD).
+anyone who asked to stop). A company name works too. Required: without it, or when
+a row in it can't be matched to anyone, the run stops and writes nothing. If nobody is
+on it yet, a person says so with one line: none,THEIR NAME,DATE
+contacted.csv: domain, last_touch (YYYY-MM-DD). A date that can't be read stops the run.
+Without this file the cooldown isn't checked, and the report says so.
 
 Output columns: the input columns plus domain, freshness, group (work or
 holdout) and play_id. Every drop is printed with its reason. The holdout is
 decided by a hash of the domain, so an account always lands in the same group.
-Standard library only. It reads and writes CSV files; it contacts nobody.
+Exit codes: 0 done, 2 bad input, nothing written. Standard library only. It reads and
+writes CSV files; it contacts nobody.
 """
 import argparse
 import csv
 import datetime as dt
 import hashlib
+import pathlib
 import re
 import sys
 from urllib.parse import urlsplit
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import outreach_guard  # noqa: E402  (sibling script in this skill: the one reader of never-contact lists)
 
 WINDOWS = {"funding": 60, "new_leader": 90, "hiring": 30, "other": 30}
 TYPE_RANK = {"funding": 0, "new_leader": 0, "hiring": 1, "other": 2}
@@ -65,8 +73,26 @@ def valid_http_url(value):
 def read_csv(path):
     if not path:
         return []
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
+
+
+def stop(why):
+    print(f"Stopped, nothing written. {why}", file=sys.stderr)
+    return 2
+
+
+def last_touches(path):
+    """Domain to last touch. A row that can't be read stops the run: it would look like nobody was contacted."""
+    out = {}
+    for line, raw in enumerate(read_csv(path), 2):
+        r = {(k or "").strip().lower(): v for k, v in raw.items() if isinstance(v, str)}
+        d, when = domain_of(r.get("domain") or r.get("website")), parse_date(r.get("last_touch"))
+        if not d or not when:
+            raise ValueError(f"{path}, line {line}: needs a domain and a last_touch date as YYYY-MM-DD")
+        if d not in out or when > out[d]:
+            out[d] = when
+    return out
 
 
 def parse_date(s):
@@ -97,13 +123,12 @@ def screen(a):
     for item in a.window or []:
         k, _, v = item.partition("=")
         windows[k.strip()] = int(v)
-    excluded = {domain_of(r.get("domain") or r.get("website")): (r.get("reason") or "excluded")
-                for r in read_csv(a.exclusions)}
-    contacted = {}
-    for r in read_csv(a.contacted):
-        d, when = domain_of(r.get("domain") or r.get("website")), parse_date(r.get("last_touch"))
-        if d and when and (d not in contacted or when > contacted[d]):
-            contacted[d] = when
+    try:
+        never = outreach_guard.load_never(a.exclusions)
+        contacted = last_touches(a.contacted)
+    except (OSError, ValueError) as e:
+        return stop(e)
+    excluded = {(kind, domain_of(key) if kind == "domain" else key): why for (kind, key), why in never.why.items()}
     worked = {(domain_of(r.get("website") or r.get("domain")), (r.get("signal_link") or "").strip())
               for r in read_csv(a.worked)}
     worked_domains = {d for d, _ in worked}
@@ -129,8 +154,9 @@ def screen(a):
             reason = "signal date is in the future"
         elif (today - when).days > windows.get(st, windows["other"]):
             reason = f"{st} signal is {(today - when).days} days old (window {windows.get(st, windows['other'])})"
-        elif d in excluded:
-            reason = f"on the exclusion list ({excluded[d]})"
+        elif ("domain", d) in excluded or ("company", outreach_guard.company_key(r.get("company"))) in excluded:
+            why = excluded.get(("domain", d)) or excluded["company", outreach_guard.company_key(r.get("company"))]
+            reason = f"on the exclusion list ({why})"
         elif d in contacted and (today - contacted[d]).days < a.cooldown:
             reason = f"contacted {(today - contacted[d]).days} days ago (cooldown {a.cooldown})"
         elif (d, link) in worked:
@@ -180,6 +206,11 @@ def screen(a):
         f.close()
     print(f"Screened {len(rows)}: {work} to work today, {held} held back, {len(drops)} dropped.",
           file=sys.stderr)
+    if never.note():
+        print(f"  Exclusions: {never.note()}", file=sys.stderr)
+    if not a.contacted:
+        print("  WARNING: no --contacted file, so the cooldown wasn't checked. Someone here may have been written to lately.",
+              file=sys.stderr)
     for name, reason in drops:
         print(f"  dropped {name}: {reason}", file=sys.stderr)
     return 0
@@ -192,7 +223,7 @@ def main():
     s.add_argument("candidates")
     s.add_argument("--today")
     s.add_argument("--worked", help="accounts already on the board")
-    s.add_argument("--exclusions")
+    s.add_argument("--exclusions", required=True, help="who must never be worked; there is no way to run without it")
     s.add_argument("--contacted")
     s.add_argument("--cooldown", type=int, default=90, help="days since last touch (default 90)")
     s.add_argument("--max", type=int, default=5, help="accounts to work per day (default 5)")

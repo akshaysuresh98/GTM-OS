@@ -37,6 +37,15 @@ Run a complete, modular LinkedIn SDR operation. This is the orchestrator; specia
 - `linkedin-campaign-retro` — funnel diagnosis and campaign experiments.
 - `linkedin-outbound` — existing queue, linter, tracker and handoff workflow.
 
+## Before anyone is written to
+Read `references/compliance-and-safety.md` before the first list or draft: the never-contact list, what a cold email has to say, LinkedIn's limits, and how long to keep people's details. Where it and this page differ, the stricter rule holds.
+
+```bash
+python3 scripts/outreach_guard.py contacts people.csv --never never-contact.csv --out cleared.csv     # before drafting, and again just before a person sends
+```
+
+Only the people in `cleared.csv` go further. Exit code 2 means there is no usable never-contact list: stop and ask for it. "Nobody is on it" has to come from a person, never from you.
+
 ## Shared operating rules
 
 - Read the GTM-OS `company-brain` files when available: ICP, personas, buyer language, approved claims, proof, exclusions and operating rules.

@@ -3,17 +3,19 @@
 linter, and simple stats. Python 3, standard library only. It never logs in to LinkedIn,
 scrapes, or sends anything: every send is done by a person from their own account.
 
-  queue  prospects.csv [--today D] [--daily 15] [--weekly 80] [--per-account 2]
+  queue  prospects.csv --never never.csv [--today D] [--daily 15] [--weekly 80] [--per-account 2]
          [--cooldown-days 90] [--tracker tracker.csv] [--out queue.csv]
   lint   drafts.csv [--note-max 200] [--message-max 600]      exits 2 if any draft fails
   stats  tracker.csv
   stale  tracker.csv [--today D] [--days 21]                  invites to withdraw (no answer after N days)
   log    tracker.csv PERSON_ID ACTION [--accepted y] [--replied y] [--outcome X] [--date D]
-  handoff queue.csv drafts.csv [--out handoff.md]             the morning checklist for the sender
+  handoff queue.csv drafts.csv --never never.csv [--out handoff.md]   the morning checklist for the sender
 
 prospects.csv columns: person_id, name, title, company, company_domain, profile_url, tier (1-3),
   signal, signal_source, signal_date, connection (none, pending, connected), excluded (y/n),
-  last_contacted (YYYY-MM-DD or blank), owner
+  last_contacted (YYYY-MM-DD or blank), owner. Only a clear "n" in excluded counts as checked.
+never.csv: a profile, email, domain or company a row; everyone who asked to stop, plus customers and open deals.
+  queue and handoff stop without it. If nobody is on it yet, a person says so with one line: none,THEIR NAME,DATE
 tracker.csv columns: date, person_id, action (invite, message, follow_up), accepted (y/n/blank),
   replied (y/n/blank), outcome
 drafts.csv columns: person_id, kind (note, message, follow_up), text, source_used
@@ -21,8 +23,12 @@ drafts.csv columns: person_id, kind (note, message, follow_up), text, source_use
 import argparse
 import csv
 import datetime as dt
+import pathlib
 import re
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import outreach_guard  # noqa: E402  (sibling script in this skill: the one reader of never-contact lists)
 
 SIGNAL_HALF_LIFE_DAYS = 21
 TIER_POINTS = {"1": 30, "2": 18, "3": 8}
@@ -39,8 +45,16 @@ LINK = re.compile(r"https?://|www\.", re.I)
 
 
 def read(path):
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
+
+
+def never_list(path):
+    try:
+        return outreach_guard.load_never(path)
+    except (OSError, ValueError) as e:
+        print(f"Stopped, nothing written. {e}", file=sys.stderr)
+        sys.exit(2)
 
 
 def date(s):
@@ -61,7 +75,12 @@ def score(row, today):
 
 def cmd_queue(a):
     today = date(a.today) or dt.date.today()
+    never = never_list(a.never)
     rows = read(a.csv)
+    missing = [c for c in ("excluded", "last_contacted") if rows and c not in rows[0]]
+    if missing:
+        print(f"Stopped, nothing written. {a.csv} has no {' or '.join(missing)} column, so nobody in it has been checked.", file=sys.stderr)
+        return 2
     week_start = today - dt.timedelta(days=today.weekday())
     sent_this_week = 0
     if a.tracker:
@@ -77,11 +96,19 @@ def cmd_queue(a):
 
     scored = []
     for r in rows:
-        if (r.get("excluded") or "").strip().lower() in ("y", "yes", "true", "1"):
+        mark = (r.get("excluded") or "").strip().lower()
+        if mark in ("y", "yes", "true", "1"):
             skip(r, "on the exclusion list"); continue
+        if mark not in ("n", "no", "false", "0"):
+            skip(r, "excluded isn't y or n, so nobody has checked them"); continue
+        barred = outreach_guard.held_back(r, never)
+        if barred:
+            skip(r, barred); continue
         if not (r.get("signal_source") or "").strip() and (r.get("signal") or "").strip():
             skip(r, "signal has no source"); continue
         lc = date(r.get("last_contacted"))
+        if not lc and (r.get("last_contacted") or "").strip():
+            skip(r, "last_contacted isn't a date like 2026-12-31"); continue
         if lc and (today - lc).days < a.cooldown_days:
             skip(r, f"contacted in the last {a.cooldown_days} days"); continue
         conn = (r.get("connection") or "none").strip().lower()
@@ -212,11 +239,14 @@ def cmd_log(a):
 
 
 def cmd_handoff(a):
-    queue = read(a.queue)
+    never = never_list(a.never)
+    everyone = read(a.queue)
+    queue = [q for q in everyone if not outreach_guard.held_back(q, never)]
     drafts = {}
     for d in read(a.drafts) if a.drafts else []:
         drafts.setdefault(d.get("person_id"), []).append(d)
-    lines = [f"# LinkedIn hand-off: {len(queue)} people", "",
+    held = len(everyone) - len(queue)
+    lines = [f"# LinkedIn hand-off: {len(queue)} people" + (f", {held} held back by the never-contact list" if held else ""), "",
              "Review, edit and send each one yourself from your own account, then log it "
              "(`li_queue.py log tracker.csv <id> invite`). Skip anyone who doesn't feel right.", ""]
     not_ready = 0
@@ -254,7 +284,7 @@ def main():
     q = sub.add_parser("queue"); q.add_argument("csv"); q.add_argument("--today")
     q.add_argument("--daily", type=int, default=15); q.add_argument("--weekly", type=int, default=80)
     q.add_argument("--per-account", type=int, default=2); q.add_argument("--cooldown-days", type=int, default=90)
-    q.add_argument("--tracker"); q.add_argument("--out"); q.set_defaults(fn=cmd_queue)
+    q.add_argument("--tracker"); q.add_argument("--out"); q.add_argument("--never", required=True); q.set_defaults(fn=cmd_queue)
     l = sub.add_parser("lint"); l.add_argument("csv"); l.add_argument("--note-max", type=int, default=200)
     l.add_argument("--message-max", type=int, default=600); l.set_defaults(fn=cmd_lint)
     s = sub.add_parser("stats"); s.add_argument("csv"); s.set_defaults(fn=cmd_stats)
@@ -265,7 +295,7 @@ def main():
     lg.set_defaults(fn=cmd_log)
     h = sub.add_parser("handoff"); h.add_argument("queue"); h.add_argument("drafts", nargs="?")
     h.add_argument("--note-max", type=int, default=200); h.add_argument("--message-max", type=int, default=600)
-    h.add_argument("--out"); h.set_defaults(fn=cmd_handoff)
+    h.add_argument("--out"); h.add_argument("--never", required=True); h.set_defaults(fn=cmd_handoff)
     a = p.parse_args()
     sys.exit(a.fn(a) or 0)
 

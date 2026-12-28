@@ -141,10 +141,19 @@ class Lists(Folder):
         self.assertIn("1 of 2 rows", text)
         self.assertFalse(pathlib.Path("ready.csv").exists())
 
-    def test_no_never_contact_list_is_said_out_loud(self):
+    def test_no_never_contact_list_writes_nothing(self):
         self.combined()
-        self.assertIn("No never-contact list", run(list_clean.main, "ready", "people.csv", "--out", "r.csv")[1])
+        for args in ([], ["--never-contact", self.file("n.csv", "")], ["--never-contact", self.file("h.csv", "email,reason\n")],
+                     ["--never-contact", self.file("x.csv", "none\n")]):
+            code, text = run(list_clean.main, "ready", "people.csv", *args, "--out", "r.csv")
+            self.assertEqual(code, 2, text)
+            self.assertFalse(pathlib.Path("r.csv").exists(), text)
 
+    def test_a_person_can_say_nobody_is_on_the_list(self):
+        self.combined()
+        code, text = run(list_clean.main, "ready", "people.csv", "--never-contact", self.file("n.csv", "none,Sam,2026-12-28\n"), "--out", "r.csv")
+        self.assertEqual(code, 0, text)
+        self.assertIn("confirmed by Sam, 2026-12-28", text)
 
     def test_the_finished_examples_are_what_the_scripts_make(self):
         self.combined()

@@ -4,6 +4,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
+import already_processed
 from already_processed import is_new, slug_of
 from prepare_sheet_row import build_row, COLUMNS
 from not_in_sheet import not_in_sheet
@@ -28,6 +29,20 @@ class Nodes(unittest.TestCase):
         self.assertFalse(is_new(url, None, known={"jane-doe"}))
         self.assertFalse(is_new(url, [{"url": "https://linkedin.com/in/jane-doe"}], known=set()))
         self.assertFalse(is_new("", None, known=set()))
+
+    def test_a_lookup_that_never_arrived_is_not_a_new_person(self):
+        """Not wired, or the step before failed: hold the person instead of researching someone who may have said stop."""
+        def ctx(**given):
+            return type("Ctx", (), {"get_input": staticmethod(given.get)})
+        url = "https://linkedin.com/in/jane-doe"
+        r = already_processed.handler(ctx(linkedin_url=url))
+        self.assertEqual((r["is_new"], bool(r["problem"])), (False, True))
+        r = already_processed.handler(ctx(linkedin_url=url, history_lookup={"error": "401 not signed in"}))
+        self.assertEqual((r["is_new"], bool(r["problem"])), (False, True))
+        self.assertEqual(already_processed.handler(ctx(linkedin_url=url, seen_lookup=[])), {"is_new": True, "problem": ""})
+        self.assertFalse(not_in_sheet("a@example.com", None))
+        self.assertFalse(not_in_sheet("a@example.com", {"error": "quota"}))
+        self.assertTrue(not_in_sheet("a@example.com", {}))
 
     def test_row(self):
         d = {"best_email": "jane@fund.example.com", "work_email": "jane@fund.example.com",

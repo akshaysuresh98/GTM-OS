@@ -7,7 +7,7 @@ someone who asked us to stop is written to again, or a weak fit slips through to
 reads the shared table as a CSV, one row per lead, and lists every such problem. It sends
 nothing, changes nothing and calls no tool.
 
-  lead_tracker.py check --tracker leads.csv [--never never.csv] [--today YYYY-MM-DD]
+  lead_tracker.py check --tracker leads.csv --never never.csv [--today YYYY-MM-DD]
                         [--wait 3] [--second-wait 5] [--min-score 70] [--max-follow-ups 2]
                         [--waits 3,4,7]
       leads.csv columns: name, company, profile, signal, signal_link, signal_date, score,
@@ -17,7 +17,9 @@ nothing, changes nothing and calls no tool.
       parked, do not contact. Each status has one owner, so one lead has one owner at a time:
       found (researcher), researched (opener), waiting for approval (a person), sent
       (follow-ups), replied (replier), booked (a person), parked and do not contact (nobody).
-      never.csv: one column, profile or company; anyone on it may only be "do not contact".
+      never.csv: a profile, email, domain or company a row, with an optional "reason" column.
+      Anyone on it may only be "do not contact". Required: the check stops without it. If nobody
+      is on it yet, a person says so with one line: none,THEIR NAME,DATE
 
 Problems: an unknown status; the same profile twice; someone on the never list in any other
 status; a lead past "found" with no signal link or date; a lead at "researched" or later whose
@@ -31,7 +33,10 @@ maximum to three. A lead that replied is never due: a reply stops every follow-u
 Exit codes: 0 no problems (the due list may still have rows), 1 problems found, 2 bad input.
 Standard library only.
 """
-import argparse, csv, datetime as dt, sys
+import argparse, csv, datetime as dt, pathlib, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import outreach_guard  # noqa: E402  (sibling script in this skill: the one reader of never-contact lists)
 
 STATUSES = {"found": "researcher", "researched": "opener", "waiting for approval": "a person",
             "sent": "follow-ups", "replied": "replier", "booked": "a person",
@@ -48,15 +53,12 @@ def day(v, who):
 
 
 def check(a):
-    with open(a.tracker, newline="", encoding="utf-8") as f:
+    with open(a.tracker, newline="", encoding="utf-8-sig") as f:
         rows = [{(k or "").strip().lower(): (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f)]
     need = {"name", "profile", "status", "signal_link", "signal_date", "score", "last_message_date", "follow_ups", "angles_used"}
     if not rows or need - set(rows[0]):
         raise ValueError("leads.csv needs columns: " + ", ".join(sorted(need)))
-    never = set()
-    if a.never:
-        with open(a.never, newline="", encoding="utf-8") as f:
-            never = {line[0].strip().lower() for line in csv.reader(f) if line and line[0].strip()}
+    never = outreach_guard.load_never(a.never)
     today = day(a.today, "--today") if a.today else dt.date.today()
     gaps = [a.wait, a.second_wait]
     if a.waits:
@@ -79,7 +81,7 @@ def check(a):
         if p in seen:
             probs.append(f"{who}: same profile as row {seen[p]}; one lead, one row, one owner")
         seen[p] = i
-        barred = bool(never & {p, r.get("company", "").lower()})
+        barred = bool(never.hit(outreach_guard.describe(r)))
         if barred and st != "do not contact":
             probs.append(f"{who}: on the never-contact list but status is '{st}'")
         if st in PAST_FOUND and not (r["signal_link"] and r["signal_date"]):
@@ -122,7 +124,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check")
     c.add_argument("--tracker", required=True)
-    c.add_argument("--never")
+    c.add_argument("--never", required=True, help="the never-contact list; there is no way to run without it")
     c.add_argument("--today")
     c.add_argument("--wait", type=int, default=3)
     c.add_argument("--second-wait", type=int, default=5)

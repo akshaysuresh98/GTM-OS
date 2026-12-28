@@ -29,6 +29,17 @@ This skill drives the GTM-OS `investor-outreach` toolkit. Find the toolkit folde
 3. **Never put real contact data in the repo.** It lives in the user's Sheet and Clay workspace only.
 4. **Test on one row to the user's own address** before anything reaches a real person.
 
+## Before anyone is written to
+Read `references/compliance-and-safety.md` before the first list or draft: the never-contact list, what a cold email has to say, LinkedIn's limits, and how long to keep people's details. Where it and this page differ, the stricter rule holds.
+
+```bash
+python3 scripts/outreach_guard.py contacts people.csv --never never-contact.csv --out cleared.csv     # before drafting, and again just before a person sends
+python3 scripts/outreach_guard.py email first-email.txt --name "SENDER" --company "COMPANY" --address "POSTAL ADDRESS"   # a first email: who is writing, and a way to say no
+```
+
+Only the people in `cleared.csv` go further. Exit code 2 means there is no usable never-contact list: stop and ask for it. "Nobody is on it" has to come from a person, never from you.
+Here the people are an export of the Investors tab, with rows still at `Needs review`. Check them before you set any to `Ready`, and check Email 1 from `build/templates.md` before the first send. Set anyone held back to `Do not send`.
+
 ## Order of work
 
 | Step | Skill | Done when |

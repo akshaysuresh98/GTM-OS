@@ -2,13 +2,14 @@
 
 Input: email, lookup (result of a Sheets lookup-row by Email). Substring match on
 the serialised result is deliberate: tolerant of column order and formatting.
+Fails closed: a lookup that never arrived or returned an error counts as "may be in the Sheet".
 """
 import json
 
 
 def not_in_sheet(email, lookup):
     email = (email or "").strip().lower()
-    if not email:
+    if not email or lookup is None or (isinstance(lookup, dict) and (lookup.get("error") or lookup.get("errors"))):
         return False
     return email not in json.dumps(lookup, default=str).lower()
 

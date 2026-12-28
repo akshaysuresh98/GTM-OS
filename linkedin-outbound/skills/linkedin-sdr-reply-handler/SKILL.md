@@ -48,6 +48,16 @@ Choose one primary category and confidence:
 - **Opt-out:** immediately mark do-not-contact; do not draft another promotional message.
 - **Ambiguous:** route to a human.
 
+## Before anyone is written to
+Read `references/compliance-and-safety.md` before the first list or draft: the never-contact list, what a cold email has to say, LinkedIn's limits, and how long to keep people's details. Where it and this page differ, the stricter rule holds.
+
+```bash
+python3 scripts/outreach_guard.py contacts people.csv --never never-contact.csv --out cleared.csv     # before drafting, and again just before a person sends
+```
+
+Only the people in `cleared.csv` go further. Exit code 2 means there is no usable never-contact list: stop and ask for it. "Nobody is on it" has to come from a person, never from you.
+An opt-out in a reply goes on that list the same day, with the reason and the date, before anything else is drafted.
+
 ## What the answer sounds like
 
 Answer what they said in the first sentence. One to three sentences, their tone, one question at most.

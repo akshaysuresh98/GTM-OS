@@ -10,6 +10,8 @@
         the last check before a person uploads the file to a sending tool. Drops, with the reason: anyone
         on the never-contact list, no email, an email that isn't verified, a missing merge field, a second
         row for the same person, and more people per company than the cap (the most senior stay).
+        Without the never-contact list nothing is written. If nobody is on it yet, a person says so with
+        one line in it: none,THEIR NAME,DATE
 
 It reads and writes files on this computer. It sends nothing and loads nothing into any tool.
 Exit codes: 0 done, 1 `ready` left nobody, 2 bad input. Standard library only.
@@ -20,6 +22,7 @@ import re
 import sys
 
 import fields
+import outreach_guard
 
 OK_EMAIL = {"verified", "valid", "deliverable", "ok", "safe"}
 CATCH_ALL = {"catch-all", "catch all", "catchall", "accept-all", "accept all", "risky"}
@@ -133,6 +136,16 @@ def cmd_match(a):
 
 def never_contact(path):
     people, companies = set(), set()
+    cells = [c for c in outreach_guard.read_rows(path) if any(c)]
+    said_none = [c for c in cells if c[0].lower() == "none"]
+    if said_none or len(cells) < 2:                       # one reader decides what an empty list may look like
+        try:
+            who = outreach_guard.load_never(path).confirmed
+        except outreach_guard.ListProblem as e:
+            sys.exit(str(e))
+        if who:
+            print(f"The never-contact list is empty, as confirmed by {who}.")
+            return people, companies
     rows, headers = fields.read_csv(path)
     if not headers:
         sys.exit(f"{path} has no header row. It needs a column of emails, domains or LinkedIn URLs.")
@@ -161,10 +174,10 @@ def never_contact(path):
 
 def cmd_ready(a):
     people, _, _ = fields.read_rows(a.contacts, "contacts")
-    if a.never_contact:
-        gone, gone_companies = never_contact(a.never_contact)
-    else:
-        gone, gone_companies = set(), set()
+    if not a.never_contact:
+        sys.exit("No never-contact list was given, so nothing was written. Opt-outs, customers and open deals could be in this file: "
+                 "ask for that list. \"There is none\" has to come from a person, as one line in the file: none,THEIR NAME,DATE")
+    gone, gone_companies = never_contact(a.never_contact)
     needs = [n.strip() for n in a.needs.split(",") if n.strip()]
     dropped, keep, kept_keys = [], [], set()
 
@@ -208,8 +221,6 @@ def cmd_ready(a):
     if a.dropped:
         fields.write_csv(a.dropped, dropped, ["full_name", "company_name", "reason"])
         print(f"Names and reasons are in {a.dropped}.")
-    if not a.never_contact:
-        print("No never-contact list was given. Opt-outs, customers and open deals could be in this file: ask for that list first.")
     print("Nothing was uploaded. A person checks 20 rows, then uploads the file and launches.")
     return 0 if ready else 1
 
@@ -239,6 +250,11 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         return a.run(a) or 0
+    except SystemExit as e:                               # a message means bad input: say it, and exit 2, not 1
+        if not isinstance(e.code, str):
+            raise
+        print(e.code, file=sys.stderr)
+        return 2
     except OSError as e:
         print(f"Can't open {e.filename}: {e.strerror}", file=sys.stderr)
         return 2

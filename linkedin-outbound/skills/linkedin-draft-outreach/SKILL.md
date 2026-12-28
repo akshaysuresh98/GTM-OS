@@ -47,6 +47,16 @@ Good and bad examples of each, with the reasons, are in `references/messages.md`
 
 Adapt to the approved sender voice. Avoid identical template wording across a batch.
 
+## Before anyone is written to
+Read `references/compliance-and-safety.md` before the first list or draft: the never-contact list, what a cold email has to say, LinkedIn's limits, and how long to keep people's details. Where it and this page differ, the stricter rule holds.
+
+```bash
+python3 scripts/outreach_guard.py contacts people.csv --never never-contact.csv --out cleared.csv     # before drafting, and again just before a person sends
+```
+
+Only the people in `cleared.csv` go further. Exit code 2 means there is no usable never-contact list: stop and ask for it. "Nobody is on it" has to come from a person, never from you.
+`li_queue.py queue` and `li_queue.py handoff` make the same check and won't run without `--never`.
+
 ## Lint
 
 Check evidence, role relevance, claim approval, natural voice, clarity, length, links, pitch intensity, stock phrases, false familiarity, urgency, opt-outs and duplicate wording. Return pass/fail and a concrete correction for each failure.

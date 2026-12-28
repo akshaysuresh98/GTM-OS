@@ -9,12 +9,20 @@ CONFIG="${CONFIG:-$HERE/config.env}"
 : "${CANDIDATES:?set CANDIDATES in config.env}"; : "${OUT_DIR:=runs}" "${MAX_ACCOUNTS:=5}" "${HOLDOUT:=0.15}"
 : "${COOLDOWN_DAYS:=90}" "${PLAY_ID:=P-signal-engine}" "${AGENT:=}" "${NOTIFY_SEND:=0}" "${PROOF:=}" "${ANSWERS:=gtm-answers/signal-engine.json}"
 TODAY="${TODAY:-$(date +%F)}"; RUN="$OUT_DIR/$TODAY"; mkdir -p "$RUN/drafts"
-OPT=()
-[ -n "${WORKED:-}" ] && [ -f "$WORKED" ] && OPT+=(--worked "$WORKED")
-[ -n "${EXCLUSIONS:-}" ] && [ -f "$EXCLUSIONS" ] && OPT+=(--exclusions "$EXCLUSIONS")
-[ -n "${CONTACTED:-}" ] && [ -f "$CONTACTED" ] && OPT+=(--contacted "$CONTACTED")
+SEND=(); [ "$NOTIFY_SEND" = "1" ] && SEND=(--send)
+# A list that is missing or can't be read: nobody is worked today, and the summary says why.
+stop() {
+  { echo "Stopped before today's accounts."; tail -3 "$RUN/screen-log.txt"; } | tee "$RUN/summary.txt"
+  python3 "$HERE/notify.py" "$RUN/summary.txt" --title "Signal engine for $TODAY: stopped" "${SEND[@]}"; exit 2
+}
+OPT=(--exclusions "${EXCLUSIONS:-}")
+[ -n "${WORKED:-}" ] && OPT+=(--worked "$WORKED")
+[ -n "${CONTACTED:-}" ] && OPT+=(--contacted "$CONTACTED")
+for f in "${WORKED:-}" "${CONTACTED:-}"; do
+  [ -z "$f" ] || [ -f "$f" ] || { echo "$f is set in config.env but isn't there. Export it, or clear the setting." > "$RUN/screen-log.txt"; stop; }
+done
 python3 "$S/signal_queue.py" screen "$CANDIDATES" --today "$TODAY" "${OPT[@]}" --max "$MAX_ACCOUNTS" \
-  --holdout "$HOLDOUT" --cooldown "$COOLDOWN_DAYS" --play-id "$PLAY_ID" --out "$RUN/today.csv" 2> "$RUN/screen-log.txt"
+  --holdout "$HOLDOUT" --cooldown "$COOLDOWN_DAYS" --play-id "$PLAY_ID" --out "$RUN/today.csv" 2> "$RUN/screen-log.txt" || stop
 cat "$RUN/screen-log.txt"
 
 OPEN=""
@@ -37,5 +45,4 @@ for f in "$RUN"/drafts/*.txt; do
 done
 { head -1 "$RUN/screen-log.txt"; [ -n "$OPEN" ] && echo "$OPEN"; echo "drafts checked: $checked, blocked for a person: $blocked"
   echo "Review on the board, then approve or send back."; } > "$RUN/summary.txt"
-SEND=(); [ "$NOTIFY_SEND" = "1" ] && SEND=(--send)
 python3 "$HERE/notify.py" "$RUN/summary.txt" --title "Signal engine for $TODAY" "${SEND[@]}"
