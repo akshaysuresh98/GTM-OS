@@ -3,7 +3,7 @@ name: signal-engine
 description: "A daily, draft-only GTM team of eight agent roles that finds accounts with fresh buying signals, researches them, writes and scores a first email and LinkedIn message, turns sales calls into LinkedIn posts, checks which companies AI assistants name for your buyers' questions, and drafts every follow-up. A person approves and sends everything. Use when the user wants signal-based outbound, a LinkedIn lead play, to be named or cited by ChatGPT and other AI assistants, an AI SDR or agent team for outbound, or a daily prospecting routine. For LinkedIn DMs sent by one person use signal-dm-system; for a named team of outbound agents use signal-outbound-team or icp-to-call-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   part-of: gtm-os
 ---
 

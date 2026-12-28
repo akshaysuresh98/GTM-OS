@@ -3,7 +3,7 @@ name: marketing-lead-team
 description: "Use when setting up an agent-run marketing function with one lead over ads, creative, content, email, pages, positioning and reporting desks, or when asked for a weekly marketing review, desk briefs, a mid-week budget check, or a decision log. For the paid social desk alone in more depth use paid-social-team; for an online store run on margin use ecom-growth-desk; for sales work use lean-gtm-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

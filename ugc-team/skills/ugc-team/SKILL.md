@@ -3,7 +3,7 @@ name: ugc-team
 description: "Use when a brand runs or starts a user-generated or creator video programme on TikTok, Reels or Shorts: finding formats that already work from small accounts, breaking a video down shot by shot, mining hooks from real comments and reviews, writing one-format briefs, shortlisting creators, planning a clean test with account warm-up, and calling cut, keep or scale. For creator deals and affiliates at scale use creator-program-method; for paid ads use paid-social-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

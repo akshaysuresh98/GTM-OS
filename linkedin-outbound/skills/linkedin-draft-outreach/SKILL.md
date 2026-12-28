@@ -3,7 +3,7 @@ name: linkedin-draft-outreach
 description: "Use when qualified LinkedIn prospects need a connection note, a first message after they accept, or follow-ups written from sourced evidence in the sender's own voice, then checked and handed over for a person to send. It writes; to rank the list first use linkedin-lead-filter, to answer replies use linkedin-sdr-reply-handler, and for cold email use outbound-writing-desk."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   part-of: gtm-os
 ---
 

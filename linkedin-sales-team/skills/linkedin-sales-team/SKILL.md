@@ -3,7 +3,7 @@ name: linkedin-sales-team
 description: "Use when a founder or small sales team wants agents that share one LinkedIn lead table with clear ownership: a prospector, a researcher who scores out of 100, an opener that asks about the buyer's work, up to two follow-ups with a new angle each, and a replier that checks fit before offering a call. For one person sending DMs from signals use signal-dm-system; for enrichment, giveaway posts and a weekly report too use linkedin-lead-gen-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

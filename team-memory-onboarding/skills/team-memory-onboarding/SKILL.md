@@ -3,7 +3,7 @@ name: team-memory-onboarding
 description: "Use when a team adds a shared AI teammate or agent and wants it to learn the business before it writes: teaching it from the website, checking what it learned (offer, ICP, competitors, positioning, voice), then letting it find buyers and draft outreach, and only then switching on a morning routine. For a full folder of sourced context use company-brain; for the sales memory it fills use sales-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

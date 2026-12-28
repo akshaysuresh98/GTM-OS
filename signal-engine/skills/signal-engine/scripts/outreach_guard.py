@@ -29,7 +29,7 @@ HOST = re.compile(r"@?(?:[a-z][a-z0-9+.-]*://)?((?:[a-z0-9_-]+\.)+[a-z][a-z0-9-]
 LINKEDIN = re.compile(r"(?:.*linkedin\.com/|li/|/)?(in|pub|company|school|showcase)/([^/?#\s]+).*", re.I)
 SUFFIX = {"ltd", "limited", "inc", "incorporated", "llc", "llp", "plc", "gmbh", "ag", "corp", "corporation", "co",
           "company", "sa", "sas", "sarl", "srl", "spa", "bv", "nv", "ab", "as", "aps", "oy", "pty", "pvt", "pte"}
-COMPANY = {"company", "company name", "account", "account name", "organisation", "organization", "employer", "profile or company"}
+COMPANY = {"company", "company name", "firm", "account", "account name", "organisation", "organization", "employer", "profile or company"}
 PERSON = {"name", "full name", "person", "contact", "contact name", "first name", "last name", "who"}
 NOTES = {"reason", "note", "notes", "date", "added", "added on", "added by", "source", "channel", "status", "type", "owner", "last touch"}
 IDS = {"email", "email address", "work email", "domain", "website", "url", "profile", "profile url", "linkedin",
@@ -109,9 +109,16 @@ class NeverList:
         return not self.kinds or bool(have & self.kinds)
 
 
+def separator(f):
+    """Comma, semicolon or tab, from the first line. Read with the wrong one, a list matches nobody."""
+    first = f.readline()
+    f.seek(0)
+    return max(",;\t", key=first.count)
+
+
 def read_rows(path):
     with open(path, newline="", encoding="utf-8-sig") as f:
-        return [[c.strip() for c in r] for r in csv.reader(f)]
+        return [[c.strip() for c in r] for r in csv.reader(f, delimiter=separator(f))]
 
 
 def load_never(path):
@@ -169,7 +176,7 @@ def describe(row):
         if name in COMPANY:
             got = identify(v) or ("company", company_key(v))
             found.append(got)
-        elif re.search(r"\b(email|emails|mail|domain|website|linkedin|profile|url)\b", name):
+        elif name in ("url", "company url") or re.search(r"\b(email|emails|mail|domain|website|linkedin|profile)\b", name):
             found += [x for x in (identify(p) for p in re.split(r"[\s,;]+", v.strip())) if x]
     return [(k, v) for k, v in dict.fromkeys(found) if v]
 
@@ -202,7 +209,7 @@ def held_back(row, never):
 def cmd_contacts(a):
     never = load_never(a.never)
     with open(a.contacts, newline="", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
+        reader = csv.DictReader(f, delimiter=separator(f))
         rows, cols = list(reader), reader.fieldnames or []
     if not rows:
         raise ListProblem(f"{a.contacts} has no rows")

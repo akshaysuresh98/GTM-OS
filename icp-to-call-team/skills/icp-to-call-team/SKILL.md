@@ -3,7 +3,7 @@ name: icp-to-call-team
 description: "Use when setting up a team of agents that takes one ICP all the way to booked calls by email or LinkedIn: writing the ICP from best customers, dated signals, a CRM check, research with a fit score, mapping the buying group, first touch, follow-ups, replies and a weekly read, with a lead agent checking each hand-off. For twelve roles with contact data, meeting prep and CRM upkeep use full-funnel-sales-team; for LinkedIn only use linkedin-lead-gen-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

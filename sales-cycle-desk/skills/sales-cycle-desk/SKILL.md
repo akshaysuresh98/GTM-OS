@@ -3,7 +3,7 @@ name: sales-cycle-desk
 description: "Use when reps want every step of a deal drafted from the same account facts: lookalikes of best customers, signals, one research note per account, the buying group, first touch and follow-ups, call prep and call insights, objections, a business case, value calculator, proposal or pipeline review. For account pages and tiers use abm-account-desk; for a single call, price or deal check use deal-desk."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

@@ -1,0 +1,48 @@
+{
+  "_note": "The files that pass between modules. Edit this, then run python3 .github/scripts/schema_check.py --write, which writes SCHEMAS.md. The check fails when a sample file or a script no longer agrees with it.",
+  "files": [
+    {"file": "never-contact.csv", "what": "Who must never be written to. Any one of the address columns is enough.", "made_by": "a person, plus every opt-out the same day",
+     "read_by": ["signal-engine/skills/signal-engine/scripts/outreach_guard.py", "linkedin-outbound/skills/linkedin-outbound/scripts/lead_tracker.py", "linkedin-outbound/skills/linkedin-outbound/scripts/li_queue.py", "agency-gtm-os/skills/agency-gtm-os/scripts/list_clean.py"],
+     "one_of": ["email", "domain", "linkedin", "company"], "required": [], "optional": ["reason", "date"], "samples": [], "note": "The header row may be left out. In signal-engine this file is called exclusions.csv."},
+    {"file": "exclusions.csv", "what": "The same list for companies, as signal-engine names it.", "made_by": "a person, from the CRM",
+     "read_by": ["signal-engine/skills/signal-engine/scripts/signal_queue.py"], "required": ["domain"], "optional": ["reason"], "samples": ["signal-engine/examples/exclusions.csv"]},
+    {"file": "candidates.csv", "what": "Companies with a dated signal, before screening.", "made_by": "signal finder agents, or a data tool",
+     "read_by": ["signal-engine/skills/signal-engine/scripts/signal_queue.py"], "required": ["company", "website", "signal_type", "signal", "signal_date", "signal_link", "fit"], "optional": ["tier"], "samples": ["signal-engine/examples/candidates.csv"]},
+    {"file": "contacted.csv", "what": "When each company was last written to. A brain's accounts.csv works as it is.", "made_by": "the CRM, or a brain folder",
+     "read_by": ["signal-engine/skills/signal-engine/scripts/signal_queue.py"], "required": ["domain", "last_touch"], "optional": ["*"], "samples": ["signal-engine/examples/contacted.csv", "sales-brain/skills/sales-brain/templates/brain/accounts/accounts.csv", "gtm-brain/skills/gtm-brain/templates/brain/accounts/companies.csv", "abm-brain/skills/abm-brain/templates/brain/accounts/accounts.csv", "team-memory-onboarding/skills/team-memory-onboarding/templates/team-memory/accounts/accounts.csv"]},
+    {"file": "today.csv", "what": "The screened companies, each marked work or holdout.", "made_by": "signal_queue.py screen",
+     "read_by": ["signal-engine/skills/signal-engine/scripts/export_linkedin.py"], "required": ["company", "domain", "signal_type", "signal", "signal_date", "signal_link", "group"], "optional": ["website", "fit", "tier", "freshness", "note", "play_id"], "samples": []},
+    {"file": "signal-evidence.csv", "what": "One sourced signal a row, ready to score.", "made_by": "export_linkedin.py, or an analyst",
+     "read_by": ["linkedin-outbound/skills/linkedin-sdr-team/scripts/signal_score.py"], "required": ["prospect_id", "company", "signal_type", "signal_detail", "source_url", "observed_at", "evidence_confidence"], "optional": ["source_name", "analyst_note"], "samples": ["linkedin-outbound/skills/linkedin-sdr-team/templates/signal-evidence.csv", "linkedin-outbound/skills/linkedin-lead-filter/examples/signal-evidence.csv"]},
+    {"file": "prospects.csv", "what": "People to reach on LinkedIn. Only a clear n in excluded counts as checked.", "made_by": "Sales Navigator, the CRM or a data provider, tidied by linkedin-lead-filter",
+     "read_by": ["linkedin-outbound/skills/linkedin-outbound/scripts/li_queue.py"], "required": ["person_id", "name", "company", "profile_url", "tier", "signal", "signal_source", "signal_date", "connection", "excluded", "last_contacted"], "optional": ["title", "company_domain", "owner"], "samples": ["linkedin-outbound/examples/prospects.csv", "linkedin-outbound/skills/linkedin-outbound/templates/prospects.csv"]},
+    {"file": "drafts.csv", "what": "One LinkedIn draft a row, with the source behind its personal line.", "made_by": "linkedin-draft-outreach",
+     "read_by": ["linkedin-outbound/skills/linkedin-outbound/scripts/li_queue.py"], "required": ["person_id", "kind", "text", "source_used"], "optional": [], "samples": ["linkedin-outbound/examples/drafts.csv", "linkedin-outbound/skills/linkedin-outbound/templates/drafts.csv", "linkedin-outbound/skills/linkedin-draft-outreach/examples/drafts.csv"]},
+    {"file": "tracker.csv", "what": "What the sender did on LinkedIn and what came back.", "made_by": "li_queue.py log",
+     "read_by": ["linkedin-outbound/skills/linkedin-outbound/scripts/li_queue.py"], "required": ["date", "person_id", "action", "accepted", "replied", "outcome"], "optional": [], "samples": ["linkedin-outbound/examples/tracker.csv", "linkedin-outbound/skills/linkedin-outbound/templates/tracker.csv", "linkedin-outbound/skills/linkedin-campaign-retro/examples/tracker.csv"]},
+    {"file": "leads.csv", "what": "The one table several outreach agents share: one row, one owner per lead.", "made_by": "the agents, one stage at a time",
+     "read_by": ["linkedin-outbound/skills/linkedin-outbound/scripts/lead_tracker.py"], "required": ["name", "company", "profile", "signal", "signal_link", "signal_date", "score", "status", "last_message_date", "follow_ups", "angles_used"], "optional": ["fit", "their_last_words", "next_step"], "samples": ["linkedin-outbound/examples/lead-tracker.csv", "linkedin-sales-team/skills/linkedin-sales-team/examples/lead-tracker.csv", "linkedin-sales-team/skills/linkedin-sales-team/templates/lead-tracker.csv", "signal-dm-system/skills/signal-dm-system/examples/leads.csv"]},
+    {"file": "contacts and companies", "what": "Exports from any data tool. Headers are recognised under many names, listed in the script.", "made_by": "Apollo, Clay, a data provider or a sheet",
+     "read_by": ["agency-gtm-os/skills/agency-gtm-os/scripts/fields.py"], "required": ["full_name", "company_name", "company_domain", "linkedin_url", "email", "email_status"], "optional": ["*"], "samples": ["agency-gtm-os/skills/agency-gtm-os/examples/people.csv"]},
+    {"file": "touches.csv", "what": "Every message and meeting, for results. No module writes it: export it from your CRM or sending tool, with the play_id.", "made_by": "your CRM or sending tool",
+     "read_by": ["campaign-dashboard/skills/campaign-dashboard/scripts/dashboard.py"], "required": ["play_id", "company_domain", "channel", "direction", "outcome", "occurred_at"], "optional": ["touch_id"], "samples": ["campaign-dashboard/examples/data/touches.csv"]},
+    {"file": "assignments.csv", "what": "Which companies were worked and which were held back, so a play's lift can be measured.", "made_by": "group and play_id in signal-engine's today.csv: work becomes treatment",
+     "read_by": ["campaign-dashboard/skills/campaign-dashboard/scripts/dashboard.py"], "required": ["play_id", "company_domain", "arm", "assigned_at"], "optional": [], "samples": ["campaign-dashboard/examples/data/assignments.csv"]},
+    {"file": "deals.csv", "what": "Deals credited to a play.", "made_by": "your CRM",
+     "read_by": ["campaign-dashboard/skills/campaign-dashboard/scripts/dashboard.py"], "required": ["play_id", "company_domain", "amount", "created_at", "stage", "close_date"], "optional": ["opp_id"], "samples": ["campaign-dashboard/examples/data/deals.csv"]},
+    {"file": "open-deals.csv", "what": "The open pipeline. A missing column counts as unknown, never as good news.", "made_by": "your CRM, renamed by deal-desk/automations/map_columns.py",
+     "read_by": ["deal-desk/skills/deal-desk/scripts/deal_risk.py"], "required": ["deal_id", "account", "amount", "stage", "forecast_category", "close_date", "created_date", "last_activity_date", "next_step", "next_step_date"], "optional": ["champion", "economic_buyer_met", "stakeholders_engaged", "close_date_pushes", "discount_pct", "discount_approver", "competitor", "owner"], "samples": ["deal-desk/examples/open_deals.csv", "*/skills/*/examples/open-deals.csv"]},
+    {"file": "jobs.csv", "what": "The schedule of a team of agents: an owner for every job, an approver for every job that acts.", "made_by": "each skill's templates/jobs.csv",
+     "read_by": ["agent-teams/skills/agent-teams/scripts/schedule_check.py"], "required": ["name", "cadence", "kind", "command", "owner", "shared_with", "output", "approver", "budget_cap", "after"], "optional": [], "samples": ["agent-teams/examples/jobs.csv", "*/skills/*/templates/jobs.csv"]}
+  ],
+  "brain": {
+    "home": "company-brain/skills/company-brain/templates/workspace/context",
+    "about": "The folder company-brain sets up. Every other module reads these when they exist, and falls back to its own templates/context.md.",
+    "files": {
+      "icp.md": "who to sell to", "personas.md": "who they are", "exclusions.md": "who never to contact, and where those lists come from",
+      "positioning-and-messaging.md": "what we say", "approved-claims.md": "what we may claim", "proof.md": "results and customers, each with its source; draft_gate.py --proof reads it",
+      "brand-voice.md": "how we sound; signal-engine calls it voice.md", "buyer-words.md": "what buyers really said", "competitors.md": "who else is in the deal",
+      "pricing.md": "prices and discounts, internal only", "refusals.md": "drafts people turned down, and why", "rules.md": "corrections, newest first; a rule here wins"
+    }
+  }
+}

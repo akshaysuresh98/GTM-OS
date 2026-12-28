@@ -3,7 +3,7 @@ name: linkedin-sdr-team
 description: "Orchestrate a full LinkedIn SDR operating system: onboarding, voice calibration, lead intake, 31-type buying-signal research, lead scoring, personalised outreach, reply handling and campaign optimisation. Use when setting up or running a complete LinkedIn outbound motion. It needs the other linkedin- skills of the same module installed beside it. For a lighter daily queue use linkedin-outbound."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

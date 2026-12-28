@@ -3,7 +3,7 @@ name: signal-dm-system
 description: "Use when a team wants LinkedIn DMs that only go to people who just did something (commented on a post, engaged with a competitor, changed jobs), or asks for a lead scorecard, a first DM per signal, a day 3, 7 and 14 follow-up, or answers to interested, not now and not a fit. For a five-agent team on one lead table use linkedin-sales-team; for email as well use signal-engine."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

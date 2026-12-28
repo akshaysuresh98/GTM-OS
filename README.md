@@ -2,6 +2,8 @@
 
 Reusable GTM Engineering systems: the operating models, AI agent prompts, code and step-by-step guides behind real go-to-market builds. Each one is free of personal and company data, so you can adapt it for your own start-up.
 
+**Find your way:** [MODULES.md](MODULES.md) lists every module by job, and [catalog.json](catalog.json) has the same for programs and agents. [REQUIREMENTS.md](REQUIREMENTS.md) says what to install, which settings to fill in and which tools cost money. [SCHEMAS.md](SCHEMAS.md) has the files modules pass to each other. [COMPLIANCE_AND_SAFETY.md](COMPLIANCE_AND_SAFETY.md) has the rules for writing to anyone outside your company.
+
 ## Which one do I need?
 
 Each skill also says, near the top, when to pick a neighbour instead.
@@ -79,6 +81,7 @@ Each skill also says, near the top, when to pick a neighbour instead.
 ## How every module is built
 
 - **A human approves** before anything reaches a real person.
+- **No list, no outreach.** Every skill that writes to outsiders carries the same [rules](COMPLIANCE_AND_SAFETY.md) and checks people against a never-contact list first. Without that list, the check stops and writes nothing.
 - **A visible source of truth** sits between steps within each module (a CSV, Sheet, CRM table or database), so state and hand-offs can be inspected.
 - **A manual fallback for every paid tool.**
 - **Human approval gates** protect consequential actions. Some modules can run an already-approved sequence or a narrowly gated CRM update automatically; check each module's exact approval and stop rules before enabling it.
@@ -92,6 +95,14 @@ Each skill also says, near the top, when to pick a neighbour instead.
 
 These are reference implementations, provided as is under GPL-3.0 with no warranty. They are not legal advice, and you are responsible for complying with email, data-protection and platform rules (such as LinkedIn's User Agreement) where you operate. AI output can be wrong, so keep the human review steps. Not affiliated with or endorsed by any tool vendor named here. Each module's README has its full disclaimers and testing status.
 
-## Licence
+## Licence and commercial use
 
-GPL-3.0. See [LICENSE](LICENSE). [agency-gtm-os](agency-gtm-os/) is adapted from [Frontal's GTM OS](https://github.com/Frontal-so/gtm-os), MIT License, copyright (c) 2026 Frontal; its [notice](agency-gtm-os/skills/agency-gtm-os/LICENSE-MIT.txt) stays with it.
+GPL-3.0. See [LICENSE](LICENSE). In plain words, which don't replace the licence and aren't legal advice:
+
+- **Paid work is fine.** A startup, an agency or a consultant can use GTM-OS, change it, and charge for the work done with it. Using it yourself, for your own company or for a client, asks nothing of you.
+- **What you make with it is yours.** That goes for your data and your clients' data, and for the lists, emails, posts, scores and reports that come out. Section 2 of the licence covers output only when the output itself holds enough of GTM-OS to be a copy of it, and an email or a lead list doesn't.
+- **What the licence covers** is the files in this repo and your changed versions of them. Give one of those to somebody else, such as a client who gets your adapted skill, and they get it under GPL-3.0 with its source and notices. Put them inside a product you hand out, and that whole product comes under GPL-3.0.
+- **In between:** a filled-in template or a dashboard page has your data in it and some of this repo's text or code around it. Your data stays yours. The part from this repo stays GPL-3.0 if you pass the file on.
+- **Other companies' tools** (Clay, Make, Instantly, Supabase and the rest) have their own terms and prices: [REQUIREMENTS.md](REQUIREMENTS.md#tools-with-their-own-price-and-terms).
+
+[agency-gtm-os](agency-gtm-os/) is adapted from [Frontal's GTM OS](https://github.com/Frontal-so/gtm-os), MIT License, copyright (c) 2026 Frontal; its [notice](agency-gtm-os/skills/agency-gtm-os/LICENSE-MIT.txt) stays with it.

@@ -70,7 +70,7 @@ Router order:
 
 - Pull the latest inbox messages (`reply_check.inbox_window`, default 100).
 - Compare sender addresses against the list of emailed addresses (a formula cell in the Templates tab).
-- The match is exact: the list is wrapped in commas, so `ann@fund.com` can't match `joann@fund.com`.
+- The match is exact: the list is wrapped in commas, so `ann@fund.example` can't match `joann@fund.example`.
 - Mark matches `Replied`. Follow-ups only go to `Sent 1` and `Sent 2`, so a replied row drops out automatically.
 - **Bounces:** a message from a mailer-daemon or postmaster marks the failed address's row `Bounced`. It's never emailed again.
 - **Stop rule:** pause the sender if the Dashboard shows bounces above 3%, or anyone reports spam.

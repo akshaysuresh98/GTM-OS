@@ -3,7 +3,7 @@ name: linkedin-post-team
 description: "Use when someone wants LinkedIn posts that bring calls rather than impressions: finding posts far above their author's usual, breaking a winner down line by line, writing openings with named frameworks, ghostwriting in the author's voice, editing out machine-writing tells, briefing the visual, and ranking posts by booked calls with a swipe file and tracker. For a simple weekly posting rhythm use linkedin-content-team; to turn commenters into leads use lead-magnet-machine."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

@@ -1,0 +1,1342 @@
+{
+  "_note": "Written by .github/scripts/build_catalog.py. Edit .github/module-groups.json, not this file.",
+  "repository": "https://github.com/akshaysuresh98/GTM-OS",
+  "license": "GPL-3.0",
+  "modules": 46,
+  "skills": 59,
+  "groups": [
+    {
+      "id": "memory",
+      "name": "Shared memory",
+      "about": "What every agent reads first. Start with company-brain. The others are ready layouts for one team's work.",
+      "modules": [
+        {
+          "name": "company-brain",
+          "path": "company-brain",
+          "pick_when": "every person and agent should start from the same ICP, claims, proof and rules, and corrections should stick",
+          "works_alone": true,
+          "automations": true,
+          "example": "company-brain/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "company-brain",
+              "path": "company-brain/skills/company-brain",
+              "version": "1.1.0",
+              "own_scripts": [
+                "brain.py",
+                "brain_scaffold.py",
+                "scaffold.py"
+              ],
+              "shared_files": [
+                "ask_first.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "team-memory-onboarding",
+          "path": "team-memory-onboarding",
+          "pick_when": "you want to teach a new team memory from your website in four messages",
+          "works_alone": true,
+          "automations": false,
+          "example": "team-memory-onboarding/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "team-memory-onboarding",
+              "path": "team-memory-onboarding/skills/team-memory-onboarding",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "brain_scaffold.py",
+                "compliance-and-safety.md",
+                "draft_gate.py",
+                "outreach_guard.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "sales-brain",
+          "path": "sales-brain",
+          "pick_when": "a small sales team wants buyers, objections, deals and voice in one folder",
+          "works_alone": true,
+          "automations": false,
+          "example": "sales-brain/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "sales-brain",
+              "path": "sales-brain/skills/sales-brain",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "brain_scaffold.py",
+                "compliance-and-safety.md",
+                "deal_risk.py",
+                "draft_gate.py",
+                "outreach_guard.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "gtm-brain",
+          "path": "gtm-brain",
+          "pick_when": "marketing, sales and ops need one spelling and one domain per account, so signals, people and calls connect",
+          "works_alone": true,
+          "automations": false,
+          "example": "gtm-brain/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "gtm-brain",
+              "path": "gtm-brain/skills/gtm-brain",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "brain_scaffold.py",
+                "compliance-and-safety.md",
+                "outreach_guard.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "team-os-brain",
+          "path": "team-os-brain",
+          "pick_when": "each teammate gets their own assistant over one deal table, decision log and feed",
+          "works_alone": true,
+          "automations": false,
+          "example": "team-os-brain/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "team-os-brain",
+              "path": "team-os-brain/skills/team-os-brain",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "brain_scaffold.py",
+                "compliance-and-safety.md",
+                "deal_risk.py",
+                "outreach_guard.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "abm-brain",
+          "path": "abm-brain",
+          "pick_when": "you work a target account list and want to know which signals led to meetings",
+          "works_alone": true,
+          "automations": false,
+          "example": "abm-brain/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "abm-brain",
+              "path": "abm-brain/skills/abm-brain",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "account_engagement.py",
+                "ask_first.py",
+                "brain_scaffold.py",
+                "compliance-and-safety.md",
+                "outreach_guard.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "brand-brain",
+          "path": "brand-brain",
+          "pick_when": "a creative agent needs the catalogue, allowed claims, palette and past winners before any brief",
+          "works_alone": true,
+          "automations": false,
+          "example": "brand-brain/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "brand-brain",
+              "path": "brand-brain/skills/brand-brain",
+              "version": "1.2.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "brain_scaffold.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "product-visuals-brain",
+          "path": "product-visuals-brain",
+          "pick_when": "an image model needs poses, camera, light and checks for a product people wear or use",
+          "works_alone": true,
+          "automations": false,
+          "example": "product-visuals-brain/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "product-visuals-brain",
+              "path": "product-visuals-brain/skills/product-visuals-brain",
+              "version": "1.2.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "brain_scaffold.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "paid-ads-brain",
+          "path": "paid-ads-brain",
+          "pick_when": "you want every ad's bet, verdict and lesson kept, so nobody retests what lost",
+          "works_alone": true,
+          "automations": false,
+          "example": "paid-ads-brain/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "paid-ads-brain",
+              "path": "paid-ads-brain/skills/paid-ads-brain",
+              "version": "1.2.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ad_decision.py",
+                "ask_first.py",
+                "brain_scaffold.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "sale-season-brain",
+          "path": "sale-season-brain",
+          "pick_when": "ads, email, site and support need one playbook for a big sale",
+          "works_alone": true,
+          "automations": false,
+          "example": "sale-season-brain/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "sale-season-brain",
+              "path": "sale-season-brain/skills/sale-season-brain",
+              "version": "1.2.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ad_decision.py",
+                "ask_first.py",
+                "brain_scaffold.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "about": "One person: signal-dm-system or linkedin-outbound. Several agents: the smallest team that covers the job.",
+      "modules": [
+        {
+          "name": "signal-dm-system",
+          "path": "signal-dm-system",
+          "pick_when": "you send a few DMs yourself, only to people who just did something",
+          "works_alone": true,
+          "automations": false,
+          "example": "signal-dm-system/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "signal-dm-system",
+              "path": "signal-dm-system/skills/signal-dm-system",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "draft_gate.py",
+                "lead_tracker.py",
+                "outreach_guard.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "linkedin-outbound",
+          "path": "linkedin-outbound",
+          "pick_when": "you want a daily queue, voice calibration, reply handling and retrospectives, in eight skills",
+          "works_alone": true,
+          "automations": true,
+          "example": "linkedin-outbound/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "linkedin-campaign-retro",
+              "path": "linkedin-outbound/skills/linkedin-campaign-retro",
+              "version": "1.4.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "li_queue.py",
+                "outreach_guard.py"
+              ],
+              "outreach_rules": false
+            },
+            {
+              "name": "linkedin-draft-outreach",
+              "path": "linkedin-outbound/skills/linkedin-draft-outreach",
+              "version": "1.4.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "li_queue.py",
+                "messages.md",
+                "outreach_guard.py"
+              ],
+              "outreach_rules": true
+            },
+            {
+              "name": "linkedin-lead-filter",
+              "path": "linkedin-outbound/skills/linkedin-lead-filter",
+              "version": "1.4.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "buying-signals.md",
+                "compliance-and-safety.md",
+                "outreach_guard.py",
+                "signal_score.py"
+              ],
+              "outreach_rules": true
+            },
+            {
+              "name": "linkedin-outbound",
+              "path": "linkedin-outbound/skills/linkedin-outbound",
+              "version": "1.2.0",
+              "own_scripts": [
+                "lead_tracker.py",
+                "li_queue.py"
+              ],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "outreach_guard.py"
+              ],
+              "outreach_rules": true
+            },
+            {
+              "name": "linkedin-sdr-onboard",
+              "path": "linkedin-outbound/skills/linkedin-sdr-onboard",
+              "version": "1.1.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py"
+              ],
+              "outreach_rules": false
+            },
+            {
+              "name": "linkedin-sdr-reply-handler",
+              "path": "linkedin-outbound/skills/linkedin-sdr-reply-handler",
+              "version": "1.4.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "outreach_guard.py"
+              ],
+              "outreach_rules": true
+            },
+            {
+              "name": "linkedin-sdr-team",
+              "path": "linkedin-outbound/skills/linkedin-sdr-team",
+              "version": "1.3.0",
+              "own_scripts": [
+                "signal_score.py"
+              ],
+              "shared_files": [
+                "compliance-and-safety.md",
+                "outreach_guard.py"
+              ],
+              "outreach_rules": true
+            },
+            {
+              "name": "linkedin-voice-calibration",
+              "path": "linkedin-outbound/skills/linkedin-voice-calibration",
+              "version": "1.2.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "linkedin-sales-team",
+          "path": "linkedin-sales-team",
+          "pick_when": "five agents share one lead table, with one owner per lead",
+          "works_alone": true,
+          "automations": false,
+          "example": "linkedin-sales-team/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "linkedin-sales-team",
+              "path": "linkedin-sales-team/skills/linkedin-sales-team",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "draft_gate.py",
+                "lead_tracker.py",
+                "outreach_guard.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "linkedin-lead-gen-team",
+          "path": "linkedin-lead-gen-team",
+          "pick_when": "you want twelve single-job agents, from the ICP to the weekly report",
+          "works_alone": true,
+          "automations": false,
+          "example": "linkedin-lead-gen-team/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "linkedin-lead-gen-team",
+              "path": "linkedin-lead-gen-team/skills/linkedin-lead-gen-team",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "draft_gate.py",
+                "outreach_guard.py",
+                "own_history.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "linkedin-inbox-team",
+          "path": "linkedin-inbox-team",
+          "pick_when": "replies pile up and need a label, an answer and a booking",
+          "works_alone": true,
+          "automations": false,
+          "example": "linkedin-inbox-team/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "linkedin-inbox-team",
+              "path": "linkedin-inbox-team/skills/linkedin-inbox-team",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "draft_gate.py",
+                "outreach_guard.py",
+                "own_history.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "linkedin-content-team",
+          "path": "linkedin-content-team",
+          "pick_when": "you post every week and want ideas, drafts, visuals and comment replies",
+          "works_alone": true,
+          "automations": false,
+          "example": "linkedin-content-team/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "linkedin-content-team",
+              "path": "linkedin-content-team/skills/linkedin-content-team",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "content_numbers.py",
+                "outreach_guard.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "linkedin-post-team",
+          "path": "linkedin-post-team",
+          "pick_when": "you want posts judged by the calls they book",
+          "works_alone": true,
+          "automations": false,
+          "example": "linkedin-post-team/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "linkedin-post-team",
+              "path": "linkedin-post-team/skills/linkedin-post-team",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "content_numbers.py",
+                "outreach_guard.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "lead-magnet-machine",
+          "path": "lead-magnet-machine",
+          "pick_when": "you post giveaways and need commenters sorted and answered",
+          "works_alone": true,
+          "automations": false,
+          "example": "lead-magnet-machine/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "lead-magnet-machine",
+              "path": "lead-magnet-machine/skills/lead-magnet-machine",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "content_numbers.py",
+                "draft_gate.py",
+                "outreach_guard.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outbound",
+      "name": "Outbound by email and more",
+      "about": "signal-engine and agency-gtm-os come with scripts that keep state. The teams are roles for the agent app you already use.",
+      "modules": [
+        {
+          "name": "signal-engine",
+          "path": "signal-engine",
+          "pick_when": "one company wants a daily run that finds signals, screens accounts, and drafts and scores messages",
+          "works_alone": true,
+          "automations": true,
+          "example": "signal-engine/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "signal-engine",
+              "path": "signal-engine/skills/signal-engine",
+              "version": "1.2.0",
+              "own_scripts": [
+                "answer_share.py",
+                "draft_gate.py",
+                "export_linkedin.py",
+                "outreach_guard.py",
+                "signal_queue.py",
+                "slop_check.py"
+              ],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "agency-gtm-os",
+          "path": "agency-gtm-os",
+          "pick_when": "you run outbound for several clients, with lists, records and results in one workspace",
+          "works_alone": true,
+          "automations": false,
+          "example": "agency-gtm-os/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "agency-gtm-os",
+              "path": "agency-gtm-os/skills/agency-gtm-os",
+              "version": "1.1.0",
+              "own_scripts": [
+                "campaign_numbers.py",
+                "fields.py",
+                "gtm_db.py",
+                "gtm_load.py",
+                "list_clean.py",
+                "score_companies.py",
+                "store.py",
+                "workspace.py"
+              ],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "draft_gate.py",
+                "outreach_guard.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "icp-to-call-team",
+          "path": "icp-to-call-team",
+          "pick_when": "you want a lead agent and nine others to take one ICP to booked calls",
+          "works_alone": true,
+          "automations": false,
+          "example": "icp-to-call-team/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "icp-to-call-team",
+              "path": "icp-to-call-team/skills/icp-to-call-team",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "draft_gate.py",
+                "outreach_guard.py",
+                "own_history.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "signal-outbound-team",
+          "path": "signal-outbound-team",
+          "pick_when": "seven agents should write only when there is a buying signal",
+          "works_alone": true,
+          "automations": false,
+          "example": "signal-outbound-team/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "signal-outbound-team",
+              "path": "signal-outbound-team/skills/signal-outbound-team",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "draft_gate.py",
+                "outreach_guard.py",
+                "own_history.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "full-funnel-sales-team",
+          "path": "full-funnel-sales-team",
+          "pick_when": "you want twelve agents in four stages, with verified contacts and a CRM keeper",
+          "works_alone": true,
+          "automations": false,
+          "example": "full-funnel-sales-team/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "full-funnel-sales-team",
+              "path": "full-funnel-sales-team/skills/full-funnel-sales-team",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "draft_gate.py",
+                "outreach_guard.py",
+                "own_history.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "outbound-writing-desk",
+          "path": "outbound-writing-desk",
+          "pick_when": "you only need the words: emails by seniority, call scripts, asks and replies",
+          "works_alone": true,
+          "automations": false,
+          "example": "outbound-writing-desk/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "outbound-writing-desk",
+              "path": "outbound-writing-desk/skills/outbound-writing-desk",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "draft_gate.py",
+                "outreach_guard.py",
+                "own_history.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "two-person-gtm-stack",
+          "path": "two-person-gtm-stack",
+          "pick_when": "a GTM engineer and a content engineer feed each other's work",
+          "works_alone": true,
+          "automations": false,
+          "example": "two-person-gtm-stack/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "two-person-gtm-stack",
+              "path": "two-person-gtm-stack/skills/two-person-gtm-stack",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "draft_gate.py",
+                "outreach_guard.py",
+                "own_history.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sales",
+      "name": "Sales and accounts",
+      "about": "After the meeting is booked, or when a few accounts get a lot of care.",
+      "modules": [
+        {
+          "name": "deal-desk",
+          "path": "deal-desk",
+          "pick_when": "you need call prep, objections, pricing guardrails, deal risk or the Monday pipeline brief",
+          "works_alone": true,
+          "automations": true,
+          "example": "deal-desk/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "deal-desk",
+              "path": "deal-desk/skills/deal-desk",
+              "version": "1.1.0",
+              "own_scripts": [
+                "account_engagement.py",
+                "deal_risk.py"
+              ],
+              "shared_files": [
+                "ask_first.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "sales-cycle-desk",
+          "path": "sales-cycle-desk",
+          "pick_when": "every step from lookalikes to the proposal should read from one account note",
+          "works_alone": true,
+          "automations": false,
+          "example": "sales-cycle-desk/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "sales-cycle-desk",
+              "path": "sales-cycle-desk/skills/sales-cycle-desk",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "deal_risk.py",
+                "draft_gate.py",
+                "outreach_guard.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "abm-account-desk",
+          "path": "abm-account-desk",
+          "pick_when": "each target account gets its own brief and page with a calculator",
+          "works_alone": true,
+          "automations": false,
+          "example": "abm-account-desk/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "abm-account-desk",
+              "path": "abm-account-desk/skills/abm-account-desk",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "account_engagement.py",
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "deal_risk.py",
+                "draft_gate.py",
+                "outreach_guard.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ads",
+      "name": "Paid ads and online stores",
+      "about": "From one brief to a whole store's growth.",
+      "modules": [
+        {
+          "name": "paid-social-team",
+          "path": "paid-social-team",
+          "pick_when": "eight agents should run the loop from competitor ads to scaling winners",
+          "works_alone": true,
+          "automations": false,
+          "example": "paid-social-team/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "paid-social-team",
+              "path": "paid-social-team/skills/paid-social-team",
+              "version": "1.2.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ad_decision.py",
+                "ad_launch_check.py",
+                "ask_first.py",
+                "content_numbers.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "ad-brief-workflow",
+          "path": "ad-brief-workflow",
+          "pick_when": "you only need better creative briefs",
+          "works_alone": true,
+          "automations": false,
+          "example": "ad-brief-workflow/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "ad-brief-workflow",
+              "path": "ad-brief-workflow/skills/ad-brief-workflow",
+              "version": "1.2.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ad_decision.py",
+                "ad_launch_check.py",
+                "ask_first.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "awareness-funnel-map",
+          "path": "awareness-funnel-map",
+          "pick_when": "you want to see which buyer stage your ads miss",
+          "works_alone": true,
+          "automations": false,
+          "example": "awareness-funnel-map/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "awareness-funnel-map",
+              "path": "awareness-funnel-map/skills/awareness-funnel-map",
+              "version": "1.2.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ad_decision.py",
+                "ask_first.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "ecom-growth-desk",
+          "path": "ecom-growth-desk",
+          "pick_when": "a store needs research, creative, ads, pages, email and margin read together",
+          "works_alone": true,
+          "automations": false,
+          "example": "ecom-growth-desk/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "ecom-growth-desk",
+              "path": "ecom-growth-desk/skills/ecom-growth-desk",
+              "version": "1.2.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ad_decision.py",
+                "ad_launch_check.py",
+                "ask_first.py",
+                "ecom_numbers.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "sale-season-ad-team",
+          "path": "sale-season-ad-team",
+          "pick_when": "a big sale is coming and you want ads built from what lasted last season",
+          "works_alone": true,
+          "automations": false,
+          "example": "sale-season-ad-team/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "sale-season-ad-team",
+              "path": "sale-season-ad-team/skills/sale-season-ad-team",
+              "version": "1.2.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ad_decision.py",
+                "ad_launch_check.py",
+                "ask_first.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "creators",
+      "name": "Creators and short video",
+      "about": "Finding, pricing and briefing people who film.",
+      "modules": [
+        {
+          "name": "creator-program-method",
+          "path": "creator-program-method",
+          "pick_when": "creators should carry more of a brand's growth, at a fair price",
+          "works_alone": true,
+          "automations": false,
+          "example": "creator-program-method/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "creator-program-method",
+              "path": "creator-program-method/skills/creator-program-method",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "content_numbers.py",
+                "creator_price.py",
+                "ecom_numbers.py",
+                "outreach_guard.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "ugc-team",
+          "path": "ugc-team",
+          "pick_when": "you test video formats and hooks across small creators",
+          "works_alone": true,
+          "automations": false,
+          "example": "ugc-team/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "ugc-team",
+              "path": "ugc-team/skills/ugc-team",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "content_numbers.py",
+                "creator_price.py",
+                "outreach_guard.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "creator-ads-library-method",
+          "path": "creator-ads-library-method",
+          "pick_when": "you want to study a competitor's library of creator ads",
+          "works_alone": true,
+          "automations": false,
+          "example": "creator-ads-library-method/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "creator-ads-library-method",
+              "path": "creator-ads-library-method/skills/creator-ads-library-method",
+              "version": "1.2.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ad_decision.py",
+                "ask_first.py",
+                "content_numbers.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "name": "Search and AI answers",
+      "about": "Being found, and being named.",
+      "modules": [
+        {
+          "name": "seo-ai-search-desk",
+          "path": "seo-ai-search-desk",
+          "pick_when": "you want search work ranked by clicks at stake, plus AI answers",
+          "works_alone": true,
+          "automations": false,
+          "example": "seo-ai-search-desk/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "seo-ai-search-desk",
+              "path": "seo-ai-search-desk/skills/seo-ai-search-desk",
+              "version": "1.2.0",
+              "own_scripts": [],
+              "shared_files": [
+                "answer_share.py",
+                "ask_first.py",
+                "schedule_check.py",
+                "seo_checks.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "video-ai-search",
+          "path": "video-ai-search",
+          "pick_when": "you want AI assistants to cite your videos",
+          "works_alone": true,
+          "automations": false,
+          "example": "video-ai-search/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "video-ai-search",
+              "path": "video-ai-search/skills/video-ai-search",
+              "version": "1.2.0",
+              "own_scripts": [],
+              "shared_files": [
+                "answer_share.py",
+                "ask_first.py",
+                "schedule_check.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "name": "Running and measuring it",
+      "about": "Coverage for a small team, safe schedules, and whether it works.",
+      "modules": [
+        {
+          "name": "lean-gtm-team",
+          "path": "lean-gtm-team",
+          "pick_when": "seven agents and one review board should cover most of a small B2B team's go-to-market",
+          "works_alone": true,
+          "automations": false,
+          "example": "lean-gtm-team/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "lean-gtm-team",
+              "path": "lean-gtm-team/skills/lean-gtm-team",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "deal_risk.py",
+                "outreach_guard.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "marketing-lead-team",
+          "path": "marketing-lead-team",
+          "pick_when": "one lead agent should steer ads, content, email, pages and reporting",
+          "works_alone": true,
+          "automations": false,
+          "example": "marketing-lead-team/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "marketing-lead-team",
+              "path": "marketing-lead-team/skills/marketing-lead-team",
+              "version": "1.3.0",
+              "own_scripts": [],
+              "shared_files": [
+                "ad_decision.py",
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "outreach_guard.py",
+                "schedule_check.py",
+                "slop_check.py"
+              ],
+              "outreach_rules": true
+            }
+          ]
+        },
+        {
+          "name": "agent-teams",
+          "path": "agent-teams",
+          "pick_when": "agents run on a schedule and need owners, approvers, caps and a run log",
+          "works_alone": true,
+          "automations": false,
+          "example": "agent-teams/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "agent-teams",
+              "path": "agent-teams/skills/agent-teams",
+              "version": "1.1.0",
+              "own_scripts": [
+                "ask_first.py",
+                "schedule_check.py"
+              ],
+              "shared_files": [],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "growth-plays",
+          "path": "growth-plays",
+          "pick_when": "you want one of seven ready plays, with checks that propose a verdict",
+          "works_alone": true,
+          "automations": false,
+          "example": "growth-plays/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "growth-plays",
+              "path": "growth-plays/skills/growth-plays",
+              "version": "1.1.0",
+              "own_scripts": [
+                "ad_decision.py",
+                "ad_launch_check.py",
+                "content_numbers.py",
+                "creator_price.py",
+                "ecom_numbers.py",
+                "own_history.py",
+                "seo_checks.py"
+              ],
+              "shared_files": [
+                "ask_first.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "campaign-dashboard",
+          "path": "campaign-dashboard",
+          "pick_when": "you want one page that shows whether live campaigns beat their holdout",
+          "works_alone": true,
+          "automations": true,
+          "example": "campaign-dashboard/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "campaign-dashboard",
+              "path": "campaign-dashboard/skills/campaign-dashboard",
+              "version": "1.1.0",
+              "own_scripts": [
+                "dashboard.py"
+              ],
+              "shared_files": [
+                "ask_first.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "source-library",
+          "path": "source-library",
+          "pick_when": "you want checked GTM Engineering sources, or the attribution, webhook and alert tools",
+          "works_alone": true,
+          "automations": true,
+          "example": "source-library/examples/run-example.sh",
+          "skills": [
+            {
+              "name": "source-library",
+              "path": "source-library/skills/source-library",
+              "version": "",
+              "own_scripts": [
+                "attribution.py",
+                "source_check.py",
+                "webhook_check.py",
+                "window_alert.py"
+              ],
+              "shared_files": [],
+              "outreach_rules": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "own",
+      "name": "For founders and job seekers",
+      "about": "Two complete systems for one person.",
+      "modules": [
+        {
+          "name": "investor-outreach",
+          "path": "investor-outreach",
+          "pick_when": "you are raising and want a short, personal, approved investor list",
+          "works_alone": false,
+          "automations": false,
+          "example": null,
+          "skills": [
+            {
+              "name": "investor-outreach",
+              "path": "investor-outreach/skills/investor-outreach",
+              "version": "",
+              "own_scripts": [],
+              "shared_files": [
+                "ask_first.py",
+                "compliance-and-safety.md",
+                "outreach_guard.py"
+              ],
+              "outreach_rules": true
+            },
+            {
+              "name": "outreach-crm-sync",
+              "path": "investor-outreach/skills/outreach-crm-sync",
+              "version": "",
+              "own_scripts": [],
+              "shared_files": [],
+              "outreach_rules": false
+            },
+            {
+              "name": "outreach-find-prospects",
+              "path": "investor-outreach/skills/outreach-find-prospects",
+              "version": "",
+              "own_scripts": [],
+              "shared_files": [],
+              "outreach_rules": false
+            },
+            {
+              "name": "outreach-research",
+              "path": "investor-outreach/skills/outreach-research",
+              "version": "",
+              "own_scripts": [],
+              "shared_files": [],
+              "outreach_rules": false
+            },
+            {
+              "name": "outreach-send",
+              "path": "investor-outreach/skills/outreach-send",
+              "version": "",
+              "own_scripts": [],
+              "shared_files": [],
+              "outreach_rules": false
+            },
+            {
+              "name": "outreach-sheet",
+              "path": "investor-outreach/skills/outreach-sheet",
+              "version": "",
+              "own_scripts": [],
+              "shared_files": [],
+              "outreach_rules": false
+            },
+            {
+              "name": "outreach-write-and-review",
+              "path": "investor-outreach/skills/outreach-write-and-review",
+              "version": "",
+              "own_scripts": [],
+              "shared_files": [],
+              "outreach_rules": false
+            }
+          ]
+        },
+        {
+          "name": "job-search-crm",
+          "path": "job-search-crm",
+          "pick_when": "you are looking for a GTM Engineering job and want to run it like a pipeline",
+          "works_alone": false,
+          "automations": false,
+          "example": null,
+          "skills": [
+            {
+              "name": "job-search-crm",
+              "path": "job-search-crm/skills/job-search-crm",
+              "version": "1.3.0",
+              "own_scripts": [
+                "jobcrm.py",
+                "jobsearch.py"
+              ],
+              "shared_files": [
+                "ask_first.py"
+              ],
+              "outreach_rules": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

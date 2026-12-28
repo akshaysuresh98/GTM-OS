@@ -52,6 +52,13 @@ class LeadTable(unittest.TestCase):
                 self.assertIn("on the never-contact list", r.stdout)
                 self.assertNotIn("follow-up 1 due", r.stdout)
 
+    def test_a_list_that_cannot_match_these_leads_is_a_problem(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            n = Path(tmp) / "never.csv"
+            n.write_text("email\nkai@oldmoor.example\n")
+            r = run("check", "--tracker", str(EX / "lead-tracker.csv"), "--never", str(n), "--today", "2026-12-21")
+        self.assertIn("can't be compared with the never-contact list", r.stdout)
+
     def test_own_waits(self):
         """--waits 3,4,7 is a day 3, 7 and 14 cadence: three follow-ups, each with its own gap."""
         head = "name,company,profile,signal,signal_link,signal_date,score,status,last_message_date,follow_ups,angles_used\n"

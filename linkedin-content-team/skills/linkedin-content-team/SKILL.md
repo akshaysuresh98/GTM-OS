@@ -3,7 +3,7 @@ name: linkedin-content-team
 description: "Use when a founder or team wants to post on LinkedIn every week with help from agents: finding ideas from posts that beat their author's usual, writing and choosing opening lines, drafting in the author's voice with rotating formats, building an occasional giveaway, briefing the visual, and answering comments. For posts broken down line by line and ranked by booked calls use linkedin-post-team; for a giveaway-led lead system use lead-magnet-machine."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

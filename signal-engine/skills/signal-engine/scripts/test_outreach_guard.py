@@ -69,6 +69,20 @@ class Guard(unittest.TestCase):
         _, _, kept = self.contacts("name,Work Email\nAda,ada@one.example\nBo,bo@two.example\n", "Domain,Reason\none.example,customer\n", "utf-8-sig")
         self.assertEqual([r["name"] for r in kept], ["Bo"])
 
+    def test_a_list_saved_with_semicolons_still_counts(self):
+        """Excel does this in much of Europe. Read as one column, the list would look fine and match nobody."""
+        _, _, kept = self.contacts("name;email\nAda;ada@one.example\nBo;bo@two.example\n", "domain;reason\none.example;customer, since May\n")
+        self.assertEqual([r["name"] for r in kept], ["Bo"])
+
+    def test_the_example_in_the_rules_works(self):
+        page = pathlib.Path(__file__).resolve().parents[1] / "references" / "compliance-and-safety.md"
+        never = page.read_text(encoding="utf-8").split("```\n")[1].split("```")[0]
+        _, _, kept = self.contacts("name,email,linkedin\nA,ada@one.example,\nB,bo@two.example,\nC,,https://linkedin.com/in/Joe-Park\nD,dee@one.example,\n", never)
+        self.assertEqual([r["name"] for r in kept], ["D"])
+
+    def test_a_social_page_is_not_the_company(self):
+        self.assertEqual(g.describe({"Facebook Url": "https://facebook.com/acme", "Website": "http://www.acme.example/"}), [("domain", "acme.example")])
+
     def test_list_without_a_header(self):
         _, _, kept = self.contacts("name,company,profile\nKai,X,li/old-contact\nAnn,Corvane Foods Ltd,li/ann\nBea,Other,li/bea\n",
                                    "li/old-contact\nCorvane Foods\n")

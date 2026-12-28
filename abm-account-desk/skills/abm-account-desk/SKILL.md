@@ -3,7 +3,7 @@ name: abm-account-desk
 description: "Use when a team runs account-based work step by step: tier rules from won deals, building and qualifying an account list, picking accounts with a live reason this week, an account brief, a one-page account site with a value calculator, the two touches, engagement alerts, or a business case and proposal after a call. For the shared memory behind it use abm-brain; for a sales cycle without account pages use sales-cycle-desk."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

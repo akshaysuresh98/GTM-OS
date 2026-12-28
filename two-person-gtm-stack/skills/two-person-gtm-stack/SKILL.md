@@ -3,7 +3,7 @@ name: two-person-gtm-stack
 description: "Use when one or two people run outbound and content together and want a shared operating rhythm: daily signal checks, enrichment, fit-times-intent scoring, a five-step sequence, a Friday results log, a content calendar aimed at the same accounts, and handing warm engagers back to outbound. For bigger agent teams use lean-gtm-team or full-funnel-sales-team; for the signal and drafting engine alone use signal-engine."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

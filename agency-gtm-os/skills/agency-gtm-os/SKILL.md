@@ -3,7 +3,7 @@ name: agency-gtm-os
 description: "A workspace for running outbound for one or several clients from start to finish: a folder per client, company lists scored with a model you agree on, contacts found, merged and checked, emails written from a real tension, campaign files prepared for Instantly, EmailBison, Lemlist or Smartlead, weekly numbers, and a record of what worked. Use when someone runs an agency or does outbound for several companies, wants an operating system for client delivery, needs a TAM or account list scored into tiers, contact exports merged and deduplicated, a Clay table planned, a list checked before upload, or campaign results compared week by week. For copy alone use outbound-writing-desk; for a daily run that finds signals for one company use signal-engine; to read plays against a holdout use campaign-dashboard."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS); adapted in part from MIT work, see LICENSE-MIT.txt
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   part-of: gtm-os
 ---
 

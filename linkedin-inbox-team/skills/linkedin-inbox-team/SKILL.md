@@ -3,7 +3,7 @@ name: linkedin-inbox-team
 description: "Use when LinkedIn replies pile up or wait too long: sorting each reply into one label, rereading the thread and profile, answering objections and questions, qualifying by tier, offering one booking link only to people who fit, and reviving quiet threads. For replies one at a time inside the LinkedIn SDR set use linkedin-sdr-reply-handler; to fill the inbox in the first place use linkedin-lead-gen-team or signal-dm-system."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

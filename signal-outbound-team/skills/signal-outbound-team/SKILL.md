@@ -3,7 +3,7 @@ name: signal-outbound-team
 description: "Use when setting up a team of agents for outbound by LinkedIn or email where nobody is written to without a buying signal: a signal finder, a watcher of competitors' posts, a qualifier with eight fit questions and tiers, a researcher, a first message, one follow-up a day later and a reply handler. For DMs by one person use signal-dm-system; for LinkedIn from ICP to weekly report use linkedin-lead-gen-team; for a daily engine with a scored draft gate use signal-engine."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

@@ -3,7 +3,7 @@ name: lead-magnet-machine
 description: "Use when a team wants inbound leads from LinkedIn giveaway posts: comment-a-keyword posts, choosing or building the giveaway, turning standout posts into reusable ideas, briefing the visual, sorting commenters into tiers, or drafting the DMs and follow-ups after a post. For weekly posting without giveaways use linkedin-content-team or linkedin-post-team; for cold LinkedIn DMs use signal-dm-system."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

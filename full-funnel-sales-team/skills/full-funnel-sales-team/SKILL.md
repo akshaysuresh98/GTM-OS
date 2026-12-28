@@ -3,7 +3,7 @@ name: full-funnel-sales-team
 description: "Use when a sales team wants a complete set of agents across email and LinkedIn, from first signal to booked call: ICP, signals, lookalikes, buying group, verified contact data, research, email and LinkedIn writers, replies, follow-ups, meeting prep and CRM upkeep with duplicate merging. For a leaner nine-step version use icp-to-call-team; for a small team that also needs proposals and pipeline nudges use lean-gtm-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

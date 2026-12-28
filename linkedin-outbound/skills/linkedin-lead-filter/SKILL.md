@@ -3,7 +3,7 @@ name: linkedin-lead-filter
 description: "Use when a list of LinkedIn prospects (a Sales Navigator, CRM or data-provider export) needs cleaning, deduplicating, screening against customers and opt-outs, scoring for company fit, role fit and dated buying signals, and ranking for review. It prepares the queue; to write the messages use linkedin-draft-outreach, and to run the whole motion use linkedin-sdr-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   part-of: gtm-os
 ---
 

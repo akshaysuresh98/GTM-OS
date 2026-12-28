@@ -3,7 +3,7 @@ name: creator-program-method
 description: "Use when a consumer brand wants creators to carry more of its growth: sourcing small creators, pricing a creator deal against paid reach, writing outreach or an outcome brief, setting the bar for shop affiliates and samples, or judging whether the creator programme works. For organic short-video testing use ugc-team; to study a competitor's creator ads use creator-ads-library-method."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

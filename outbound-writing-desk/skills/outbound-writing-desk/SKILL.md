@@ -3,7 +3,7 @@ name: outbound-writing-desk
 description: "Use when someone needs outbound written: cold email sequences for an individual contributor, a manager or a head of function, a LinkedIn message, a cold call script with answers to brush-offs, the right closing ask, a reply to a prospect, a weekly read of outbound results, or a stress test of a campaign idea before it is built. It writes; to find accounts and signals use signal-engine or signal-outbound-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

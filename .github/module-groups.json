@@ -1,0 +1,60 @@
+{
+  "_note": "The hand-written half of the module index: which group a module is in and when to pick it. The rest is read from the folders. Edit this, then run python3 .github/scripts/build_catalog.py, which writes catalog.json and MODULES.md.",
+  "groups": [
+    {"id": "memory", "name": "Shared memory", "about": "What every agent reads first. Start with company-brain. The others are ready layouts for one team's work.", "modules": {
+      "company-brain": "every person and agent should start from the same ICP, claims, proof and rules, and corrections should stick",
+      "team-memory-onboarding": "you want to teach a new team memory from your website in four messages",
+      "sales-brain": "a small sales team wants buyers, objections, deals and voice in one folder",
+      "gtm-brain": "marketing, sales and ops need one spelling and one domain per account, so signals, people and calls connect",
+      "team-os-brain": "each teammate gets their own assistant over one deal table, decision log and feed",
+      "abm-brain": "you work a target account list and want to know which signals led to meetings",
+      "brand-brain": "a creative agent needs the catalogue, allowed claims, palette and past winners before any brief",
+      "product-visuals-brain": "an image model needs poses, camera, light and checks for a product people wear or use",
+      "paid-ads-brain": "you want every ad's bet, verdict and lesson kept, so nobody retests what lost",
+      "sale-season-brain": "ads, email, site and support need one playbook for a big sale"}},
+    {"id": "linkedin", "name": "LinkedIn", "about": "One person: signal-dm-system or linkedin-outbound. Several agents: the smallest team that covers the job.", "modules": {
+      "signal-dm-system": "you send a few DMs yourself, only to people who just did something",
+      "linkedin-outbound": "you want a daily queue, voice calibration, reply handling and retrospectives, in eight skills",
+      "linkedin-sales-team": "five agents share one lead table, with one owner per lead",
+      "linkedin-lead-gen-team": "you want twelve single-job agents, from the ICP to the weekly report",
+      "linkedin-inbox-team": "replies pile up and need a label, an answer and a booking",
+      "linkedin-content-team": "you post every week and want ideas, drafts, visuals and comment replies",
+      "linkedin-post-team": "you want posts judged by the calls they book",
+      "lead-magnet-machine": "you post giveaways and need commenters sorted and answered"}},
+    {"id": "outbound", "name": "Outbound by email and more", "about": "signal-engine and agency-gtm-os come with scripts that keep state. The teams are roles for the agent app you already use.", "modules": {
+      "signal-engine": "one company wants a daily run that finds signals, screens accounts, and drafts and scores messages",
+      "agency-gtm-os": "you run outbound for several clients, with lists, records and results in one workspace",
+      "icp-to-call-team": "you want a lead agent and nine others to take one ICP to booked calls",
+      "signal-outbound-team": "seven agents should write only when there is a buying signal",
+      "full-funnel-sales-team": "you want twelve agents in four stages, with verified contacts and a CRM keeper",
+      "outbound-writing-desk": "you only need the words: emails by seniority, call scripts, asks and replies",
+      "two-person-gtm-stack": "a GTM engineer and a content engineer feed each other's work"}},
+    {"id": "sales", "name": "Sales and accounts", "about": "After the meeting is booked, or when a few accounts get a lot of care.", "modules": {
+      "deal-desk": "you need call prep, objections, pricing guardrails, deal risk or the Monday pipeline brief",
+      "sales-cycle-desk": "every step from lookalikes to the proposal should read from one account note",
+      "abm-account-desk": "each target account gets its own brief and page with a calculator"}},
+    {"id": "ads", "name": "Paid ads and online stores", "about": "From one brief to a whole store's growth.", "modules": {
+      "paid-social-team": "eight agents should run the loop from competitor ads to scaling winners",
+      "ad-brief-workflow": "you only need better creative briefs",
+      "awareness-funnel-map": "you want to see which buyer stage your ads miss",
+      "ecom-growth-desk": "a store needs research, creative, ads, pages, email and margin read together",
+      "sale-season-ad-team": "a big sale is coming and you want ads built from what lasted last season"}},
+    {"id": "creators", "name": "Creators and short video", "about": "Finding, pricing and briefing people who film.", "modules": {
+      "creator-program-method": "creators should carry more of a brand's growth, at a fair price",
+      "ugc-team": "you test video formats and hooks across small creators",
+      "creator-ads-library-method": "you want to study a competitor's library of creator ads"}},
+    {"id": "search", "name": "Search and AI answers", "about": "Being found, and being named.", "modules": {
+      "seo-ai-search-desk": "you want search work ranked by clicks at stake, plus AI answers",
+      "video-ai-search": "you want AI assistants to cite your videos"}},
+    {"id": "run", "name": "Running and measuring it", "about": "Coverage for a small team, safe schedules, and whether it works.", "modules": {
+      "lean-gtm-team": "seven agents and one review board should cover most of a small B2B team's go-to-market",
+      "marketing-lead-team": "one lead agent should steer ads, content, email, pages and reporting",
+      "agent-teams": "agents run on a schedule and need owners, approvers, caps and a run log",
+      "growth-plays": "you want one of seven ready plays, with checks that propose a verdict",
+      "campaign-dashboard": "you want one page that shows whether live campaigns beat their holdout",
+      "source-library": "you want checked GTM Engineering sources, or the attribution, webhook and alert tools"}},
+    {"id": "own", "name": "For founders and job seekers", "about": "Two complete systems for one person.", "modules": {
+      "investor-outreach": "you are raising and want a short, personal, approved investor list",
+      "job-search-crm": "you are looking for a GTM Engineering job and want to run it like a pipeline"}}
+  ]
+}

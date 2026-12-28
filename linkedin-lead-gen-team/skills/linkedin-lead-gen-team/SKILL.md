@@ -3,7 +3,7 @@ name: linkedin-lead-gen-team
 description: "Use when building a LinkedIn-first lead generation system with agents: ICP, signals, a scored daily list, verified contact data, research, invite notes, first messages, two follow-ups, reply sorting, tiered call booking, giveaway posts that feed it, and a Monday report. For a five-agent version on one lead table use linkedin-sales-team; for email and LinkedIn together use full-funnel-sales-team; for replies only use linkedin-inbox-team."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

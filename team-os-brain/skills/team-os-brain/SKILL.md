@@ -3,7 +3,7 @@ name: team-os-brain
 description: "Use when a small revenue team wants an AI assistant for each teammate (outbound, sales, RevOps, account handover) that share one memory: one context file, deal table, decision log and feed, with written routines for signals, first messages, proposals from call notes, discount approvals, pipeline review, quiet deals, handovers and security questionnaires. For one memory without assistants per person use gtm-brain or sales-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

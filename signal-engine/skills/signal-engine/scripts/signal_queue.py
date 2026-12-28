@@ -19,7 +19,8 @@ exclusions.csv: domain, reason (customers, open deals, partners, competitors,
 anyone who asked to stop). A company name works too. Required: without it, or when
 a row in it can't be matched to anyone, the run stops and writes nothing. If nobody is
 on it yet, a person says so with one line: none,THEIR NAME,DATE
-contacted.csv: domain, last_touch (YYYY-MM-DD). A date that can't be read stops the run.
+contacted.csv: domain, last_touch (YYYY-MM-DD, or blank for never). A date that can't be read
+stops the run.
 Without this file the cooldown isn't checked, and the report says so.
 
 Output columns: the input columns plus domain, freshness, group (work or
@@ -88,6 +89,8 @@ def last_touches(path):
     for line, raw in enumerate(read_csv(path), 2):
         r = {(k or "").strip().lower(): v for k, v in raw.items() if isinstance(v, str)}
         d, when = domain_of(r.get("domain") or r.get("website")), parse_date(r.get("last_touch"))
+        if d and (r.get("last_touch", "x") or "").strip() == "":
+            continue                                        # on file, never contacted
         if not d or not when:
             raise ValueError(f"{path}, line {line}: needs a domain and a last_touch date as YYYY-MM-DD")
         if d not in out or when > out[d]:
@@ -125,6 +128,8 @@ def screen(a):
         windows[k.strip()] = int(v)
     try:
         never = outreach_guard.load_never(a.exclusions)
+        if never.kinds and not never.kinds & {"domain", "company"}:
+            raise ValueError(f"{a.exclusions} has no domain or company in it, so it can't be compared with companies")
         contacted = last_touches(a.contacted)
     except (OSError, ValueError) as e:
         return stop(e)

@@ -3,7 +3,7 @@ name: abm-brain
 description: "Use when a team doing account-based marketing needs one shared memory: tier rules, won and lost deals with reasons, buying groups, which account pages were sent and who opened or passed them on, call questions, sourced numbers for the calculator, and which signals led to meetings. Sets up the folder and the agents that read it. To run the steps (briefs, pages, touches, proposals) use abm-account-desk; for general sales memory use sales-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

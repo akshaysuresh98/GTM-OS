@@ -16,7 +16,7 @@ The app lives in `app/`. It uses React, TypeScript, Tailwind CSS, Supabase Auth 
 ## Start on your computer
 
 ```bash
-cd job-search-crm/app && npm install && npm run build && cd ../skills/job-search-crm/scripts
+cd job-search-crm/app && npm ci && npm run build && cd ../skills/job-search-crm/scripts
 python jobsearch.py practice my-practice     # made-up roles, to learn on and to show people
 python jobsearch.py serve my-practice        # opens the board at http://localhost:8800
 python jobsearch.py start my-search          # your own: fill in my-search/profile.json and feeds.csv
@@ -59,7 +59,7 @@ Stages and dropdown options live in [`app/src/config/crmSchema.ts`](app/src/conf
 
 ```bash
 cd job-search-crm/app
-npm install
+npm ci
 npm run dev
 ```
 

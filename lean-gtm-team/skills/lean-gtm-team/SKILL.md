@@ -3,7 +3,7 @@ name: lean-gtm-team
 description: "Use when a small B2B team wants agents to cover most of its go-to-market with one review board: prospecting, founder posts, call notes and follow-ups, same-day proposals, nudges on stalled deals, weekly competitor notes, a nightly CRM check and a Monday pipeline report, coordinated by a chief of staff. For outbound alone use icp-to-call-team; for two people running outbound and content use two-person-gtm-stack; for an assistant per teammate use team-os-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

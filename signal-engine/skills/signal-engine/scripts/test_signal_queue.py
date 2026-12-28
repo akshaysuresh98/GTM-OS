@@ -95,6 +95,10 @@ class SignalQueueTests(unittest.TestCase):
         self.assertEqual(rows, [], result.stderr)
         self.assertIn("customer", result.stderr)
 
+    def test_exclusions_with_nothing_to_compare_companies_on_write_nothing(self):
+        result, rows = self.run_screen(self.ONE, exclusions="email,reason\njo@corvane.example,asked to stop\n")
+        self.assertEqual((result.returncode, rows), (2, None))
+
     def test_exclusions_match_on_company_name(self):
         self.assertEqual(self.run_screen(self.ONE, exclusions="company,reason\nCorvane Foods Ltd,open deal\n")[1], [])
 
@@ -103,6 +107,7 @@ class SignalQueueTests(unittest.TestCase):
             result, rows = self.run_screen(self.ONE, contacted=text)
             self.assertEqual((result.returncode, rows), (2, None), text)
         self.assertEqual(self.run_screen(self.ONE, contacted="Domain,Last_touch\ncorvane.example,2026-12-01\n")[1], [])
+        self.assertEqual(len(self.run_screen(self.ONE, contacted="domain,last_touch\ncorvane.example,\n")[1]), 1)     # blank: never contacted
 
     def test_no_contacted_file_is_said_out_loud(self):
         self.assertIn("cooldown wasn't checked", self.run_screen(self.ONE)[0].stderr)

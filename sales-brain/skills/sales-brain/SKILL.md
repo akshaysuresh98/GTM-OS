@@ -3,7 +3,7 @@ name: sales-brain
 description: "Use when a sales team wants agents to know the business before they find buyers or write: a shared folder for the ICP, offer and approved proof, people in a deal, accounts, call notes in buyers' words, objections with answers, pipeline, voice and competitors, plus a finder and a researcher that read it. To teach it from a website in four messages use team-memory-onboarding; for account pages use abm-brain; for several teams use gtm-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

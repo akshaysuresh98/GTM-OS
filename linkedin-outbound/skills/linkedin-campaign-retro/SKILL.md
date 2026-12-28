@@ -3,7 +3,7 @@ name: linkedin-campaign-retro
 description: "Use when a LinkedIn campaign has run for a while and someone asks how it did, why acceptances, replies or meetings are low, or what to change next: checks the numbers, finds the first step that drops, and proposes one controlled experiment. For a rolling rating of every week against your own history use own_history.py in growth-plays; for a dashboard across channels use campaign-dashboard."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   part-of: gtm-os
 ---
 

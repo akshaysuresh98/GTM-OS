@@ -3,7 +3,7 @@ name: gtm-brain
 description: "Use when marketing, sales, success and their agents each keep their own notes and need one record: every company under one name and domain, with its owner, stage, signals, people and calls joined, plus the value proposition, competitors, preferences and lessons. Use for 'what do we know about this company' and for setting up that memory. For one sales team use sales-brain; for the company's own facts and rules use company-brain."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   part-of: gtm-os
 ---
 

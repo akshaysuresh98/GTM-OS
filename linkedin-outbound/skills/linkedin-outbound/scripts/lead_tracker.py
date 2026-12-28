@@ -70,7 +70,7 @@ def check(a):
             a.max_follow_ups = len(gaps)
     if a.max_follow_ups is None:
         a.max_follow_ups = 2
-    probs, due, seen = [], [], {}
+    probs, due, seen, blind = [], [], {}, 0
     for i, r in enumerate(rows, start=2):
         who = f"row {i} {r['name'] or r['profile']}"
         st = r["status"].lower()
@@ -81,7 +81,9 @@ def check(a):
         if p in seen:
             probs.append(f"{who}: same profile as row {seen[p]}; one lead, one row, one owner")
         seen[p] = i
-        barred = bool(never.hit(outreach_guard.describe(r)))
+        ids = outreach_guard.describe(r)
+        barred = bool(never.hit(ids))
+        blind += not never.comparable(ids)
         if barred and st != "do not contact":
             probs.append(f"{who}: on the never-contact list but status is '{st}'")
         if st in PAST_FOUND and not (r["signal_link"] and r["signal_date"]):
@@ -109,6 +111,9 @@ def check(a):
             if quiet >= gap:
                 step = "park: no more follow-ups" if n >= a.max_follow_ups else f"follow-up {n + 1} due"
                 due.append(f"{r['name'] or r['profile']:24} quiet {quiet} days · {step}")
+    if blind:
+        probs.append(f"{blind} lead(s) can't be compared with the never-contact list: it has only {', '.join(sorted(never.kinds))} entries. "
+                     "Add a profile or company to each")
     if due:
         print("Due (drafts for a person to approve; nothing is sent from here):")
         for d in due:

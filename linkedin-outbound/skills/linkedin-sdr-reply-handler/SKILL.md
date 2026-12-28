@@ -3,7 +3,7 @@ name: linkedin-sdr-reply-handler
 description: "Use when someone pastes or exports LinkedIn replies and wants each one classified, opt-outs and buying questions caught, the next step chosen and an answer drafted for a person to send. For a whole inbox worked by several agents with tiers and booking use linkedin-inbox-team; to write the outreach itself use linkedin-draft-outreach."
 license: GPL-3.0 (see the LICENSE file at the root of GTM-OS)
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   part-of: gtm-os
 ---
 

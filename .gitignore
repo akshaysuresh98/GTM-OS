@@ -1,13 +1,36 @@
 __pycache__/
 *.py[cod]
+node_modules/
+dist/
+.DS_Store
+
+# Keys and settings. The .example files are the ones to share.
 .env
 .env.*
+*.env
 !.env.example
 !.env.*.example
+!*.env.example
+*.pem
+*.key
 *.local.*
+
+# Real people and companies: exports, trackers, lists and records. Only the made-up sample files are shared.
+*.csv
+*.tsv
+*.xlsx
+*.xls
+!**/examples/**/*.csv
+!**/templates/**/*.csv
+!investor-outreach/config/sheet-schema.csv
+!source-library/skills/source-library/*.csv
 *.sqlite
 *.sqlite3
 *.db
+*.duckdb
+/data/
+/clients/
 */examples/out/
 runs/
 gtm-answers/
+gtm-data/

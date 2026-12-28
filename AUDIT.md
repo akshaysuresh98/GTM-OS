@@ -86,3 +86,58 @@ Five skills needed nothing: deal-desk, campaign-dashboard, source-library, linke
 | Correctness | Campaign tracking used an Instantly address and Lemlist fields that their documentation doesn't have; a LinkedIn URL with a slash before `?` counted as a new person; client totals stopped at 1,000 rows. | Rebuilt from the vendors' documentation of December 2026, with a test for each. |
 
 **Tested:** 37 tests, the example run, the skill installed alone, and the schema on PostgreSQL 16. **Not tested:** a real Supabase project, live answers from Instantly, Lemlist or Smartlead, and a full client run by an agent.
+
+## Fix plan, 2026-12-28
+
+**Scope:** an outside review of this repo ("Audit and remediation plan"). Its author could not open this file, `.github` or the module folders, so each finding was checked in the code first.
+
+### Real, and fixed
+
+| Plan | What the code showed | Change |
+|---|---|---|
+| P0, sprawl | 46 flat module folders, and only the README's long table to find a way through them. | [MODULES.md](MODULES.md) and [catalog.json](catalog.json): nine groups, when to pick each module, its skills, and where each shared file has its original. Both are written by `build_catalog.py`, and CI fails when a module is missing from them. The folders stay where they are, each a system of its own. |
+| P0, outreach rules | Each skill had its own wording. Some, such as lean-gtm-team and gtm-brain, never mentioned opt-outs. | [COMPLIANCE_AND_SAFETY.md](COMPLIANCE_AND_SAFETY.md), carried as a copy by the 31 skills that write to outsiders, with `outreach_guard.py` and a section that says when to run it. `outreach_check.py` fails when a skill loses it, or when a new outreach skill comes without it. |
+| P0, scripts that carry on without a list | Ten ways around the never-contact list, below. | All closed. Each has a test that failed before the fix. |
+| P1, git ignore | Keys and databases were covered. CSV and Excel exports, `config.env`, and `node_modules` outside the app were not. | Covered, with the sample folders left open. No tracked file is affected. |
+| P1, pinned versions | The job search app had no lockfile, so two installs could differ. | `package-lock.json`, and `npm ci` in CI. `npm audit` lists no known vulnerability in it. |
+| P1, settings | Every tool that takes a key had an example file, except that `SLACK_WEBHOOK_URL` for `jobsearch.py` was written down nowhere. | [REQUIREMENTS.md](REQUIREMENTS.md): software, every setting and where it goes, and which outside tools cost money. |
+| P1, licence | The README said GPL-3.0 and no more. | "Licence and commercial use" in the README. It explains the licence and changes nothing in it. |
+| P2, checks in CI | No link check, no key or personal data check, no lint. | `link_check.py`, `private_data_check.py` (files and full history) and `ruff`, with tests that plant a problem and expect it to be caught. |
+| P2, data formats | Columns were written down per script, never across modules. | [SCHEMAS.md](SCHEMAS.md) for 16 shared files and the brain folder. `schema_check.py` compares it with the samples and the scripts, and runs signal-engine to LinkedIn scoring, and LinkedIn queue to hand-off, from start to end. |
+
+**The ten ways around the list:**
+
+1. `signal_queue.py` ran without an exclusion list.
+2. It read an exclusion list saved by Excel, or one with a capital in its header, as empty.
+3. It skipped rows in `contacted.csv` with a date it couldn't read, as if nobody had been contacted.
+4. signal-engine's `daily.sh` left the exclusion list out when the file was missing, and carried on.
+5. `li_queue.py` took a missing `excluded` column, or a value such as "opted out", as "fine to contact".
+6. It took a `last_contacted` date it couldn't read as "never contacted".
+7. Its hand-off to the sender had no check, so a no that came in after the morning list was lost.
+8. `lead_tracker.py` ran without the list, and missed a person whose LinkedIn address was written another way.
+9. `list_clean.py ready` wrote the upload file without a list, although its skill says to stop.
+10. The investor pipeline took a lookup that failed or never arrived as "new person".
+
+Now a missing, empty or unreadable list stops the run with exit code 2 and nothing is written. If nobody is on the list yet, a person writes one line in it: `none,THEIR NAME,DATE`. **This changes how existing set-ups run:** `li_queue.py queue` and `handoff` need `--never`, `signal_queue.py screen` needs `--exclusions`, `lead_tracker.py check` needs `--never`, and `linkedin-outbound/automations/config.env` needs a `NEVER` line.
+
+### Already solved, or not so
+
+| Plan | What is there |
+|---|---|
+| Copied scripts drift silently | Not since 24 December: `.github/shared-files.json` and `sync_shared.py --check`. One gap closed: five equal copies of `notify.py` were outside it. |
+| Broken links, wrong "use a neighbour" lines | About 400 links inside the repo and none broken. Every neighbour named exists. Both are now checked in CI. |
+| Voice, ICP and scoring copied between folders | They aren't in the repo at all. They live in the user's own company-brain folder or `templates/context.md`. |
+| A script might send by itself | None can. Four kinds of script use the network: `notify.py` posts to your own Slack and only when switched on, `jobsearch.py` reads public job feeds and can post its summary to your own Slack, `campaign_numbers.py` reads results, and `store.py` talks to your own database behind a preview and a code. |
+| Leaked keys, real people or companies | None found in the files or in any commit. One example used an address on a domain someone could own. It is changed. |
+| No example settings files | Seven were there already. |
+| No CI | Header, shared copy, opening question and stand-alone checks, ten Python suites, the module examples and the app build were there already. |
+
+### Tested, and not
+
+**Tested in a local checkout:** all nine repo checks, the suites of the modules that changed (148 tests, one skipped because it needs the built app), their 26 examples, and both daily runs with and without their lists. The suites of the modules that didn't change were not run again.
+
+**Not tested:** the job search app was not built against the new lockfile here; its CI job does that. No live LinkedIn, mailbox, Clay, Make or CRM account was connected, so how Clay passes a lookup that found nothing is as documented, not as seen. LinkedIn doesn't let agents read its User Agreement, so the rules point to it and don't quote it. The licence note is not legal advice.
+
+### For the owner to decide
+
+- **Licence.** The repo stays on GPL-3.0. If agencies hesitate, the smallest change is one added permission: filled-in templates and generated dashboards may be passed on under any terms. MIT or Apache-2.0 would remove the question, and would also let anyone sell a closed version.
